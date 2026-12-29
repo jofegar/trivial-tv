@@ -13,7 +13,7 @@ var sounds={},currentEffect=null,effectKind=null,effectCount=0,fxContext=null,fx
 var musicTracks=['pistas','cuenta-atras','misterio','en-juego'],musicBag=[],musicTrack=null,musicChanges=0,musicErrors=0;
 if(music){music.loop=false;music.preload='none';try{music.removeAttribute('src');music.load();}catch(e){}}
 var categories=['geo','his','art','sci','ent','dep'];
-['step','dice','correct','incorrect','ui'].concat(categories.map(function(c){return 'wedge-'+c;})).forEach(function(kind){try{var a=typeof Audio==='function'?new Audio():document.createElement('audio');a.preload='auto';a.src='audio/effects/'+kind+'.mp3?v='+((kind==='step'||kind==='dice')?'2':'1');sounds[kind]=a;}catch(e){}});
+['step','dice','correct','incorrect','ui'].concat(categories.map(function(c){return 'wedge-'+c;})).forEach(function(kind){try{var a=typeof Audio==='function'?new Audio():document.createElement('audio');a.preload='auto';a.src='audio/effects/'+kind+'.mp3?v='+(kind==='dice'?'3':kind==='step'?'2':'1');sounds[kind]=a;}catch(e){}});
 try{var stored=JSON.parse(localStorage.getItem(KEY)||'null');if(stored){prefs.music=stored.music!==false;prefs.voice=stored.voice!==false;prefs.effects=stored.effects!==false;}}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(prefs));}catch(e){}}
 function byId(id){return document.getElementById(id);}

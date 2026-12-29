@@ -21,19 +21,9 @@ def synth(name,duration,fn):
 def boing(t):
     p=2*math.pi*(225*t+220*.05*(1-math.exp(-t/.05))) + 1.9*math.sin(2*math.pi*11*t)*math.exp(-t*7)
     return .69*math.exp(-t*8)*min(1,t/.012)*(math.sin(p)+.20*math.sin(2*p)+.075*math.sin(3*p))
-# Hard resin dice contacting a wooden surface: broadband contact impulse, short low
-# resonances and irregular diminishing bounces. No sustained metallic sinusoid.
-wood_rng=random.Random(348419)
-contacts=[(.015,.85,1.0),(.067,.48,.91),(.106,.69,1.13),(.173,.42,.94),(.238,.57,1.05),(.314,.40,.87),(.405,.28,1.12),(.492,.17,.97),(.548,.09,1.03)]
-def wood(t,start,amp,tune):
-    x=t-start
-    if x<0 or x>.085:return 0
-    attack=min(1,x/.0015)
-    transient=.60*wood_rng.uniform(-1,1)*math.exp(-x*185)
-    body=.30*math.sin(2*math.pi*210*tune*x)*math.exp(-x*58)+.24*math.sin(2*math.pi*365*tune*x)*math.exp(-x*85)+.11*math.sin(2*math.pi*690*tune*x)*math.exp(-x*123)
-    return amp*attack*(transient+body)
 synth('step',.235,boing)
-synth('dice',.57,lambda t:sum(wood(t,*c) for c in contacts))
+# Actual CC0 wooden-table dice recording (see audio/effects/source/README.md).
+subprocess.run(['ffmpeg','-y','-loglevel','error','-ss','0.995','-i',str(ROOT/'source'/'dice-574079.mp3'),'-t','0.575','-af','highpass=f=90,volume=1.15,afade=t=in:st=0:d=0.003,afade=t=out:st=0.545:d=0.03','-ac','1','-ar',str(SR),'-codec:a','libmp3lame','-b:a','64k',str(ROOT/'dice.mp3')],check=True)
 # Keep the pre-existing fanfare percussion RNG sequence unchanged. New wood
 # contacts have their own RNG; advance the legacy sequence exactly as before.
 for i in range(int(SR*.095)): impact(i/SR)
