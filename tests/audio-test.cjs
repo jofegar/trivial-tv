@@ -17,7 +17,7 @@ const assert=require('node:assert/strict');
  assert(spoken.includes('A. ')&&spoken.includes('D. '));
  // Actual self-hosted neural MP3 playback in an environment without a Spanish system voice.
  await page.waitForFunction(()=>window.GameAudio.diagnostics().cache&&document.getElementById('narrationAudio').duration>0&&!document.getElementById('narrationAudio').paused,{},{timeout:28000});
- const d=await page.evaluate(async()=>{let s=JSON.parse(localStorage.getItem('trivial-tv-v2'));let i=await fetch('audio/voice/index.json?v=neural1').then(r=>r.json());return {diag:GameAudio.diagnostics(),expected:[i.questions[s.question.q],...s.question.o.flatMap((o,n)=>[i.cues[n],i.answers[o]])],duration:document.getElementById('narrationAudio').duration,source:document.getElementById('narrationAudio').src.slice(0,24),volume:document.getElementById('backgroundMusic').volume,paused:document.getElementById('narrationAudio').paused};});
+ const d=await page.evaluate(async()=>{let s=JSON.parse(localStorage.getItem('trivial-tv-v2'));let i=await fetch('audio/voice/index.json?v=neural2').then(r=>r.json());return {diag:GameAudio.diagnostics(),expected:[i.questions[s.question.q],...s.question.o.flatMap((o,n)=>[i.cues[n],i.answers[o]])],duration:document.getElementById('narrationAudio').duration,source:document.getElementById('narrationAudio').src.slice(0,24),volume:document.getElementById('backgroundMusic').volume,paused:document.getElementById('narrationAudio').paused};});
  console.log('Audio neuronal',JSON.stringify(d));assert(d.duration>2);assert(d.source.startsWith('blob:')||d.source.startsWith('data:audio/'));assert(d.diag.neuralReady);assert.equal(d.diag.engine,'neural');assert.deepEqual(d.diag.plan,d.expected,'La grabación debe respetar el orden barajado');assert(d.diag.musicPlaying);assert(Math.abs(d.diag.narrationRate-.84)<.001);assert.equal(await page.evaluate(()=>GameAudio.effect('dice')),false,'Efectos no deben solaparse con narración');assert(d.volume<.06);assert(!d.paused);assert(ranges.some(r=>r.startsWith('bytes=')));
  // Turning narration off must resume the countdown immediately.
  await page.click('#voiceToggle');s=await state();assert(s.deadline>Date.now());assert.equal(await page.locator('#voiceToggle').getAttribute('aria-pressed'),'false');assert(await page.evaluate(()=>document.getElementById('narrationAudio').paused));
@@ -30,6 +30,12 @@ const assert=require('node:assert/strict');
  s=await state();await page.click('[data-answer="'+s.question.a+'"]');await page.waitForSelector('#next');assert(await page.evaluate(()=>document.getElementById('narrationAudio').paused));assert.equal(await page.locator('.answer.correct').count(),1);
  assert.deepEqual(errors,[]);
  console.log('OK: voz neuronal española real, opciones en orden, música y reducción de volumen, silencio, caché de repetición y temporizador.');
+ // New facts use the same neural voice, including the newly appended packs.
+ await page.evaluate(()=>{let s=JSON.parse(localStorage.getItem('trivial-tv-v2'));s.stage='question';s.question=Object.assign({},TRIVIA_EXTRA.his[0],{cat:1});s.context={kind:'quick',cat:1,active:0,respondent:0,time:20,responses:{}};s.deadline=Date.now()+20000;delete s.remaining;localStorage.setItem('trivial-tv-v2',JSON.stringify(s));});await page.reload();await page.click('#resume');
+ await page.waitForFunction(()=>GameAudio.diagnostics().engine==='neural'&&!document.getElementById('narrationAudio').paused&&document.getElementById('narrationAudio').duration>0,{},{timeout:28000});
+ const extension=await page.evaluate(async()=>{const q=JSON.parse(localStorage.getItem('trivial-tv-v2')).question,i=await fetch('audio/voice/index.json?v=neural2').then(r=>r.json());return {id:q.id,plan:GameAudio.diagnostics().plan,expected:[i.questions[q.q],...q.o.flatMap((o,n)=>[i.cues[n],i.answers[o]])],pack:i.clips[i.questions[q.q]][0]};});
+ assert(extension.id.startsWith('extra-his'));assert(extension.pack>=142);assert.deepEqual(extension.plan,extension.expected);console.log('OK voz neuronal en pregunta suplementaria, paquete '+extension.pack);
+
  // A TV without a Blob URL implementation must still play the same MP3 through its data URL.
  const fallback=await browser.newPage({viewport:{width:1920,height:1080}});
  await fallback.addInitScript(()=>{localStorage.removeItem('trivial-tv-settings-audio-v1');if(window.speechSynthesis)Object.defineProperty(window.speechSynthesis,'getVoices',{value:()=>[]});try{Object.defineProperty(URL,'createObjectURL',{value:undefined});}catch(e){}Math.random=()=>0;});
@@ -52,10 +58,17 @@ const assert=require('node:assert/strict');
  await fx.goto(process.env.TEST_URL||'http://127.0.0.1:8765/');
  await fx.click('[data-mode="quick"]');
  assert.equal(await fx.evaluate(()=>GameAudio.effectsEnabled()),true,'Existing saved preferences default effects on');
- await fx.waitForFunction(()=>GameAudio.diagnostics().effectsDecoded===4);
+ await fx.waitForFunction(()=>GameAudio.diagnostics().effectsDecoded===11);
  assert.equal(await fx.evaluate(()=>GameAudio.effect('dice')),true);
  await fx.waitForFunction(()=>GameAudio.diagnostics().effectPlaying&&GameAudio.diagnostics().effectKind==='dice');
  assert.equal(await fx.evaluate(()=>GameAudio.diagnostics().effectEngine),'webaudio');
+ for (const c of ['geo','his','art','sci','ent','dep']) {assert(await fx.evaluate(c=>GameAudio.celebrate(c),c));await fx.waitForFunction(c=>GameAudio.diagnostics().effectPlaying&&GameAudio.diagnostics().effectKind==='wedge-'+c,c);}
+ assert(await fx.evaluate(()=>GameAudio.celebrate(0)));
+ const before=await fx.evaluate(()=>GameAudio.diagnostics().uiCount);
+ await fx.hover('#musicToggle');assert.equal(await fx.evaluate(()=>GameAudio.diagnostics().uiCount),before,'Hover no debe sonar');
+ await fx.click('#musicToggle');assert.equal(await fx.evaluate(()=>GameAudio.diagnostics().uiCount),before+1);
+ assert.equal(await fx.evaluate(()=>GameAudio.diagnostics().effectKind),'wedge-geo','Click de interfaz no debe interrumpir celebración');
+ await fx.click('#musicToggle');
  assert.equal(await fx.evaluate(()=>GameAudio.effect('correct')),true);
  await fx.waitForFunction(()=>GameAudio.diagnostics().effectPlaying&&GameAudio.diagnostics().effectKind==='correct');
  await fx.click('#effectsToggle');
@@ -63,8 +76,10 @@ const assert=require('node:assert/strict');
  assert.equal(await fx.locator('#effectsToggle').getAttribute('aria-pressed'),'false');
  assert.equal(await fx.evaluate(()=>GameAudio.effect('incorrect')),false);
  assert.equal(await fx.evaluate(()=>GameAudio.diagnostics().effectPlaying),false);
+ assert.equal(await fx.evaluate(()=>GameAudio.celebrate('geo')),false);
+ const mutedCount=await fx.evaluate(()=>GameAudio.diagnostics().uiCount);await fx.click('#musicToggle');assert.equal(await fx.evaluate(()=>GameAudio.diagnostics().uiCount),mutedCount);
  assert.equal(await fx.evaluate(()=>JSON.parse(localStorage.getItem('trivial-tv-settings-audio-v1')).effects),false);
- console.log('OK efectos MP3 reales predecodificados Web Audio, sustitución entre ellos, ajuste independiente y persistencia.');
+ console.log('OK seis fanfarrias originales, click sin hover ni interrupción, efectos MP3 predecodificados, mute y persistencia.');
  const oldTV=await browser.newPage({viewport:{width:1920,height:1080}});
  await oldTV.addInitScript(()=>{Object.defineProperty(window,'AudioContext',{value:undefined});Object.defineProperty(window,'webkitAudioContext',{value:undefined});localStorage.setItem('trivial-tv-settings-audio-v1',JSON.stringify({music:true,voice:false}));});
  await oldTV.goto(process.env.TEST_URL||'http://127.0.0.1:8765/');await oldTV.click('[data-mode="quick"]');

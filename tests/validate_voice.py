@@ -4,6 +4,10 @@ import json,pathlib,collections,struct
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 voice=ROOT/'audio'/'voice';i=json.loads((voice/'index.json').read_text());bank=json.loads((ROOT/'data'/'questions.json').read_text())
 qs=[q for cat in bank.values() for q in cat]
+extra=ROOT/'data'/'extra-questions.json'
+if extra.exists():
+    supplemental=json.loads(extra.read_text())
+    qs+=supplemental if isinstance(supplemental,list) else [q for cat in supplemental.values() for q in cat]
 assert i['version']==1 and i['engine']=='piper-es_ES-davefx-medium'
 assert set(i['questions'])=={q['q'] for q in qs},'Missing or stale question audio'
 assert set(i['answers'])=={o for q in qs for o in q['o']},'Missing or stale alternative audio'

@@ -17,7 +17,7 @@ const KEY='trivial-tv-v2';
  const landSeed=(s,id)=>{s.stage='choose';s.destinations=[{id,path:[]}];s.dice=1;};
  const qCount=()=>page.locator('.answer[data-answer]').count();
  await page.goto('file://'+path.resolve(__dirname,'../index.html'));await wait('[data-mode="classic"]');
- assert.equal(await page.locator('#bankCount').textContent(),'7847 preguntas');
+ const count=await page.evaluate(()=>Object.values(TrivialTest.bank).reduce((a,b)=>a+b.length,0));assert.equal(await page.locator('#bankCount').textContent(),await page.evaluate(n=>n.toLocaleString('es-ES')+' preguntas',count));
  await page.screenshot({path:'/tmp/wii-menu.png'});await page.keyboard.press('Enter');await wait('#start');await page.keyboard.press('Enter');await wait('#roll');
  let base=await state();assert.equal(await page.locator('.node').count(),73);assert.equal(base.players[0].pos,72);
  assert(await page.locator('.wheel').evaluate(n=>n.getBoundingClientRect().width>=1250));await page.screenshot({path:'/tmp/wii-board.png'});await page.keyboard.press('Enter');await wait('[data-dest]');assert(await page.locator('[data-dest]').count()>0);await page.keyboard.press('Enter');await page.waitForSelector('.board-scene.is-moving');await page.waitForTimeout(200);assert(await page.locator('#board-camera').getAttribute('data-scale').then(x=>+x>1));await page.screenshot({path:'/tmp/wii-moving.png'});await page.waitForFunction(()=>JSON.parse(localStorage.getItem('trivial-tv-v2')).stage!=='moving');

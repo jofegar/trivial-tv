@@ -12,3 +12,7 @@ La narración requiere servir el juego por HTTP(S), incluido GitHub Pages; abrir
 El archivo `index.json` relaciona el texto exacto de cada pregunta y de cada alternativa con un clip MP3; cada `pack-xxx.mp3` concatena clips MP3 independientes, permitiendo su lectura por rangos. El código de narración recorta esos rangos y une los clips en memoria en el orden elegido por la partida. Si el navegador no consigue reproducir el archivo por URL de Blob, se intenta con una URL de datos. No se fuerza la antigua voz robótica si falla: se utiliza solo una voz nativa española que indique explícitamente calidad neuronal/premium (cuando exista) o se mantiene la pregunta visible con opción de reintentar.
 
 SHA-256 del archivo del modelo usado: `d2c9224e122321aac3c33343957fff4d0f465226cb74c66b0f520ca3f8c0dd07` (modelo davefx-medium actual en el momento de generar estas grabaciones). El codificador produce MP3 mono CBR a 32 kb/s, 22.05 kHz; no requiere codecs de voz especializados ni un motor neuronal en el navegador.
+
+## Ampliación v3.3
+
+La narración de las 229 preguntas suplementarias se añadió con `tools/extend_voice.py` usando el mismo modelo y parámetros. Los 142 paquetes anteriores conservan sus bytes e identificadores; se añadieron los paquetes 142–150. El índice cubre 8.076 preguntas y 13.401 fragmentos.

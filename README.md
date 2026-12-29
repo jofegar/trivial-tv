@@ -1,4 +1,4 @@
-# Trivial TV — Edición salón (v3.2)
+# Trivial TV — Edición salón (v3.3)
 
 Juego independiente de cultura general, inspirado en los tres modos de la edición de consola de 2009, incluida la versión de Wii, con diseño y preguntas propios. Diseñado para navegador de Smart TV Samsung (Tizen), ordenador y móvil. No necesita servidor de aplicación, API de pago, instalación ni conexión a un servicio de preguntas durante la partida. La narración neuronal se sirve como MP3 desde el alojamiento estático (HTTP/S). No es una aplicación oficial de Trivial Pursuit.
 
@@ -13,25 +13,26 @@ Abre la URL de GitHub Pages en el navegador de la TV. Para desarrollo local, sir
 * Preguntas con mapas originales derivados de Natural Earth y fichas visuales de química, siempre con cuatro opciones. Las preguntas numéricas y visuales usan opciones discretas, en lugar de los controles analógicos de la consola.
 * Perfiles locales persistentes, partidas guardadas, preferencias, historial y estadísticas por jugador. Los datos no se envían a ningún servidor: se guardan en el navegador (si permite almacenamiento local).
 * Tablero panorámico original en perspectiva SVG, casillas con relieve, anillos iluminados, marcador y vista cercana. Dado animado, previsualización de rutas y desplazamiento casilla a casilla con encuadre automático de la ruta hasta 2,5×, cámara fija mientras avanza la ficha y pausa al llegar. Las capas estáticas y móviles son independientes para reducir el trabajo de la TV. El botón inferior derecho alterna entre tablero completo y acercamiento, incluso durante el movimiento; pulsa derecha desde los controles de turno. «Movimiento: reducido» elimina el deslizamiento y conserva cada salto de casilla con su sonido. El movimiento se puede saltar o reanudar después de cerrar la partida.
+* Celebraciones originales por cada quesito, con mascota, seis animaciones y fanfarrias temáticas, más toque sonoro de los botones. Marcador con ✓ y color para quesitos ganados, guion para pendientes, y contador de seis.
 * Efectos originales de dado, llegada a cada casilla, aciertos y errores, con interruptor persistente independiente. La voz neuronal reproduce al 84 % de velocidad conservando el tono; opciones de respuesta en letra grande y alto contraste.
 * Narración automática en español de la pregunta y las cuatro opciones en el orden que realmente aparecen. Botón de repetición y controles independientes de música y voz. La música original baja de volumen mientras habla el narrador; el temporizador se pausa durante la lectura y continúa al acabar. La voz neuronal española (Piper, davefx-medium) se ha sintetizado previamente; el navegador reproduce MP3 estándar y concatena los clips de las opciones en el orden barajado. No se fuerza la antigua voz robótica. Si la reproducción falla, se intenta una voz nativa española que indique explícitamente calidad neuronal/premium; si no existe, la pregunta sigue visible y se puede repetir o jugar sin narración.
 * Rápido: 12 preguntas por jugador y clasificación final.
 * Temporizador opcional, partida guardada en almacenamiento local y respuestas barajadas.
-* Selección uniformemente aleatoria de preguntas por categoría, sin repetición hasta agotarla dentro de la partida. Las opciones se barajan de nuevo en cada pregunta. Las referencias consultadas y la ficha original aparecen al resolver.
+* Selección aleatoria equilibrada por tema y tipo de pregunta, evitando encadenar fechas (máximo una por cada cuatro cuando hay alternativas), dando prioridad moderada a preguntas visuales y nuevas, sin repetir IDs hasta agotar la categoría dentro de la partida. Las opciones se barajan de nuevo en cada pregunta. Las referencias consultadas y la ficha original aparecen al resolver.
 
 ## Banco de preguntas
 
-| Categoría | Preguntas |
-|---|---:|
-| Geografía | 1.332 |
-| Historia | 1.474 |
-| Arte y literatura | 1.166 |
-| Ciencia y naturaleza | 1.379 |
-| Entretenimiento | 1.326 |
-| Deportes y ocio | 1.170 |
-| **Total** | **7.847** |
+| Categoría | Original auditado | Nuevas | Total |
+|---|---:|---:|---:|
+| Geografía | 1.332 | 11 | 1.343 |
+| Historia | 1.474 | 130 | 1.604 |
+| Arte y literatura | 1.166 | 12 | 1.178 |
+| Ciencia y naturaleza | 1.379 | 40 | 1.419 |
+| Entretenimiento | 1.326 | 21 | 1.347 |
+| Deportes y ocio | 1.170 | 15 | 1.185 |
+| **Total** | **7.847** | **229** | **8.076** |
 
-Todas tienen cuatro opciones diferentes, una respuesta marcada y un identificador de referencia. Se han auditado las 9.375 preguntas iniciales, retirando las que no superaron los criterios de contrastación o univocidad (incluidas las que carecían de referencia y no pudieron corroborarse). Consulta [la auditoría](AUDIT.md) y [el registro completo](data/question-audit.csv). Las comprobaciones automatizadas y específicas no equivalen a certificar manualmente cada hecho.
+Todas tienen cuatro opciones diferentes, una respuesta marcada y referencia. Se conservan las 7.847 preguntas auditadas (de las 9.375 iniciales), más 229 preguntas suplementarias de formulación variada y sus fuentes institucionales. Historia incorpora 130 preguntas sin fechas, sobre civilizaciones, sociedades, conflictos y conceptos. Consulta [la auditoría original](AUDIT.md), [el registro completo](data/question-audit.csv) y [el banco nuevo](data/extra-questions.json). Las comprobaciones automatizadas y específicas no equivalen a certificar manualmente cada hecho. Las 148 nuevas imágenes locales (98 cuadros, 25 montañas y 25 especies), de dominio público o licencia abierta, tienen atribución al revelar la respuesta y un [manifiesto de fuentes y derechos](data/pictures/manifest.json).
 
 ## Usar GitHub Pages
 
@@ -57,7 +58,7 @@ python -m http.server 8000
 
 La primera orden regenera el banco local usando los snapshots; la segunda añade mapas y fichas visuales de química. Si quieres intentar actualizar un snapshot, conserva primero una copia y quita del cache solo el archivo de la consulta que quieras renovar; usa `python tools/build_bank.py --refresh`. El script consulta únicamente los ficheros que falten y omite cuestiones ambiguas según su filtrado.
 
-Pruebas de interacción opcionales: instala Playwright para Node, su Chromium y ejecuta `node tests/playwright-test.cjs`. Para probar la voz neuronal sirve la raíz por HTTP (por ejemplo `python -m http.server 8765`) y ejecuta `node tests/audio-test.cjs`. También puedes ejecutar `python tests/validate_voice.py` (cobertura completa y tramas MP3), `node tests/profiles-test.cjs`, `node tests/profiles-browser-test.cjs` y `node tests/studio-test.cjs` (persistencia, movimiento, cámara y diseño). Si se modifica el banco de preguntas, hay que regenerar el índice y las grabaciones con `tools/render_voice.py`. La música puede regenerarse con NumPy y FFmpeg mediante `python tools/make_music.py`. Si usas un Chromium alternativo, indica su ruta mediante `CHROMIUM_PATH`.
+Pruebas de interacción opcionales: instala Playwright para Node, su Chromium y ejecuta `node tests/playwright-test.cjs`. Para probar la voz neuronal sirve la raíz por HTTP (por ejemplo `python -m http.server 8765`) y ejecuta `node tests/audio-test.cjs`. También puedes ejecutar `python tests/validate_voice.py` (cobertura completa y tramas MP3), `node tests/profiles-test.cjs`, `node tests/profiles-browser-test.cjs` y `node tests/studio-test.cjs` (persistencia, movimiento, cámara y diseño). La ampliación se comprueba mediante `python tests/validate_extra_questions.py`, `python tests/validate_pictures.py`, `node tests/variety-test.cjs`, `node tests/picture-test.cjs` y `node tests/celebration-test.cjs`. Si se modifica el banco original, hay que regenerar el índice y las grabaciones con `tools/render_voice.py`. Para ampliar mediante preguntas suplementarias, usa `tools/extend_voice.py`, que añade clips nuevos sin tocar los paquetes originales. La música puede regenerarse con NumPy y FFmpeg mediante `python tools/make_music.py`. Si usas un Chromium alternativo, indica su ruta mediante `CHROMIUM_PATH`.
 
 ## Estructura
 
