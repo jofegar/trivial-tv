@@ -1,0 +1,14 @@
+# Voz neuronal en español de España
+
+Estas grabaciones se han sintetizado localmente con **Piper** y la voz **es_ES-davefx-medium**. No se envían las preguntas a un servicio de voz ni se paga ninguna API; la televisión solo reproduce MP3. Las alternativas se ensamblan en el mismo orden aleatorio que muestra el juego. La voz procede del modelo del proyecto Piper, no de un intérprete contratado para este juego.
+
+- Motor de síntesis: Piper 1.9.3, https://github.com/OHF-Voice/piper1-gpl (GPL-3.0; usado como herramienta de generación, no se distribuye el ejecutable ni el modelo con el juego).
+- Modelo (repositorio de voces MIT) y ficha de procedencia: https://huggingface.co/rhasspy/piper-voices/tree/main/es/es_ES/davefx/medium ; ficha: https://huggingface.co/rhasspy/piper-voices/blob/main/es/es_ES/davefx/medium/MODEL_CARD
+- Dataset de la voz: https://github.com/OHF-Voice/voice-datasets ; licencia **CC0** según la ficha del modelo (la base flamenca rdh se licencia también CC0).
+- Método de generación reproducible: `tools/render_voice.py` (el motor y archivo ONNX se descargan únicamente en el ordenador que prepara los MP3).
+
+La narración requiere servir el juego por HTTP(S), incluido GitHub Pages; abrir directamente un archivo local en un navegador que prohíba XMLHttpRequest desde `file://` no activa las grabaciones.
+
+El archivo `index.json` relaciona el texto exacto de cada pregunta y de cada alternativa con un clip MP3; cada `pack-xxx.mp3` concatena clips MP3 independientes, permitiendo su lectura por rangos. El código de narración recorta esos rangos y une los clips en memoria en el orden elegido por la partida. Si el navegador no consigue reproducir el archivo por URL de Blob, se intenta con una URL de datos. No se fuerza la antigua voz robótica si falla: se utiliza solo una voz nativa española que indique explícitamente calidad neuronal/premium (cuando exista) o se mantiene la pregunta visible con opción de reintentar.
+
+SHA-256 del archivo del modelo usado: `d2c9224e122321aac3c33343957fff4d0f465226cb74c66b0f520ca3f8c0dd07` (modelo davefx-medium actual en el momento de generar estas grabaciones). El codificador produce MP3 mono CBR a 32 kb/s, 22.05 kHz; no requiere codecs de voz especializados ni un motor neuronal en el navegador.

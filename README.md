@@ -1,19 +1,19 @@
-# Trivial TV — Edición salón (v2.2)
+# Trivial TV — Edición salón (v3.0)
 
-Juego independiente de cultura general, inspirado en los tres modos de la edición de consola de 2009, incluida la versión de Wii, con diseño y preguntas propios. Diseñado para navegador de Smart TV Samsung (Tizen), ordenador y móvil. No necesita servidor, API de pago, instalación ni conexión a un servicio de preguntas durante la partida. No es una aplicación oficial de Trivial Pursuit.
+Juego independiente de cultura general, inspirado en los tres modos de la edición de consola de 2009, incluida la versión de Wii, con diseño y preguntas propios. Diseñado para navegador de Smart TV Samsung (Tizen), ordenador y móvil. No necesita servidor de aplicación, API de pago, instalación ni conexión a un servicio de preguntas durante la partida. La narración neuronal se sirve como MP3 desde el alojamiento estático (HTTP/S). No es una aplicación oficial de Trivial Pursuit.
 
 ## Jugar
 
-Abre `index.html`. Desde un alojamiento web, basta con abrir su URL en el navegador de la TV. Usa ↑ ↓ ← → para pasar entre botones y OK/Enter para seleccionar. También acepta ratón, táctil y teclado. La compatibilidad concreta depende de la versión del navegador Tizen; la prueba en la TV física queda pendiente.
+Abre la URL de GitHub Pages en el navegador de la TV. Para desarrollo local, sirve la carpeta con `python -m http.server 8765`; abrir `index.html` directamente puede impedir que el navegador cargue las grabaciones. Usa ↑ ↓ ← → para pasar entre botones y OK/Enter para seleccionar. También acepta ratón, táctil y teclado. La compatibilidad concreta depende de la versión del navegador Tizen; las pruebas automatizadas se han realizado en Chromium de escritorio simulando 1080p y móvil; la prueba en la TV física queda pendiente.
 
-* 1–6 jugadores locales. Nombres personalizables.
+* 1–6 jugadores locales. Nombres personalizables y guardados para partidas futuras, con teclado virtual pensado para el mando.
 * Clásico: tablero circular de 73 casillas y seis radios conectados al centro, rutas válidas según el dado, casillas de repetir tirada, seis quesitos y reto central con categoría escogida por los rivales.
 * Amigos y apuestas: ficha común, pronósticos, oportunidad de responder si falla otro jugador, puntos por categoría, duelos, seis eventos especiales, conquista y robo de quesitos y final por vidas. Las decisiones se adaptan a un único mando. No hay dinero ni compras.
 * Despeja el tablero: juego individual, casillas consumibles, multiplicadores, quesitos, reto final y dos clasificaciones de récords, por puntuación y por tiempo.
 * Preguntas con mapas originales derivados de Natural Earth y fichas visuales de química, siempre con cuatro opciones. Las preguntas numéricas y visuales usan opciones discretas, en lugar de los controles analógicos de la consola.
-* Perfiles locales y estadísticas por jugador.
-* Tablero ampliado para 1080p y mandos a distancia.
-* Narración automática en español de la pregunta y las cuatro opciones en el orden que realmente aparecen. Botón de repetición y controles independientes de música y voz. La música original baja de volumen mientras habla el narrador; el temporizador se pausa durante la lectura y continúa al acabar. Si el navegador no ofrece voz española, un motor local independiente (meSpeak) sintetiza las preguntas desde el propio sitio, sin APIs ni servicios externos de voz.
+* Perfiles locales persistentes, partidas guardadas, preferencias, historial y estadísticas por jugador. Los datos no se envían a ningún servidor: se guardan en el navegador (si permite almacenamiento local).
+* Tablero panorámico original en perspectiva SVG, casillas con relieve, anillos iluminados, marcador y vista cercana. Dado animado, previsualización de rutas y desplazamiento casilla a casilla con cámara de seguimiento y zoom. El movimiento se puede saltar o reanudar después de cerrar la partida.
+* Narración automática en español de la pregunta y las cuatro opciones en el orden que realmente aparecen. Botón de repetición y controles independientes de música y voz. La música original baja de volumen mientras habla el narrador; el temporizador se pausa durante la lectura y continúa al acabar. La voz neuronal española (Piper, davefx-medium) se ha sintetizado previamente; el navegador reproduce MP3 estándar y concatena los clips de las opciones en el orden barajado. No se fuerza la antigua voz robótica. Si la reproducción falla, se intenta una voz nativa española que indique explícitamente calidad neuronal/premium; si no existe, la pregunta sigue visible y se puede repetir o jugar sin narración.
 * Rápido: 12 preguntas por jugador y clasificación final.
 * Temporizador opcional, partida guardada en almacenamiento local y respuestas barajadas.
 * Selección uniformemente aleatoria de preguntas por categoría, sin repetición hasta agotarla dentro de la partida. Las opciones se barajan de nuevo en cada pregunta. Las referencias consultadas y la ficha original aparecen al resolver.
@@ -56,7 +56,7 @@ python -m http.server 8000
 
 La primera orden regenera el banco local usando los snapshots; la segunda añade mapas y fichas visuales de química. Si quieres intentar actualizar un snapshot, conserva primero una copia y quita del cache solo el archivo de la consulta que quieras renovar; usa `python tools/build_bank.py --refresh`. El script consulta únicamente los ficheros que falten y omite cuestiones ambiguas según su filtrado.
 
-Pruebas de interacción opcionales: instala Playwright para Node, su Chromium y ejecuta `node tests/playwright-test.cjs`. Para probar la voz de respaldo sirve la raíz por HTTP (por ejemplo `python -m http.server 8765`) y ejecuta `node tests/audio-test.cjs`. La música puede regenerarse con NumPy y FFmpeg mediante `python tools/make_music.py`. Si usas un Chromium alternativo, indica su ruta mediante `CHROMIUM_PATH`.
+Pruebas de interacción opcionales: instala Playwright para Node, su Chromium y ejecuta `node tests/playwright-test.cjs`. Para probar la voz neuronal sirve la raíz por HTTP (por ejemplo `python -m http.server 8765`) y ejecuta `node tests/audio-test.cjs`. También puedes ejecutar `python tests/validate_voice.py` (cobertura completa y tramas MP3), `node tests/profiles-test.cjs`, `node tests/profiles-browser-test.cjs` y `node tests/studio-test.cjs` (persistencia, movimiento, cámara y diseño). Si se modifica el banco de preguntas, hay que regenerar el índice y las grabaciones con `tools/render_voice.py`. La música puede regenerarse con NumPy y FFmpeg mediante `python tools/make_music.py`. Si usas un Chromium alternativo, indica su ruta mediante `CHROMIUM_PATH`.
 
 ## Estructura
 
@@ -67,7 +67,8 @@ Pruebas de interacción opcionales: instala Playwright para Node, su Chromium y 
 * `data/cache/`: snapshots CC0 de Wikidata, reproducibilidad del generador.
 * `tools/build_bank.py`, `tools/add_visuals.py`: generadores Python sin dependencias externas.
 * `audio/background.mp3` y `tools/make_music.py`: bucle instrumental original y su generador.
-* `audio.js`: controles y reproducción; `vendor/mespeak/`: aplicación de respaldo de texto a WAV, separada, con licencia GPL-3.0 y fuente de la distribución.
+* `audio.js`: controles, descarga por rangos y reproducción MP3; `audio/voice/`: clips neuronales empaquetados, índice y [procedencia](audio/voice/README.md); `tools/render_voice.py`: generador local reproducible.
+* `board-view.js`: render de perspectiva, vista cercana y animación de rutas. `profiles.js`: almacenamiento de nombres, historial y estadísticas.
 * `tests/`: validaciones de contenido, navegación y audio.
 * `SOURCES.md`: atribución, fuentes y límites.
 
