@@ -1,0 +1,44 @@
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict');
+const path=require('node:path');
+(async()=>{
+ const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,headless:true,args:['--no-sandbox']});
+ const page=await browser.newPage({viewport:{width:1920,height:1080}});
+ const errors=[];page.on('pageerror',e=>errors.push(String(e)));
+ await page.goto('file://'+path.resolve(__dirname,'../index.html'));
+ await page.waitForSelector('#newGame');
+ assert(await page.locator('#newGame').isEnabled());
+ await page.screenshot({path:'/tmp/trivial-menu.png'});
+ await page.waitForTimeout(100);await page.keyboard.press('Enter'); await page.waitForSelector('#start');await page.waitForTimeout(100);
+ await page.keyboard.press('Enter');await page.waitForSelector('#roll');await page.waitForTimeout(100);
+ await page.screenshot({path:'/tmp/trivial-board.png'});
+ const spots=await page.locator('.spot').count();assert.equal(spots,24);
+ await page.keyboard.press('Enter');await page.waitForSelector('[data-dir]');
+ await page.waitForTimeout(100);
+ await page.keyboard.press('ArrowDown');assert.equal(await page.evaluate(()=>document.activeElement.dataset.dir),'-1');
+ await page.keyboard.press('Enter');await page.waitForSelector('.answer');
+ assert.equal(await page.locator('.answer').count(),4);
+ await page.screenshot({path:'/tmp/trivial-question.png'});
+ const q=await page.evaluate(()=>JSON.parse(localStorage.getItem('trivial-tv-v1')).question);
+ await page.locator('[data-answer="'+q.a+'"]').click();await page.waitForSelector('#next');
+ assert.equal(await page.locator('.answer.correct').count(),1);
+ assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('trivial-tv-v1')).players[0].score),1);
+ await page.click('#next');await page.waitForSelector('#roll');
+ await page.reload();await page.click('#resume');await page.waitForSelector('#roll');
+ await page.click('#homeButton');await page.click('#newGame');await page.click('[data-setting="mode"][data-value="quick"]');await page.click('[data-setting="count"][data-value="1"]');await page.click('#start');
+ let used=new Set();
+ for(let i=0;i<12;i++){
+  const q=await page.evaluate(()=>JSON.parse(localStorage.getItem('trivial-tv-v1')).question);
+  assert(!used.has(q.id));used.add(q.id);await page.locator('[data-answer="'+q.a+'"]').click();await page.locator('#next').click();
+ }
+ await page.waitForSelector('#finish');assert((await page.locator('.result').innerText()).includes('12 pts'));
+ await page.click('#finish');await page.click('#newGame');await page.click('[data-setting="seconds"][data-value="20"]');await page.click('#start');await page.click('#homeButton');
+ let data=await page.evaluate(()=>JSON.parse(localStorage.getItem('trivial-tv-v1')));assert.equal(data.deadline,0);
+ await page.click('#resume');await page.waitForSelector('.answer');data=await page.evaluate(()=>JSON.parse(localStorage.getItem('trivial-tv-v1')));assert(data.deadline>Date.now());
+ assert.deepEqual(errors,[]);
+ console.log('OK: 1920×1080; mando flechas/OK, tablero, respuestas, persistencia, modo rápido completo, pausa/reanudación.');
+ await page.setViewportSize({width:390,height:844});await page.click('#homeButton');await page.screenshot({path:'/tmp/trivial-mobile.png'});
+ assert(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1));
+ console.log('OK: móvil sin desbordamiento horizontal.');
+ await browser.close();
+})().catch(e=>{console.error(e);process.exit(1);});
