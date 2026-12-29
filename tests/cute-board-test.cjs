@@ -1,0 +1,46 @@
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict');
+const path=require('node:path');
+const B=require('../board.js'),V=require('../board-view.js');
+(async()=>{
+ const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,headless:true,args:['--no-sandbox']});
+ const ctx=await browser.newContext({viewport:{width:1920,height:1080}});
+ const page=await ctx.newPage(),errors=[];page.on('pageerror',e=>errors.push(String(e)));
+ await page.addInitScript(()=>{try{localStorage.setItem('trivial-tv-settings-audio-v1',JSON.stringify({voice:false,music:false}));}catch(e){}});
+ const state=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('trivial-tv-v2')));
+ await page.goto(process.env.TEST_URL||'file://'+path.resolve(__dirname,'../index.html'));
+ await page.click('[data-mode="classic"]');await page.click('#start');await page.waitForSelector('#roll');
+ assert.equal(await page.locator('.stage-svg .node').count(),73);
+ assert.equal(await page.locator('.board-token .token-face').count(),2);assert.equal(await page.locator('.studio-score .score-avatar').count(),2);
+ await page.screenshot({path:'/tmp/trivial34-board-1080.png'});
+ await page.evaluate(()=>{const original=Math.random;Math.random=()=>.96;setTimeout(()=>{Math.random=original;},900);});
+ await page.click('#roll');await page.waitForSelector('[data-dest]');await page.waitForFunction(()=>document.querySelector('.node.selected-target'));
+ const rolled=await state(),route=rolled.destinations;assert(route.length>=2);assert.equal(await page.locator('#diceBadge .toy-die circle').count(),rolled.dice);
+ const all=await page.locator('.node.target').evaluateAll(nodes=>nodes.map(n=>({id:Number(n.dataset.node),lift:+n.dataset.lift,number:n.querySelector('.target-number').textContent,riser:n.querySelector('.tile-riser').getAttribute('d')})));
+ assert.equal(all.length,route.length);assert(all.every(n=>n.lift>=16&&n.number&&n.riser));
+ const first=route[0].id,second=route[1].id;
+ const find=id=>page.locator('.node.target[data-node="'+id+'"]');
+ assert.equal(await find(first).getAttribute('data-selected'),'true');
+ await page.locator('[data-dest="'+second+'"]').focus();assert.equal(await find(first).getAttribute('data-lift'),'16');assert.equal(await find(second).getAttribute('data-lift'),'29');
+ const p2=route[1].path.map(id=>{const n=B.nodes[id],p=V.project(n.x,n.y);return (Math.round(p.x*10)/10)+','+(Math.round(p.y*10)/10);});
+ assert.equal(await page.locator('#board-route-preview').getAttribute('d'),'M'+p2.join('L'));
+ assert.equal(await page.locator('#board-route-preview-under').getAttribute('d'),'M'+p2.join('L'));
+ assert.equal(await find(second).locator('.tile-pillow').getAttribute('transform'),'translate(0 -29)');
+ const wall=await find(second).locator('.tile-riser').getAttribute('d');assert.equal(wall,await find(second).locator('.tile-riser').getAttribute('data-focus-d'));assert.notEqual(wall,await find(second).locator('.tile-riser').getAttribute('data-rest-d'));
+ await page.screenshot({path:'/tmp/trivial34-choose-1080.png'});
+ await page.setViewportSize({width:1280,height:720});await page.screenshot({path:'/tmp/trivial34-choose-720.png'});assert(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1));
+ await page.setViewportSize({width:390,height:844});await page.screenshot({path:'/tmp/trivial34-choose-mobile.png'});assert(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1));
+ await page.setViewportSize({width:1920,height:1080});
+ // The raised SVG tile remains mouse-selectable; its first movement and
+ // landing still go through the original exact-length graph route.
+ await page.evaluate(()=>{window.stepLog=[];const original=GameAudio.effect;GameAudio.effect=function(kind){if(kind==='step'){const scene=document.querySelector('.board-scene'),token=document.querySelector('.active-token');stepLog.push([Number(scene.dataset.step),token.getAttribute('transform')]);}return original(kind);};});
+ await find(second).locator('.tile-face').hover();
+ await find(second).locator('.tile-face').click();await page.waitForSelector('.board-scene.is-moving');
+ await page.waitForFunction(()=>Number(document.querySelector('#board-camera').dataset.scale)>1);
+ await page.waitForFunction(()=>JSON.parse(localStorage.getItem('trivial-tv-v2')).stage!=='moving',{},{timeout:20000});
+ const after=await state();assert.equal(after.players[0].pos,second);
+ const steps=await page.evaluate(()=>stepLog);assert.equal(steps.length,route[1].path.length-1);
+ steps.forEach((v,i)=>{assert.equal(v[0],i+1);assert.equal(v[1],'translate('+p2[i+1].replace(',',' ')+')');});
+ assert.deepEqual(errors,[]);await browser.close();
+ console.log('OK: 73 casillas, fichas sonrientes, destinos realmente elevados + medallones, foco cambia altura y pared, ruta intacta, clic SVG y llegada por casilla sincronizada. Capturas 1080/720/móvil.');
+})().catch(err=>{console.error(err);process.exit(1);});

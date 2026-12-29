@@ -17,8 +17,28 @@ def synth(name,duration,fn):
         with wave.open(str(wav),'wb') as f:
             f.setnchannels(1);f.setsampwidth(2);f.setframerate(SR);f.writeframes(struct.pack('<'+'h'*len(frames),*frames))
         subprocess.run(['ffmpeg','-y','-loglevel','error','-i',str(wav),'-codec:a','libmp3lame','-b:a','64k',str(ROOT/(name+'.mp3'))],check=True)
-synth('step',.095,lambda t:.62*impact(t))
-synth('dice',.62,lambda t:sum(impact(t-start,.32*(1-start*.7)) for start in (.02,.08,.15,.23,.32,.43,.56)))
+# Elastic spring-like cartoon bounce, with a pitch drop, rebound and damped wobble.
+def boing(t):
+    p=2*math.pi*(225*t+220*.05*(1-math.exp(-t/.05))) + 1.9*math.sin(2*math.pi*11*t)*math.exp(-t*7)
+    return .69*math.exp(-t*8)*min(1,t/.012)*(math.sin(p)+.20*math.sin(2*p)+.075*math.sin(3*p))
+# Hard resin dice contacting a wooden surface: broadband contact impulse, short low
+# resonances and irregular diminishing bounces. No sustained metallic sinusoid.
+wood_rng=random.Random(348419)
+contacts=[(.015,.85,1.0),(.067,.48,.91),(.106,.69,1.13),(.173,.42,.94),(.238,.57,1.05),(.314,.40,.87),(.405,.28,1.12),(.492,.17,.97),(.548,.09,1.03)]
+def wood(t,start,amp,tune):
+    x=t-start
+    if x<0 or x>.085:return 0
+    attack=min(1,x/.0015)
+    transient=.60*wood_rng.uniform(-1,1)*math.exp(-x*185)
+    body=.30*math.sin(2*math.pi*210*tune*x)*math.exp(-x*58)+.24*math.sin(2*math.pi*365*tune*x)*math.exp(-x*85)+.11*math.sin(2*math.pi*690*tune*x)*math.exp(-x*123)
+    return amp*attack*(transient+body)
+synth('step',.235,boing)
+synth('dice',.57,lambda t:sum(wood(t,*c) for c in contacts))
+# Keep the pre-existing fanfare percussion RNG sequence unchanged. New wood
+# contacts have their own RNG; advance the legacy sequence exactly as before.
+for i in range(int(SR*.095)): impact(i/SR)
+for i in range(int(SR*.62)):
+    for start in (.02,.08,.15,.23,.32,.43,.56):impact(i/SR-start,.32*(1-start*.7))
 # Single gliding confirmation tone, not a composed melody.
 synth('correct',.47,lambda t:.47*math.exp(-t*5)*(math.sin(2*math.pi*(560*t+380*t*t))+.19*math.sin(2*math.pi*(1120*t+760*t*t))))
 synth('incorrect',.39,lambda t:.38*math.exp(-t*4)*(math.sin(2*math.pi*(235*t-100*t*t))+.25*math.sin(2*math.pi*(470*t-200*t*t))))
