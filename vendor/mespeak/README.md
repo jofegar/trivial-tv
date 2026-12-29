@@ -1,0 +1,3 @@
+# Optional standalone Spanish speech renderer
+meSpeak.js 2.0.7 by Norbert Landsteiner, mass:werk, based on eSpeak and speak.js. The unmodified upstream runtime, Spanish voice, license and corresponding full JavaScript source were extracted from the official release: https://www.masswerk.at/mespeak/mespeak.zip . See License.txt and src/. Upstream projects: https://github.com/kripken/speak.js and https://espeak.sourceforge.net/ .
+The independent renderer.html document accepts text via postMessage and returns a WAV data URL. Its wrapper is GPL-3.0-or-later, like the included renderer. No network request is made to an online TTS service and the main application does not modify the synthesizer. Only the Spanish voice is bundled.

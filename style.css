@@ -51,3 +51,22 @@ header{background:#10203a9c;box-shadow:0 12px 30px #0003}
 .visual-question.revealed .visual-element b{font-size:1.75rem}
 .visual-question.revealed .answer{min-height:3.65rem}
 @media(max-width:850px){.question.panel{padding:.8rem}.visual-question h2{font-size:1.55rem}.visual-question.revealed .answer{min-height:3.1rem}}
+/* Expanded board for a living-room view and independent audio controls. */
+.audio-toggle{white-space:nowrap;min-width:5rem}.audio-toggle[aria-pressed="false"]{color:#a6b0c5;opacity:.72}
+.question-tools{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;justify-content:flex-end}
+.voice-status{min-height:1rem;color:#c9d7ed;font-size:.73rem;text-align:right;margin:.2rem .25rem 0}
+.voice-status:empty{min-height:0;margin:0}
+@media(min-width:851px){
+ .board-view header{padding:.5rem 1.65rem;min-height:3.75rem}
+ .board-view header .brand-mark{width:2.5rem;height:2.5rem;font-size:1.55rem}
+ .board-view main{padding:.7rem 1.5rem .65rem;max-width:1920px}
+ .board-view .play-grid{grid-template-columns:minmax(0,1.52fr) minmax(17rem,.86fr);gap:.8rem}
+ .board-view .board-panel{padding:.55rem .65rem .45rem}
+ .board-view .wheel{width:min(100%,75vh);border-width:3px}
+ .board-view .legend{margin:.5rem 0 .1rem}
+ .board-view footer{padding:.42rem 1.5rem}
+ .board-view .turn-panel{padding:1rem;margin-bottom:.65rem}
+ .board-view .scorelist{gap:.22rem}
+}
+@media(max-width:850px){.header-right{gap:.38rem}.header-right .audio-toggle{padding:.45rem .6rem!important;font-size:.7rem!important}.question-tools{justify-content:flex-start}.voice-status{text-align:left}.wheel{width:min(88vw,560px)}}
+@media(max-width:480px){header{align-items:flex-start}.header-right{display:grid;grid-template-columns:auto;gap:.25rem}.header-right .audio-toggle{min-width:0}.question-tools{width:100%}.question-tools button{font-size:.77rem!important}}

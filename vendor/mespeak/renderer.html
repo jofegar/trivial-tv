@@ -1,0 +1,24 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><title>Standalone speech renderer</title>
+<script src="mespeak.js"></script><script>
+/* Standalone generic text-to-WAV adapter. GPL-3.0-or-later. */
+(function(){
+'use strict';
+var ready=false,queue=[],origin=location.origin==='null'?'*':location.origin;
+function send(message){parent.postMessage(message,origin);}
+function flush(){
+ if(!ready||!queue.length)return;
+ var command=queue.shift();
+ meSpeak.speak(command.text,{voice:'es',speed:159,pitch:49,amplitude:100,wordgap:1,rawdata:'data-url'},function(ok,id,result){
+  send({kind:'trivial-speech-result',id:command.id,ok:!!ok&&typeof result==='string',data:result||null});
+  flush();
+ });
+}
+addEventListener('message',function(event){
+ if(event.source!==parent||(origin!=='*'&&event.origin!==origin))return;
+ var m=event.data;
+ if(!m||m.kind!=='trivial-speech-render'||typeof m.text!=='string'||m.text.length>2500)return;
+ queue=[m];flush();
+});
+meSpeak.loadVoice('es',function(ok){ready=!!ok;send({kind:'trivial-speech-ready',ok:ready});if(ready)flush();});
+})();
+</script></html>

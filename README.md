@@ -1,4 +1,4 @@
-# Trivial TV — Edición salón (v2.0)
+# Trivial TV — Edición salón (v2.1)
 
 Juego independiente de cultura general, inspirado en los tres modos de la edición de consola de 2009, incluida la versión de Wii, con diseño y preguntas propios. Diseñado para navegador de Smart TV Samsung (Tizen), ordenador y móvil. No necesita servidor, API de pago, instalación ni conexión a un servicio de preguntas durante la partida. No es una aplicación oficial de Trivial Pursuit.
 
@@ -12,9 +12,11 @@ Abre `index.html`. Desde un alojamiento web, basta con abrir su URL en el navega
 * Despeja el tablero: juego individual, casillas consumibles, multiplicadores, quesitos, reto final y dos clasificaciones de récords, por puntuación y por tiempo.
 * Preguntas con mapas originales derivados de Natural Earth y fichas visuales de química, siempre con cuatro opciones. Las preguntas numéricas y visuales usan opciones discretas, en lugar de los controles analógicos de la consola.
 * Perfiles locales y estadísticas por jugador.
+* Tablero ampliado para 1080p y mandos a distancia.
+* Narración automática en español de la pregunta y las cuatro opciones en el orden que realmente aparecen. Botón de repetición y controles independientes de música y voz. La música original baja de volumen mientras habla el narrador; el temporizador se pausa durante la lectura y continúa al acabar. Si el navegador no ofrece voz española, un motor local independiente (meSpeak) sintetiza las preguntas desde el propio sitio, sin APIs ni servicios externos de voz.
 * Rápido: 12 preguntas por jugador y clasificación final.
 * Temporizador opcional, partida guardada en almacenamiento local y respuestas barajadas.
-* Sin repetición de una pregunta en la misma categoría hasta agotar sus preguntas. Las referencias de Wikidata aparecen al resolver.
+* Selección uniformemente aleatoria de preguntas por categoría, sin repetición hasta agotarla dentro de la partida. Las opciones se barajan de nuevo en cada pregunta. Las referencias de Wikidata aparecen al resolver.
 
 ## Banco de preguntas
 
@@ -54,7 +56,7 @@ python -m http.server 8000
 
 La primera orden regenera el banco local usando los snapshots; la segunda añade mapas y fichas visuales de química. Si quieres intentar actualizar un snapshot, conserva primero una copia y quita del cache solo el archivo de la consulta que quieras renovar; usa `python tools/build_bank.py --refresh`. El script consulta únicamente los ficheros que falten y omite cuestiones ambiguas según su filtrado.
 
-Pruebas de interacción opcionales: instala Playwright para Node, su Chromium y ejecuta `node tests/playwright-test.cjs`. Si usas un Chromium alternativo, indica su ruta mediante `CHROMIUM_PATH`.
+Pruebas de interacción opcionales: instala Playwright para Node, su Chromium y ejecuta `node tests/playwright-test.cjs`. Para probar la voz de respaldo sirve la raíz por HTTP (por ejemplo `python -m http.server 8765`) y ejecuta `node tests/audio-test.cjs`. La música puede regenerarse con NumPy y FFmpeg mediante `python tools/make_music.py`. Si usas un Chromium alternativo, indica su ruta mediante `CHROMIUM_PATH`.
 
 ## Estructura
 
@@ -64,7 +66,9 @@ Pruebas de interacción opcionales: instala Playwright para Node, su Chromium y 
 * `data/questions.json`: mismo banco, formato abierto editable.
 * `data/cache/`: snapshots CC0 de Wikidata, reproducibilidad del generador.
 * `tools/build_bank.py`, `tools/add_visuals.py`: generadores Python sin dependencias externas.
-* `tests/`: validaciones de contenido y navegación.
+* `audio/background.mp3` y `tools/make_music.py`: bucle instrumental original y su generador.
+* `audio.js`: controles y reproducción; `vendor/mespeak/`: aplicación de respaldo de texto a WAV, separada, con licencia GPL-3.0 y fuente de la distribución.
+* `tests/`: validaciones de contenido, navegación y audio.
 * `SOURCES.md`: atribución, fuentes y límites.
 
 No hay cuentas, publicidad, analítica, credenciales ni datos personales de los jugadores en ningún servidor. El juego es una implementación independiente, no afiliada a Nintendo, EA ni Hasbro; no contiene sus gráficos, música, voces ni preguntas. Los nombres, las puntuaciones y la partida se guardan en el navegador utilizado.

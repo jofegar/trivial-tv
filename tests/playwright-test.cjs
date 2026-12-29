@@ -6,6 +6,7 @@ const KEY='trivial-tv-v2';
 (async()=>{
  const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,headless:true,args:['--no-sandbox']});
  const page=await browser.newPage({viewport:{width:1920,height:1080}});
+ await page.addInitScript(()=>{try{localStorage.setItem('trivial-tv-settings-audio-v1',JSON.stringify({voice:false,music:false}));}catch(e){}});
  const errors=[];page.on('pageerror',e=>errors.push(String(e)));
  const state=()=>page.evaluate(k=>JSON.parse(localStorage.getItem(k)),KEY);
  const set=async s=>{await page.evaluate(({k,s})=>localStorage.setItem(k,JSON.stringify(s)),{k:KEY,s});await page.reload();await page.click('#resume');};
@@ -19,7 +20,7 @@ const KEY='trivial-tv-v2';
  assert.equal(await page.locator('#bankCount').textContent(),'9375 preguntas');
  await page.screenshot({path:'/tmp/wii-menu.png'});await page.keyboard.press('Enter');await wait('#start');await page.keyboard.press('Enter');await wait('#roll');
  let base=await state();assert.equal(await page.locator('.node').count(),73);assert.equal(base.players[0].pos,72);
- await page.screenshot({path:'/tmp/wii-board.png'});await page.keyboard.press('Enter');await wait('[data-dest]');assert(await page.locator('[data-dest]').count()>0);await page.keyboard.press('Enter');await page.waitForTimeout(150);
+ assert(await page.locator('.wheel').evaluate(n=>n.getBoundingClientRect().width>=780));await page.screenshot({path:'/tmp/wii-board.png'});await page.keyboard.press('Enter');await wait('[data-dest]');assert(await page.locator('[data-dest]').count()>0);await page.keyboard.press('Enter');await page.waitForTimeout(150);
  // First real roll from centre may land on HQ or a category, or on a bonus.
  assert((await state()).stage!=='choose');
  await seeded(base,'classic',s=>landSeed(s,0));await page.click('[data-dest="0"]');await wait('[data-answer]');assert.equal(await qCount(),4);await correct();await wait('#next');assert((await state()).players[0].pieces.includes(0));await page.click('#next');await wait('#roll');
