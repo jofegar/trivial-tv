@@ -20,12 +20,12 @@ const assert=require('node:assert/strict');
  const d=await page.evaluate(async()=>{let s=JSON.parse(localStorage.getItem('trivial-tv-v2'));let i=await fetch('audio/voice/index.json?v=neural2').then(r=>r.json());return {diag:GameAudio.diagnostics(),expected:[i.questions[s.question.q],...s.question.o.flatMap((o,n)=>[i.cues[n],i.answers[o]])],duration:document.getElementById('narrationAudio').duration,source:document.getElementById('narrationAudio').src.slice(0,24),volume:document.getElementById('backgroundMusic').volume,paused:document.getElementById('narrationAudio').paused};});
  console.log('Audio neuronal',JSON.stringify(d));assert(d.duration>2);assert(d.source.startsWith('blob:')||d.source.startsWith('data:audio/'));assert(d.diag.neuralReady);assert.equal(d.diag.engine,'neural');assert.deepEqual(d.diag.plan,d.expected,'La grabación debe respetar el orden barajado');assert(d.diag.musicPlaying);assert(Math.abs(d.diag.narrationRate-.84)<.001);assert.equal(await page.evaluate(()=>GameAudio.effect('dice')),false,'Efectos no deben solaparse con narración');assert(d.volume<.06);assert(!d.paused);assert(ranges.some(r=>r.startsWith('bytes=')));
  // Turning narration off must resume the countdown immediately.
- await page.click('#voiceToggle');s=await state();assert(s.deadline>Date.now());assert.equal(await page.locator('#voiceToggle').getAttribute('aria-pressed'),'false');assert(await page.evaluate(()=>document.getElementById('narrationAudio').paused));
+ await page.click('#settingsButton');await page.click('#voiceToggle');assert.equal((await state()).deadline,0,'Ajustes pausa la partida');await page.click('#closeSettings');s=await state();assert(s.deadline>Date.now());assert.equal(await page.locator('#voiceToggle').getAttribute('aria-pressed'),'false');assert(await page.evaluate(()=>document.getElementById('narrationAudio').paused));
  assert(await page.evaluate(()=>document.getElementById('backgroundMusic').volume>.1));
  // Repeat enables narration and uses a cached local render.
  const count=ranges.length;await page.click('#repeatVoice');await page.waitForFunction(()=>!document.getElementById('narrationAudio').paused);
  assert.equal((await state()).deadline,0);assert.equal(await page.locator('#voiceToggle').getAttribute('aria-pressed'),'true');assert.equal(ranges.length,count,'Repetir no debe descargar de nuevo la grabación');
- await page.click('#musicToggle');assert(await page.evaluate(()=>document.getElementById('backgroundMusic').paused));
+ await page.click('#settingsButton');await page.click('#musicToggle');await page.click('#closeSettings');assert(await page.evaluate(()=>document.getElementById('backgroundMusic').paused));
  // Answering aborts current audio; the answer reveal remains intact.
  s=await state();await page.click('[data-answer="'+s.question.a+'"]');await page.waitForSelector('#next');assert(await page.evaluate(()=>document.getElementById('narrationAudio').paused));assert.equal(await page.locator('.answer.correct').count(),1);
  assert.deepEqual(errors,[]);
@@ -69,7 +69,7 @@ const assert=require('node:assert/strict');
   await fx.waitForFunction(ch=>GameAudio.diagnostics().musicChanges>ch&&backgroundMusic.duration>40&&!backgroundMusic.paused,m.changes);
  }
  assert.equal(new Set(played.slice(0,4)).size,4);console.log('OK playlist real sin repeticiones inmediatas:',played.join(', '));
- const current=await fx.evaluate(()=>GameAudio.diagnostics().musicTrack);await fx.click('#musicToggle');assert(await fx.evaluate(()=>backgroundMusic.paused));await fx.click('#musicToggle');await fx.waitForFunction(()=>!backgroundMusic.paused);assert.equal(await fx.evaluate(()=>GameAudio.diagnostics().musicTrack),current);
+ const current=await fx.evaluate(()=>GameAudio.diagnostics().musicTrack);await fx.click('#settingsButton');await fx.click('#musicToggle');assert(await fx.evaluate(()=>backgroundMusic.paused));await fx.click('#musicToggle');await fx.waitForFunction(()=>!backgroundMusic.paused);assert.equal(await fx.evaluate(()=>GameAudio.diagnostics().musicTrack),current);
 
  assert.equal(await fx.evaluate(()=>GameAudio.effect('dice')),true);
  await fx.waitForFunction(()=>GameAudio.diagnostics().effectPlaying&&GameAudio.diagnostics().effectKind==='dice');

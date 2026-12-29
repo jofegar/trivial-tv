@@ -14,6 +14,8 @@
      MAX_HISTORY=100, MAX_IDS=600, MAX_SOLO=100,
      MODES=['classic','friends','clear','quick'],
      TIMES=[0,20,30,60],
+     BOARD_THEMES=['classic','festive','sylvanian','marvel','warhammer'],
+     TOKEN_THEMES=['classic','marvel','cats','sylvanian'],
      memory={}, dirty={}, available=true, idCounter=0;
  function own(o,k){return o!=null&&Object.prototype.hasOwnProperty.call(o,k);}
  function validObj(o){return o&&typeof o==='object'&&!Array.isArray(o);}
@@ -99,15 +101,17 @@
   if(validObj(old)){r.profiles=profilesFrom(old.profiles);r.solo=soloFrom(old.solo);}
   return r;
  }
+ function theme(value,allowed){return typeof value==='string'&&allowed.indexOf(value)>=0?value:'classic';}
  function settingsFrom(raw,priorCount){
   raw=validObj(raw)?raw:{};
-  var mode=MODES.indexOf(raw.mode)>=0?raw.mode:'classic',names=arr(raw.names);
+  var mode=MODES.indexOf(raw.mode)>=0?raw.mode:'classic',names=arr(raw.names),themes=arr(raw.tokenThemes);
   var count=clampCount(raw.count);
   if(mode==='clear'&&priorCount!=null)count=clampCount(priorCount);
   if(mode==='friends'&&count<2)count=2;
   var seconds=int(raw.seconds,0);
   return {count:count,names:Array.from({length:6},function(_,i){return name(names[i],i);}),
-   seconds:TIMES.indexOf(seconds)>=0?seconds:0,mode:mode,solo:raw.solo==='speed'?'speed':'score'};
+   seconds:TIMES.indexOf(seconds)>=0?seconds:0,mode:mode,solo:raw.solo==='speed'?'speed':'score',
+   boardTheme:theme(raw.boardTheme,BOARD_THEMES),tokenThemes:Array.from({length:6},function(_,i){return theme(themes[i],TOKEN_THEMES);})};
  }
  function loadSettings(){
   var raw=read(SETTINGS);
@@ -115,7 +119,7 @@
   var game=read(OLD_GAME), legacy=validObj(game)&&Array.isArray(game.players)&&game.players.length>0;
   if(legacy){
    var players=game.players.slice(0,6);
-   return settingsFrom({count:players.length,names:players.map(function(p){return validObj(p)?p.name:null;}),seconds:game.seconds,mode:game.mode,solo:game.solo});
+   return settingsFrom({count:players.length,names:players.map(function(p){return validObj(p)?p.name:null;}),seconds:game.seconds,mode:game.mode,solo:game.solo,boardTheme:game.boardTheme,tokenThemes:players.map(function(p){return validObj(p)?p.theme:null;})});
   }
   // Previous completed games may have familiar profile names even if there is
   // no resume file left; restore those names instead of always defaulting.
@@ -123,9 +127,14 @@
   return settingsFrom({count:oldNames.length||2,names:oldNames,seconds:0,mode:'classic',solo:'score'});
  }
  function saveSettings(settings){
-  var before=loadSettings();
-  var clean=settingsFrom(settings,before.count);
-  write(SETTINGS,{version:1,count:clean.count,names:clean.names,seconds:clean.seconds,mode:clean.mode,solo:clean.solo});
+  var before=loadSettings(),raw=validObj(settings)?settings:{},merged={};
+  Object.keys(raw).forEach(function(k){if(k!=='__proto__')merged[k]=raw[k];});
+  // Older settings callers and solo/short rosters must not erase unused slots.
+  if(!own(raw,'boardTheme'))merged.boardTheme=before.boardTheme;
+  if(!own(raw,'tokenThemes'))merged.tokenThemes=before.tokenThemes;
+  else if(Array.isArray(raw.tokenThemes))merged.tokenThemes=Array.from({length:6},function(_,i){return own(raw.tokenThemes,i)?raw.tokenThemes[i]:before.tokenThemes[i];});
+  var clean=settingsFrom(merged,before.count);
+  write(SETTINGS,{version:1,count:clean.count,names:clean.names,seconds:clean.seconds,mode:clean.mode,solo:clean.solo,boardTheme:clean.boardTheme,tokenThemes:clean.tokenThemes});
   return clean;
  }
  function newGameId(){
@@ -178,7 +187,7 @@
  }
  function resetSettings(){
   var defaults=settingsFrom({});
-  return write(SETTINGS,{version:1,count:defaults.count,names:defaults.names,seconds:0,mode:'classic',solo:'score'});
+  return write(SETTINGS,{version:1,count:defaults.count,names:defaults.names,seconds:0,mode:'classic',solo:'score',boardTheme:defaults.boardTheme,tokenThemes:defaults.tokenThemes});
  }
  return {loadSettings:loadSettings,saveSettings:saveSettings,newGameId:newGameId,
   recordGame:recordGame,records:records,storageAvailable:storageAvailable,

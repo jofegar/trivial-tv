@@ -26,7 +26,7 @@ assert.equal(P.loadSettings().names[0],'Jugador 1');
 assert.equal(P.storageAvailable(),true);
 P.saveSettings({names:['Alex','Ana','Marta','Ñu','😀',''],mode:'friends',count:4,seconds:30,solo:'score'});
 P=browser(blank);
-assert.deepEqual(json(P.loadSettings()),{names:['Alex','Ana','Marta','Ñu','😀','Jugador 6'],mode:'friends',count:4,seconds:30,solo:'score'});
+assert.deepEqual(json(P.loadSettings()),{names:['Alex','Ana','Marta','Ñu','😀','Jugador 6'],mode:'friends',count:4,seconds:30,solo:'score',boardTheme:'classic',tokenThemes:Array(6).fill('classic')});
 // Solo play must not erase the preferred multi-player count or the roster.
 P.saveSettings({names:P.loadSettings().names,mode:'clear',count:1,seconds:60,solo:'speed'});
 assert.equal(browser(blank).loadSettings().count,4);
@@ -98,4 +98,20 @@ assert.equal(Q.records().history.length,1);
 const capped=browser(localStore());
 for(let i=0;i<103;i++){const g=state(capped,['Uno']);g.finishedAt+=i;assert(capped.recordGame(g,[0]));}
 assert.equal(capped.records().history.length,100);assert.equal(capped.records().profiles.Uno.games,103);
-console.log('OK: roster/preferences, reload, legacy migration, profile stats, ties, solo records, idempotency, history limits, storage denial.');
+// Board theme and six independent token-theme slots survive reloads and older writes.
+const themed=localStore({[PREF]:JSON.stringify({version:1,count:6,names:['Alex','Ana','Clara','Roberto','Luna','Marta'],mode:'classic',seconds:30,solo:'score'})});
+let T=browser(themed);assert.equal(T.loadSettings().boardTheme,'classic');assert.deepEqual(json(T.loadSettings().tokenThemes),Array(6).fill('classic'));
+let ts=T.loadSettings();ts.boardTheme='warhammer';ts.tokenThemes=['marvel','cats','sylvanian','classic','cats','marvel'];T.saveSettings(ts);
+T=browser(themed);assert.equal(T.loadSettings().boardTheme,'warhammer');assert.deepEqual(json(T.loadSettings().tokenThemes),['marvel','cats','sylvanian','classic','cats','marvel']);
+T.saveSettings({names:T.loadSettings().names,count:1,mode:'clear',seconds:20,solo:'speed'});
+T=browser(themed);assert.equal(T.loadSettings().count,6);assert.equal(T.loadSettings().boardTheme,'warhammer');
+assert.deepEqual(json(T.loadSettings().tokenThemes),['marvel','cats','sylvanian','classic','cats','marvel']);
+ts=T.loadSettings();ts.boardTheme='festive';ts.tokenThemes=['cats'];T.saveSettings(ts);
+assert.deepEqual(json(browser(themed).loadSettings().tokenThemes),['cats','cats','sylvanian','classic','cats','marvel']);
+T=browser(themed);ts=T.loadSettings();ts.boardTheme='../../evil';ts.tokenThemes=['bad',null,{},'MARVEL','classic','sylvanian','marvel'];T.saveSettings(ts);
+assert.equal(browser(themed).loadSettings().boardTheme,'classic');assert.deepEqual(json(browser(themed).loadSettings().tokenThemes),['classic','classic','classic','classic','classic','sylvanian']);
+const legacyTheme=localStore({[OLD_STATE]:JSON.stringify({players:[{name:'Clara',theme:'cats'},{name:'Roberto',theme:'marvel'},{name:'Ana',theme:'unknown'}],boardTheme:'sylvanian',mode:'friends',seconds:20,solo:'score'}),[OLD_STATS]:oldStats});
+const LT=browser(legacyTheme);assert.equal(LT.loadSettings().boardTheme,'sylvanian');assert.deepEqual(json(LT.loadSettings().tokenThemes),['cats','marvel','classic','classic','classic','classic']);assert.equal(LT.records().profiles.Clara.wins,3);
+LT.saveSettings(LT.loadSettings());assert.equal(browser(legacyTheme).loadSettings().boardTheme,'sylvanian');assert.equal(LT.records().profiles.Clara.wins,3);
+LT.resetSettings();assert.equal(browser(legacyTheme).loadSettings().boardTheme,'classic');assert.deepEqual(json(browser(legacyTheme).loadSettings().tokenThemes),Array(6).fill('classic'));assert.equal(LT.records().profiles.Clara.wins,3);
+console.log('OK: roster/preferences, themes and legacy migration, reload, profile stats, ties, solo records, idempotency, history limits, storage denial.');
