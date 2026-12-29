@@ -2,7 +2,7 @@
    Logical paths/adjacency are kept in board.js. No WebGL or external artwork. */
 (function(root,factory){var v=factory(root);if(typeof module==='object'&&module.exports)module.exports=v;else root.TriviaBoardView=v;})(typeof window!=='undefined'?window:globalThis,function(win){
 'use strict';
-var W=1240,H=760,CX=620,CY=375,CLOSE_SCALE=3.0,frame=null,sequence=0;
+var W=1240,H=760,CX=620,CY=375,CLOSE_SCALE=2.5,frame=null,sequence=0;
 function esc(s){return String(s).replace(/[&<>"']/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m];});}
 function fixed(v){return Math.round(v*10)/10;}
 function project(x,y){return {x:CX+(x-50)*11.65*(.86+.003*y),y:CY+(y-50)*6.85};}
@@ -65,9 +65,8 @@ function render(B,cats,colors,state,routeText){
  var players=state.mode==='friends'?[{id:'shared',index:state.turn,pos:state.shared,name:state.players[state.turn].name,pieces:state.players[state.turn].pieces}]:state.players.map(function(p,i){return {id:i,index:i,pos:p.pos,name:p.name,pieces:p.pieces};});
  players.forEach(function(p){(groups[p.pos]||(groups[p.pos]=[])).push(p);});
  var tokens=players.map(function(p){var group=groups[p.pos],i=group.indexOf(p),n=B.nodes[p.pos]||B.nodes[B.center],loc=project(n.x,n.y),col=group.length===1?0:(i%3-(Math.min(group.length,3)-1)/2)*21,row=group.length<4?0:(Math.floor(i/3)-.5)*22;loc.x+=col;loc.y+=row;return tokenGraphic(p.id,p.name,p.index,p.pieces,cats,tokenColor(p.index,colors),p.index===state.turn,loc);}).join('');
- return '<div class="wheel board-scene"><svg class="stage-svg" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" role="img" aria-label="Tablero de seis categorías con 73 casillas y fichas">'+defs(cats)+
+ return '<div class="wheel board-scene"><div id="board-camera" class="camera-world" data-scale="1.000"><svg class="stage-svg board-art" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" role="img" aria-label="Tablero de seis categorías con 73 casillas y fichas">'+defs(cats)+
  '<rect width="1240" height="760" rx="20" fill="url(#board-floor)"/>'+floor+
- '<g id="board-camera" transform="translate(0 0) scale(1)">'+
  '<path d="'+ring(49.7)+'" transform="translate(0 17)" fill="#080f1d" stroke="#273c5b" stroke-width="19"/>'+
  '<path d="'+ring(49.1)+'" fill="url(#board-table)" stroke="#694ec1" stroke-width="5"/>'+
  '<path d="'+ring(48.35)+'" fill="none" stroke="#623eb4" stroke-width="9" opacity=".22"/><path d="'+ring(48.35)+'" fill="none" stroke="#c3a9ff" stroke-width="2.7"/>'+
@@ -76,43 +75,64 @@ function render(B,cats,colors,state,routeText){
  '<path d="'+edge.join(' ')+'" fill="none" stroke="#071321" stroke-width="29" stroke-linecap="round" stroke-linejoin="round"/>'+
  '<path d="'+edge.join(' ')+'" fill="none" stroke="url(#board-track)" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>'+tiles+centerShape+
  '<path id="board-route-preview" d="" fill="none" stroke="#ffffff" stroke-width="8" stroke-dasharray="14 12" opacity=".87" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>'+
- '<path id="board-route-progress" d="" fill="none" stroke="#ffdc72" stroke-width="10" opacity=".82" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>'+
- '<g id="board-tokens">'+tokens+'</g></g></svg><div class="camera-label" id="cameraLabel" aria-live="polite"></div><button id="zoomBoard" class="secondary studio-zoom" type="button" aria-pressed="false">⌕ Ver ficha de cerca</button></div>';
+ '</svg><svg class="stage-svg token-layer" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" aria-hidden="true">'+
+ '<path id="board-route-progress" d="" fill="none" stroke="#ffdc72" stroke-width="10" opacity=".82" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/><g id="board-tokens">'+tokens+'</g></svg></div><div class="camera-label" id="cameraLabel" aria-live="polite"></div><button id="zoomBoard" class="secondary studio-zoom" type="button" aria-pressed="false">⌕ Ver ficha de cerca</button></div>';
 }
 function pathD(B,ids){return ids&&ids.length?'M'+ids.map(function(id){var n=B.nodes[id];return n?pt(project(n.x,n.y)):'';}).join('L'):'';}
 function preview(el,B,path){var p=el&&el.querySelector('#board-route-preview');if(p)p.setAttribute('d',pathD(B,path));}
 function cameraFor(point,scale){
- // Interpolate from the complete board to a close view truly centred on the token,
- // including on the outer edge (the studio floor remains visible behind the board).
- var amount=(scale-1)/(CLOSE_SCALE-1);
- return {x:(W/2-point.x*CLOSE_SCALE)*amount,y:(H/2-point.y*CLOSE_SCALE)*amount,scale:scale};
+ if(scale<=1.001)return {x:0,y:0,scale:1};
+ return {x:W/2-point.x*scale,y:H/2-point.y*scale,scale:scale};
 }
-function applyCamera(el,camera){var g=el.querySelector('#board-camera');if(g)g.setAttribute('transform','translate('+fixed(camera.x)+' '+fixed(camera.y)+') scale('+camera.scale.toFixed(3)+')');}
+// Frame the entire upcoming route once. A stationary camera is easier to follow
+// than a 3x camera that pans with every hop, and the TV only composites one zoom.
+function routeCamera(points){
+ var xs=points.map(function(p){return p.x;}),ys=points.map(function(p){return p.y;});
+ var x0=Math.min.apply(null,xs),x1=Math.max.apply(null,xs),y0=Math.min.apply(null,ys),y1=Math.max.apply(null,ys);
+ var scale=Math.min(CLOSE_SCALE,W/(x1-x0+190),H/(y1-y0+160));
+ return cameraFor({x:(x0+x1)/2,y:(y0+y1)/2},Math.max(1,scale));
+}
+function applyCamera(el,camera){
+ var g=el.querySelector('#board-camera');if(!g)return;
+ g.style.transform='translate3d('+(camera.x/W*100).toFixed(3)+'%, '+(camera.y/H*100).toFixed(3)+'%, 0) scale('+camera.scale.toFixed(3)+')';
+ g.dataset.scale=camera.scale.toFixed(3);
+}
 function cameraAtToken(el,B,pos){
  var token=el.querySelector('.active-token'),match=token&&token.getAttribute('transform').match(/translate\(([\d.-]+)[, ]+([\d.-]+)\)/);
  var n=B.nodes[pos]||B.nodes[B.center];return match?{x:+match[1],y:+match[2]}:project(n.x,n.y);
 }
-function zoom(el,B,pos,on){if(!el)return;applyCamera(el,cameraFor(cameraAtToken(el,B,pos),on?CLOSE_SCALE:1));el.classList.toggle('zoomed',!!on);}
+function zoom(el,B,pos,on){if(!el)return;applyCamera(el,on?(el._routeCamera||cameraFor(cameraAtToken(el,B,pos),CLOSE_SCALE)):cameraFor({},1));el.classList.toggle('zoomed',!!on);}
 function cancel(){sequence++;if(frame!=null){win.cancelAnimationFrame(frame);frame=null;}}
 function animate(el,B,path,tokenId,opts,done){
  cancel();var serial=sequence,token=el&&el.querySelector('#board-token-'+tokenId),label=el&&el.querySelector('#cameraLabel');
- if(!el||!token||!path||path.length<2||!win.requestAnimationFrame||((win.matchMedia&&win.matchMedia('(prefers-reduced-motion: reduce)').matches))){done();return;}
+ if(!el||!token||!path||path.length<2||!win.requestAnimationFrame){done();return;}
  var points=path.map(function(id){var n=B.nodes[id];return project(n.x,n.y);}),startPos=token.getAttribute('transform').match(/translate\(([\d.-]+)[, ]+([\d.-]+)\)/);
  if(startPos)points[0]={x:+startPos[1],y:+startPos[2]};
- var duration=opts.teleport?850:Math.max(390,(opts.stepMs||390)),total=(path.length-1)*duration,lead=420,hold=850,start=null,last=-1,progress=el.querySelector('#board-route-progress'),previewEl=el.querySelector('#board-route-preview');
- el.classList.add('is-moving');if(previewEl)previewEl.setAttribute('d',pathD(B,path));if(label)label.textContent=opts.name+(opts.teleport?' · Teletransporte':' · En movimiento');
+ var duration=opts.teleport?620:Math.max(300,(opts.stepMs||330)),lead=380,hold=520,start=null,stepStart=null,landed=0,lastPaint=-Infinity,holdStart=null,progress=el.querySelector('#board-route-progress'),previewEl=el.querySelector('#board-route-preview');
+ var systemReduced=!!(win.matchMedia&&win.matchMedia('(prefers-reduced-motion: reduce)').matches);
+ el._routeCamera=routeCamera(points);el.classList.add('is-moving');if(previewEl)previewEl.setAttribute('d',pathD(B,path));
+ function reduced(){return systemReduced||!!(opts.reduced&&opts.reduced());}
+ function report(){if(label)label.textContent=opts.name+(opts.teleport?' · Teletransporte':' · '+landed+' / '+(path.length-1)+' casillas');el.dataset.step=String(landed);}
+ function putToken(p){token.setAttribute('transform','translate('+fixed(p.x)+' '+fixed(p.y)+')');}
+ report();
  function step(now){
   if(serial!==sequence)return;if(!el.isConnected&&typeof el.isConnected!=='undefined'){cancel();return;}
-  if(start==null)start=now;var time=Math.max(0,now-start),elapsed=Math.max(0,time-lead),phase=Math.min(path.length-1,elapsed/duration),i=Math.min(path.length-2,Math.floor(phase)),t=phase-i,eased=t*t*(3-2*t),p=mix(points[i],points[i+1],eased),bounce=elapsed<total?Math.sin(t*Math.PI)*(opts.teleport?36:20):0;
-  if(opts.teleport&&elapsed<total){token.style.opacity=String(Math.max(.12,Math.abs(2*t-1)));}
-  token.setAttribute('transform','translate('+fixed(p.x)+' '+fixed(p.y-bounce)+')');
-  var follow=!opts.follow||opts.follow(),z=Math.min(1,time/lead),ease=z*z*(3-2*z);
-  var scale=follow?1+(CLOSE_SCALE-1)*ease:1;
-  applyCamera(el,cameraFor({x:p.x,y:p.y-bounce},scale));
-  if(progress)progress.setAttribute('d',pathD(B,path.slice(0,Math.min(path.length,i+1)))+'L'+pt(p));
-  var stepped=Math.min(path.length-1,Math.floor(phase));
-  if(stepped!==last){last=stepped;if(label)label.textContent=opts.name+(opts.teleport?' · Teletransporte':' · '+stepped+' / '+(path.length-1)+' casillas');el.dataset.step=String(stepped);}
-  if(time>=lead+total+hold){frame=null;token.style.opacity='1';el.classList.remove('is-moving');done();return;}
+  if(start==null){start=now;zoom(el,B,path[0],!opts.follow||opts.follow());}
+  if(now-start<lead){frame=win.requestAnimationFrame(step);return;}
+  if(holdStart!==null){if(now-holdStart>=hold){frame=null;el.classList.remove('is-moving');delete el._routeCamera;done();return;}}
+  else{
+   if(stepStart===null)stepStart=now;
+   var t=Math.min(1,(now-stepStart)/duration);
+   if(t===1){
+    // Commit one landing, then trigger its sound. Never skip landings even
+    // when the TV drops frames; no burst of delayed audio or overlapping steps.
+    landed++;putToken(points[landed]);if(progress)progress.setAttribute('d',pathD(B,path.slice(0,landed+1)));
+    report();if(opts.onStep)opts.onStep(landed,path[landed]);stepStart=null;lastPaint=now;
+    if(landed===points.length-1)holdStart=now;
+   }else if(!reduced()&&now-lastPaint>=32){
+    var eased=t*t*(3-2*t);putToken(mix(points[landed],points[landed+1],eased));lastPaint=now;
+   }
+  }
   frame=win.requestAnimationFrame(step);
  }
  frame=win.requestAnimationFrame(step);

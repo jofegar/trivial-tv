@@ -186,3 +186,34 @@ button:focus,input:focus,select:focus{outline-color:#fff8ce;box-shadow:0 0 0 5px
 .board-scene .studio-zoom{position:absolute;right:.55rem;bottom:.4rem;z-index:4;font-size:.81rem;padding:.55rem .85rem;min-height:2.35rem;white-space:nowrap;box-shadow:0 3px 14px #000b;border-color:#94bad7;background:linear-gradient(180deg,#315578,#142942)}
 .board-scene .camera-label{left:.55rem;transform:none;max-width:calc(100% - 13rem);bottom:.52rem}
 @media(max-width:850px){.board-scene .studio-zoom{font-size:.73rem;right:.3rem;bottom:.3rem;padding:.38rem .55rem;min-height:1.9rem}.board-scene .camera-label{font-size:.65rem;left:.3rem;bottom:.38rem;max-width:calc(100% - 10.5rem);padding:.35rem .5rem}}
+
+/* V3.2: stable route camera, separately composited artwork and moving tokens.
+   No continuous camera repaint, bouncing, or SVG stroke animation on TVs. */
+.camera-world{position:absolute;top:0;left:0;width:100%;height:100%;transform-origin:0 0;transform:translate3d(0,0,0) scale(1);transition:transform 340ms ease-out;will-change:transform}
+.camera-world .stage-svg{position:absolute;top:0;left:0;width:100%;height:100%;overflow:visible}
+.camera-world .board-art{transform:translateZ(0)}
+.camera-world .token-layer{pointer-events:none;transform:translateZ(0)}
+.stage-svg .tile-target-halo,.stage-svg .token-active-ring{animation:none}
+.board-scene.reduced-camera .camera-world{transition:none}
+.board-scene.is-moving .stage-svg .token-active-ring{animation:none}
+.board-view .motion-mode{font-size:.77rem;min-height:2.1rem;padding:.45rem .5rem}
+.board-view .motion-mode[aria-pressed="true"]{border-color:#ffe082;color:#ffe082}
+/* Living-room reading: generous text, high contrast, no ellipses or clipping. */
+.question .answer{font-size:1.75rem;font-size:clamp(1.2rem,2.1vw,2.05rem);line-height:1.24;font-weight:800;min-width:0;overflow-wrap:anywhere;word-break:normal}
+.question .answer>span:last-child{min-width:0}
+.question .answer-letter{font-size:1.15rem;min-width:2.15rem;height:2.15rem;flex:none}
+.question .answer.reveal{opacity:.82}
+.question .feedback p{font-size:1.08rem;color:#e5edf8}
+.question .question-head{flex-wrap:wrap}
+@media(min-width:851px){
+ .question.panel{max-width:80rem;padding:.9rem 1.25rem}
+ .question h2{max-width:36ch;margin:1.05rem auto;font-size:clamp(1.85rem,3vw,2.8rem)}
+ .question .answer{min-height:5rem;padding:.75rem 1.05rem}
+ .visual-question h2{font-size:clamp(1.65rem,2.6vw,2.35rem);margin:.65rem auto}
+ .visual-question .visual-map svg{max-height:21vh}
+ .visual-question.revealed .visual-map svg{max-height:15vh}
+ .visual-question.revealed .answer{min-height:4.15rem}
+ .question .feedback{margin:.7rem 0 0;padding:.65rem .85rem}
+}
+@media(max-width:850px){.question .answer{font-size:1.24rem;line-height:1.28}.question .answer-letter{min-width:1.75rem;height:1.75rem;font-size:1rem}}
+@media(prefers-reduced-motion:reduce){.camera-world{transition:none!important}}
