@@ -181,3 +181,8 @@ button:focus,input:focus,select:focus{outline-color:#fff8ce;box-shadow:0 0 0 5px
 .studio-controls.has-dest .studio-progress,.studio-controls.has-dest .studio-help{display:none}
 .board-view footer #footerDetail{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:62%}
 @media(max-width:850px){.board-view footer #footerDetail{max-width:100%}}
+
+/* Camera controls stay visible at the lower right, even while the token moves. */
+.board-scene .studio-zoom{position:absolute;right:.55rem;bottom:.4rem;z-index:4;font-size:.81rem;padding:.55rem .85rem;min-height:2.35rem;white-space:nowrap;box-shadow:0 3px 14px #000b;border-color:#94bad7;background:linear-gradient(180deg,#315578,#142942)}
+.board-scene .camera-label{left:.55rem;transform:none;max-width:calc(100% - 13rem);bottom:.52rem}
+@media(max-width:850px){.board-scene .studio-zoom{font-size:.73rem;right:.3rem;bottom:.3rem;padding:.38rem .55rem;min-height:1.9rem}.board-scene .camera-label{font-size:.65rem;left:.3rem;bottom:.38rem;max-width:calc(100% - 10.5rem);padding:.35rem .5rem}}

@@ -2,7 +2,7 @@
    Logical paths/adjacency are kept in board.js. No WebGL or external artwork. */
 (function(root,factory){var v=factory(root);if(typeof module==='object'&&module.exports)module.exports=v;else root.TriviaBoardView=v;})(typeof window!=='undefined'?window:globalThis,function(win){
 'use strict';
-var W=1240,H=760,CX=620,CY=375,frame=null,sequence=0;
+var W=1240,H=760,CX=620,CY=375,CLOSE_SCALE=3.0,frame=null,sequence=0;
 function esc(s){return String(s).replace(/[&<>"']/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m];});}
 function fixed(v){return Math.round(v*10)/10;}
 function project(x,y){return {x:CX+(x-50)*11.65*(.86+.003*y),y:CY+(y-50)*6.85};}
@@ -77,31 +77,42 @@ function render(B,cats,colors,state,routeText){
  '<path d="'+edge.join(' ')+'" fill="none" stroke="url(#board-track)" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>'+tiles+centerShape+
  '<path id="board-route-preview" d="" fill="none" stroke="#ffffff" stroke-width="8" stroke-dasharray="14 12" opacity=".87" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>'+
  '<path id="board-route-progress" d="" fill="none" stroke="#ffdc72" stroke-width="10" opacity=".82" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>'+
- '<g id="board-tokens">'+tokens+'</g></g></svg><div class="camera-label" id="cameraLabel" aria-live="polite"></div></div>';
+ '<g id="board-tokens">'+tokens+'</g></g></svg><div class="camera-label" id="cameraLabel" aria-live="polite"></div><button id="zoomBoard" class="secondary studio-zoom" type="button" aria-pressed="false">⌕ Ver ficha de cerca</button></div>';
 }
 function pathD(B,ids){return ids&&ids.length?'M'+ids.map(function(id){var n=B.nodes[id];return n?pt(project(n.x,n.y)):'';}).join('L'):'';}
 function preview(el,B,path){var p=el&&el.querySelector('#board-route-preview');if(p)p.setAttribute('d',pathD(B,path));}
-function cameraFor(point,scale){var tx=W/2-point.x*scale,ty=H/2-point.y*scale;return {x:Math.min(0,Math.max(W*(1-scale),tx)),y:Math.min(0,Math.max(H*(1-scale),ty)),scale:scale};}
+function cameraFor(point,scale){
+ // Interpolate from the complete board to a close view truly centred on the token,
+ // including on the outer edge (the studio floor remains visible behind the board).
+ var amount=(scale-1)/(CLOSE_SCALE-1);
+ return {x:(W/2-point.x*CLOSE_SCALE)*amount,y:(H/2-point.y*CLOSE_SCALE)*amount,scale:scale};
+}
 function applyCamera(el,camera){var g=el.querySelector('#board-camera');if(g)g.setAttribute('transform','translate('+fixed(camera.x)+' '+fixed(camera.y)+') scale('+camera.scale.toFixed(3)+')');}
-function zoom(el,B,pos,on){if(!el)return;var n=B.nodes[pos]||B.nodes[B.center];applyCamera(el,cameraFor(project(n.x,n.y),on?1.38:1));el.classList.toggle('zoomed',!!on);}
+function cameraAtToken(el,B,pos){
+ var token=el.querySelector('.active-token'),match=token&&token.getAttribute('transform').match(/translate\(([\d.-]+)[, ]+([\d.-]+)\)/);
+ var n=B.nodes[pos]||B.nodes[B.center];return match?{x:+match[1],y:+match[2]}:project(n.x,n.y);
+}
+function zoom(el,B,pos,on){if(!el)return;applyCamera(el,cameraFor(cameraAtToken(el,B,pos),on?CLOSE_SCALE:1));el.classList.toggle('zoomed',!!on);}
 function cancel(){sequence++;if(frame!=null){win.cancelAnimationFrame(frame);frame=null;}}
 function animate(el,B,path,tokenId,opts,done){
  cancel();var serial=sequence,token=el&&el.querySelector('#board-token-'+tokenId),label=el&&el.querySelector('#cameraLabel');
  if(!el||!token||!path||path.length<2||!win.requestAnimationFrame||((win.matchMedia&&win.matchMedia('(prefers-reduced-motion: reduce)').matches))){done();return;}
  var points=path.map(function(id){var n=B.nodes[id];return project(n.x,n.y);}),startPos=token.getAttribute('transform').match(/translate\(([\d.-]+)[, ]+([\d.-]+)\)/);
  if(startPos)points[0]={x:+startPos[1],y:+startPos[2]};
- var duration=opts.teleport?620:Math.max(240,(opts.stepMs||240)),total=(path.length-1)*duration,hold=270,start=null,last=-1,progress=el.querySelector('#board-route-progress'),previewEl=el.querySelector('#board-route-preview');
+ var duration=opts.teleport?850:Math.max(390,(opts.stepMs||390)),total=(path.length-1)*duration,lead=420,hold=850,start=null,last=-1,progress=el.querySelector('#board-route-progress'),previewEl=el.querySelector('#board-route-preview');
  el.classList.add('is-moving');if(previewEl)previewEl.setAttribute('d',pathD(B,path));if(label)label.textContent=opts.name+(opts.teleport?' · Teletransporte':' · En movimiento');
  function step(now){
   if(serial!==sequence)return;if(!el.isConnected&&typeof el.isConnected!=='undefined'){cancel();return;}
-  if(start==null)start=now;var elapsed=Math.max(0,now-start),phase=Math.min(path.length-1,elapsed/duration),i=Math.min(path.length-2,Math.floor(phase)),t=phase-i,eased=t*t*(3-2*t),p=mix(points[i],points[i+1],eased),bounce=elapsed<total?Math.sin(t*Math.PI)*(opts.teleport?36:20):0;
+  if(start==null)start=now;var time=Math.max(0,now-start),elapsed=Math.max(0,time-lead),phase=Math.min(path.length-1,elapsed/duration),i=Math.min(path.length-2,Math.floor(phase)),t=phase-i,eased=t*t*(3-2*t),p=mix(points[i],points[i+1],eased),bounce=elapsed<total?Math.sin(t*Math.PI)*(opts.teleport?36:20):0;
   if(opts.teleport&&elapsed<total){token.style.opacity=String(Math.max(.12,Math.abs(2*t-1)));}
   token.setAttribute('transform','translate('+fixed(p.x)+' '+fixed(p.y-bounce)+')');
-  var scale=1+Math.min(1,elapsed/320)*.37;applyCamera(el,cameraFor(p,scale));
+  var follow=!opts.follow||opts.follow(),z=Math.min(1,time/lead),ease=z*z*(3-2*z);
+  var scale=follow?1+(CLOSE_SCALE-1)*ease:1;
+  applyCamera(el,cameraFor({x:p.x,y:p.y-bounce},scale));
   if(progress)progress.setAttribute('d',pathD(B,path.slice(0,Math.min(path.length,i+1)))+'L'+pt(p));
   var stepped=Math.min(path.length-1,Math.floor(phase));
   if(stepped!==last){last=stepped;if(label)label.textContent=opts.name+(opts.teleport?' · Teletransporte':' · '+stepped+' / '+(path.length-1)+' casillas');el.dataset.step=String(stepped);}
-  if(elapsed>=total+hold){frame=null;token.style.opacity='1';el.classList.remove('is-moving');done();return;}
+  if(time>=lead+total+hold){frame=null;token.style.opacity='1';el.classList.remove('is-moving');done();return;}
   frame=win.requestAnimationFrame(step);
  }
  frame=win.requestAnimationFrame(step);
