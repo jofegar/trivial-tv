@@ -1,4 +1,4 @@
-# Trivial TV — Edición salón (v2.1)
+# Trivial TV — Edición salón (v2.2)
 
 Juego independiente de cultura general, inspirado en los tres modos de la edición de consola de 2009, incluida la versión de Wii, con diseño y preguntas propios. Diseñado para navegador de Smart TV Samsung (Tizen), ordenador y móvil. No necesita servidor, API de pago, instalación ni conexión a un servicio de preguntas durante la partida. No es una aplicación oficial de Trivial Pursuit.
 
@@ -16,21 +16,21 @@ Abre `index.html`. Desde un alojamiento web, basta con abrir su URL en el navega
 * Narración automática en español de la pregunta y las cuatro opciones en el orden que realmente aparecen. Botón de repetición y controles independientes de música y voz. La música original baja de volumen mientras habla el narrador; el temporizador se pausa durante la lectura y continúa al acabar. Si el navegador no ofrece voz española, un motor local independiente (meSpeak) sintetiza las preguntas desde el propio sitio, sin APIs ni servicios externos de voz.
 * Rápido: 12 preguntas por jugador y clasificación final.
 * Temporizador opcional, partida guardada en almacenamiento local y respuestas barajadas.
-* Selección uniformemente aleatoria de preguntas por categoría, sin repetición hasta agotarla dentro de la partida. Las opciones se barajan de nuevo en cada pregunta. Las referencias de Wikidata aparecen al resolver.
+* Selección uniformemente aleatoria de preguntas por categoría, sin repetición hasta agotarla dentro de la partida. Las opciones se barajan de nuevo en cada pregunta. Las referencias consultadas y la ficha original aparecen al resolver.
 
 ## Banco de preguntas
 
 | Categoría | Preguntas |
 |---|---:|
-| Geografía | 1.634 |
-| Historia | 1.650 |
-| Arte y literatura | 1.320 |
-| Ciencia y naturaleza | 1.421 |
-| Entretenimiento | 1.400 |
-| Deportes y ocio | 1.950 |
-| **Total** | **9.375** |
+| Geografía | 1.332 |
+| Historia | 1.474 |
+| Arte y literatura | 1.166 |
+| Ciencia y naturaleza | 1.379 |
+| Entretenimiento | 1.326 |
+| Deportes y ocio | 1.170 |
+| **Total** | **7.847** |
 
-Todas tienen cuatro opciones diferentes, una respuesta marcada y un identificador de referencia; 139 pruebas son mapas de países destacados. Se han generado automáticamente con datos estructurados de Wikidata; no se han revisado una a una editorialmente. La ficha de referencia permite comprobar y corregir cualquier dato dudoso.
+Todas tienen cuatro opciones diferentes, una respuesta marcada y un identificador de referencia. Se han auditado las 9.375 preguntas iniciales, retirando las que no superaron los criterios de contrastación o univocidad (incluidas las que carecían de referencia y no pudieron corroborarse). Consulta [la auditoría](AUDIT.md) y [el registro completo](data/question-audit.csv). Las comprobaciones automatizadas y específicas no equivalen a certificar manualmente cada hecho.
 
 ## Usar GitHub Pages
 
