@@ -10,7 +10,7 @@ for category,rows in bank.items():
  prompts=set()
  for r in rows:
   assert r['id'] not in ids,r['id'];ids.add(r['id'])
-  assert norm(r['q']) not in prompts,r['q'];prompts.add(norm(r['q']))
+  key=(norm(r['q']),r.get('visual',{}).get('code',''));assert key not in prompts,r['q'];prompts.add(key)
   assert r['q'].startswith('¿') and r['q'].endswith('?'),r
   assert len(r['o'])==4 and len({norm(x) for x in r['o']})==4,r
   assert all(x and not x.startswith(('http://','https://','_:')) for x in r['o']),r

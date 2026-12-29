@@ -1,13 +1,17 @@
-# Trivial TV — Noche de preguntas
+# Trivial TV — Edición salón (v2.0)
 
-Juego independiente de cultura general, inspirado en la mecánica clásica de preguntas y quesitos. Diseñado para navegador de Smart TV Samsung (Tizen), ordenador y móvil. No necesita servidor, API de pago, instalación ni conexión a un servicio de preguntas durante la partida. No es una aplicación oficial de Trivial Pursuit.
+Juego independiente de cultura general, inspirado en los tres modos de la edición de consola de 2009, incluida la versión de Wii, con diseño y preguntas propios. Diseñado para navegador de Smart TV Samsung (Tizen), ordenador y móvil. No necesita servidor, API de pago, instalación ni conexión a un servicio de preguntas durante la partida. No es una aplicación oficial de Trivial Pursuit.
 
 ## Jugar
 
 Abre `index.html`. Desde un alojamiento web, basta con abrir su URL en el navegador de la TV. Usa ↑ ↓ ← → para pasar entre botones y OK/Enter para seleccionar. También acepta ratón, táctil y teclado. La compatibilidad concreta depende de la versión del navegador Tizen; la prueba en la TV física queda pendiente.
 
 * 1–6 jugadores locales. Nombres personalizables.
-* Clásico: dado, dos direcciones, tablero de 24 casillas, seis quesitos, reto final.
+* Clásico: tablero circular de 73 casillas y seis radios conectados al centro, rutas válidas según el dado, casillas de repetir tirada, seis quesitos y reto central con categoría escogida por los rivales.
+* Amigos y apuestas: ficha común, pronósticos, oportunidad de responder si falla otro jugador, puntos por categoría, duelos, seis eventos especiales, conquista y robo de quesitos y final por vidas. Las decisiones se adaptan a un único mando. No hay dinero ni compras.
+* Despeja el tablero: juego individual, casillas consumibles, multiplicadores, quesitos, reto final y dos clasificaciones de récords, por puntuación y por tiempo.
+* Preguntas con mapas originales derivados de Natural Earth y fichas visuales de química, siempre con cuatro opciones. Las preguntas numéricas y visuales usan opciones discretas, en lugar de los controles analógicos de la consola.
+* Perfiles locales y estadísticas por jugador.
 * Rápido: 12 preguntas por jugador y clasificación final.
 * Temporizador opcional, partida guardada en almacenamiento local y respuestas barajadas.
 * Sin repetición de una pregunta en la misma categoría hasta agotar sus preguntas. Las referencias de Wikidata aparecen al resolver.
@@ -16,15 +20,15 @@ Abre `index.html`. Desde un alojamiento web, basta con abrir su URL en el navega
 
 | Categoría | Preguntas |
 |---|---:|
-| Geografía | 1.495 |
+| Geografía | 1.634 |
 | Historia | 1.650 |
 | Arte y literatura | 1.320 |
 | Ciencia y naturaleza | 1.421 |
 | Entretenimiento | 1.400 |
 | Deportes y ocio | 1.950 |
-| **Total** | **9.236** |
+| **Total** | **9.375** |
 
-Todas tienen cuatro opciones diferentes, una respuesta marcada y un identificador de referencia. Se han generado automáticamente con datos estructurados de Wikidata; no se han revisado una a una editorialmente. La ficha de referencia permite comprobar y corregir cualquier dato dudoso.
+Todas tienen cuatro opciones diferentes, una respuesta marcada y un identificador de referencia; 139 pruebas son mapas de países destacados. Se han generado automáticamente con datos estructurados de Wikidata; no se han revisado una a una editorialmente. La ficha de referencia permite comprobar y corregir cualquier dato dudoso.
 
 ## Usar GitHub Pages
 
@@ -41,23 +45,26 @@ No hace falta instalar ninguna dependencia en el servidor. La carpeta `data/cach
 
 ```bash
 python tools/build_bank.py
+python tools/add_visuals.py
 python tests/validate_bank.py
+node tests/board-test.cjs
 node --check game.js
 python -m http.server 8000
 ```
 
-La primera orden regenera el banco local usando los snapshots. Si quieres intentar actualizar un snapshot, conserva primero una copia y quita del cache solo el archivo de la consulta que quieras renovar; usa `python tools/build_bank.py --refresh`. El script consulta únicamente los ficheros que falten y omite cuestiones ambiguas según su filtrado.
+La primera orden regenera el banco local usando los snapshots; la segunda añade mapas y fichas visuales de química. Si quieres intentar actualizar un snapshot, conserva primero una copia y quita del cache solo el archivo de la consulta que quieras renovar; usa `python tools/build_bank.py --refresh`. El script consulta únicamente los ficheros que falten y omite cuestiones ambiguas según su filtrado.
 
 Pruebas de interacción opcionales: instala Playwright para Node, su Chromium y ejecuta `node tests/playwright-test.cjs`. Si usas un Chromium alternativo, indica su ruta mediante `CHROMIUM_PATH`.
 
 ## Estructura
 
-* `index.html`, `style.css`, `game.js`: aplicación.
+* `index.html`, `style.css`, `game.js`, `board.js`: aplicación y grafo del tablero.
+* `data/maps.js`: geometría cartográfica simplificada para las preguntas visuales.
 * `data/questions.js`: banco que usa el navegador, autocontenido, funciona desde archivos locales.
 * `data/questions.json`: mismo banco, formato abierto editable.
 * `data/cache/`: snapshots CC0 de Wikidata, reproducibilidad del generador.
-* `tools/build_bank.py`: generador Python sin dependencias externas.
+* `tools/build_bank.py`, `tools/add_visuals.py`: generadores Python sin dependencias externas.
 * `tests/`: validaciones de contenido y navegación.
 * `SOURCES.md`: atribución, fuentes y límites.
 
-No hay cuentas, publicidad, analítica, credenciales ni datos personales de los jugadores en ningún servidor. Los nombres, las puntuaciones y la partida se guardan en el navegador utilizado.
+No hay cuentas, publicidad, analítica, credenciales ni datos personales de los jugadores en ningún servidor. El juego es una implementación independiente, no afiliada a Nintendo, EA ni Hasbro; no contiene sus gráficos, música, voces ni preguntas. Los nombres, las puntuaciones y la partida se guardan en el navegador utilizado.
