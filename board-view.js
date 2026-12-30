@@ -182,23 +182,30 @@ function cameraAtToken(el,B,pos){
  var n=B.nodes[pos]||B.nodes[B.center];return match?{x:+match[1],y:+match[2]}:project(n.x,n.y);
 }
 function zoom(el,B,pos,on){if(!el)return;applyCamera(el,on?(el._routeCamera||cameraFor(cameraAtToken(el,B,pos),CLOSE_SCALE)):cameraFor({},1));el.classList.toggle('zoomed',!!on);}
-function cancel(){sequence++;if(frame!=null){win.cancelAnimationFrame(frame);frame=null;}}
+var frameTimer=false;
+function cancel(){sequence++;if(frame!=null){if(frameTimer)win.clearTimeout(frame);else win.cancelAnimationFrame(frame);frame=null;frameTimer=false;}}
 function animate(el,B,path,tokenId,opts,done){
  cancel();var serial=sequence,token=el&&el.querySelector('#board-token-'+tokenId),label=el&&el.querySelector('#cameraLabel');
  if(!el||!token||!path||path.length<2||!win.requestAnimationFrame){done();return;}
  var points=path.map(function(id){var n=B.nodes[id];return project(n.x,n.y);}),startPos=token.getAttribute('transform').match(/translate\(([\d.-]+)[, ]+([\d.-]+)\)/);
  if(startPos)points[0]={x:+startPos[1],y:+startPos[2]};
- var duration=opts.teleport?620:Math.max(300,(opts.stepMs||330)),lead=380,hold=520,start=null,stepStart=null,landed=0,lastPaint=-Infinity,holdStart=null,progress=el.querySelector('#board-route-progress'),previewEl=el.querySelector('#board-route-preview');
+ var duration=opts.teleport?620:Math.max(300,(opts.stepMs||330)),lead=380,hold=520,start=null,stepStart=null,landed=0,lastPaint=-Infinity,holdStart=null,progress=el.querySelector('#board-route-progress'),previewEl=el.querySelector('#board-route-preview'),lastCallback=null,slowFrames=0;
  var systemReduced=!!(win.matchMedia&&win.matchMedia('(prefers-reduced-motion: reduce)').matches);
  el._routeCamera=routeCamera(points);el.classList.add('is-moving');if(previewEl)setRoute(el,pathD(B,path));
  function reduced(){return systemReduced||!!(opts.reduced&&opts.reduced());}
  function report(){if(label)label.textContent=opts.name+(opts.teleport?' · Teletransporte':' · '+landed+' / '+(path.length-1)+' casillas');el.dataset.step=String(landed);}
  function putToken(p){token.setAttribute('transform','translate('+fixed(p.x)+' '+fixed(p.y)+')');}
  report();
+ function nextFrame(delay){if(reduced()){frameTimer=true;frame=win.setTimeout(function(){step(win.performance&&win.performance.now?win.performance.now():Date.now());},Math.max(0,delay||0));}else{frameTimer=false;frame=win.requestAnimationFrame(step);}}
  function step(now){
+  if(!reduced()&&lastCallback!==null&&start!==null&&now-start>=lead&&holdStart===null&&opts.adaptive&&opts.adaptive()){
+   slowFrames=now-lastCallback>85?slowFrames+1:Math.max(0,slowFrames-1);
+   if(slowFrames>=3&&opts.onSlow){opts.onSlow();slowFrames=0;}
+  }
+  lastCallback=now;
   if(serial!==sequence)return;if(!el.isConnected&&typeof el.isConnected!=='undefined'){cancel();return;}
   if(start==null){start=now;zoom(el,B,path[0],!opts.follow||opts.follow());}
-  if(now-start<lead){frame=win.requestAnimationFrame(step);return;}
+  if(now-start<lead){nextFrame(lead-(now-start));return;}
   if(holdStart!==null){if(now-holdStart>=hold){frame=null;el.classList.remove('is-moving');delete el._routeCamera;done();return;}}
   else{
    if(stepStart===null)stepStart=now;
@@ -213,9 +220,9 @@ function animate(el,B,path,tokenId,opts,done){
     var eased=t*t*(3-2*t);putToken(mix(points[landed],points[landed+1],eased));lastPaint=now;
    }
   }
-  frame=win.requestAnimationFrame(step);
+  nextFrame(holdStart!==null?Math.max(0,hold-(now-holdStart)):stepStart===null?0:Math.max(0,duration-(now-stepStart)));
  }
- frame=win.requestAnimationFrame(step);
+ nextFrame(0);
 }
 return {render:render,project:project,preview:preview,zoom:zoom,animate:animate,cancel:cancel};
 });

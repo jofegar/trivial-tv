@@ -1,0 +1,9 @@
+/* Automatic low-load mode for older television browsers. No continuous
+   interpolation/large shadow effects; retain all geometry and controls. */
+body.tv-lite{background-attachment:scroll!important}
+body.tv-lite .camera-world{transition:none!important;will-change:auto}
+body.tv-lite button,body.tv-lite input,body.tv-lite .camera-label{transition:none!important}
+body.tv-lite .dice-result,body.tv-lite .dice-rolling,body.tv-lite .tile-target-halo,body.tv-lite .token-active-ring{animation:none!important}
+body.tv-lite .panel,body.tv-lite .hero,body.tv-lite .settings-dialog{box-shadow:none!important}
+body.tv-lite button:focus,body.tv-lite input:focus{box-shadow:none!important;outline:3px solid #fff2bb;outline-offset:3px}
+body.tv-lite .wedge-celebration,body.tv-lite .wedge-celebration *{animation:none!important}

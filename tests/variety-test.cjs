@@ -14,4 +14,11 @@ for(const c of cats){
 assert(summary.his.newQ>=46,'history too date heavy: '+JSON.stringify(summary.his));assert(summary.art.visual>=8,'not enough image questions: '+JSON.stringify(summary.art));
 const tiny=[{id:'one',q:'¿En qué año ocurrió?',o:['1900','1901','1902','1903'],topic:'dates'},{id:'two',q:'¿Cuál?',o:['A','B','C','D'],topic:'other'}];
 let s=V.pick(tiny,['one'],[], 'his',{},rand);assert.equal(s.question.id,'two');s=V.pick(tiny,s.used,s.recent,'his',{},rand);assert.equal(s.used.length,1);
+for(const c of ['sci','dep']){
+ const specialistTopic=c==='sci'?'especie':'tenista',generalTopic='general-variado';
+ const rows=Array.from({length:80},(_,i)=>({id:c+i,q:'Pregunta '+i,o:['A','B','C','D'],topic:i<60?generalTopic:specialistTopic}));
+ let rec=[],used=[],specials=0;
+ for(let i=0;i<60;i++){let p=V.pick(rows,used,rec,c,{},()=>.95);if(V.special(p.question,c)){assert(!rec.filter(r=>r.category===c).slice(-3).some(r=>r.special));specials++;}rec=p.recent;used=p.used;}
+ assert(specials<=15,'Too many specialist facts '+c);assert.equal(new Set(used).size,60);
+}
 console.log('OK: 360 unused balanced questions; dates spaced, pictures/new facts sampled, exhaustion resets.',summary);
