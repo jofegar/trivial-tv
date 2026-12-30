@@ -1,5 +1,5 @@
 /* Original, asset-free themes for Trivial TV. The names evoke broad genres;
-   every symbol, costume and decoration is drawn here, with no official assets. */
+   every miniature and decoration is drawn here, with no official artwork. */
 (function(root,factory){var v=factory();if(typeof module==='object'&&module.exports)module.exports=v;else root.TriviaThemes=v;})(typeof window!=='undefined'?window:globalThis,function(){
 'use strict';
 var boards=[
@@ -11,9 +11,10 @@ var boards=[
 ];
 var tokens=[
  {id:'classic',label:'Clásica',description:'La ficha redonda de quesitos de toda la vida.'},
- {id:'marvel',label:'Héroe de cómic',description:'Inspiración Marvel; figura original con capa, no oficial.'},
- {id:'cats',label:'Gatitos',description:'Gatos curiosos de distintos pelajes y pañuelos.'},
- {id:'sylvanian',label:'Animalitos del bosque',description:'Inspiración Sylvanian; miniaturas originales no oficiales.'}
+ {id:'marvel',label:'Héroes Marvel',description:'Seis héroes reconocibles; ilustraciones no oficiales.'},
+ {id:'cats',label:'Gatitos',description:'Seis gatitos distintos, cada uno con su personalidad.'},
+ {id:'sylvanian',label:'Animalitos del bosque',description:'Estética Sylvanian; seis animalitos diferentes.'},
+ {id:'festive',label:'Navidad',description:'Seis pequeños personajes navideños.'}
 ];
 var palettes={
  classic:{floor:['#1d2b45','#152037','#0e1627'],table:['#293b55','#1f2e48','#17233c'],floorEdge:'#0e1627',base:'#1f2e49',baseStroke:'#3b4e6d',rim:'#61728b',rimInner:'#293d59',accent:'#ac9569',ridge:'#8ca0ba',inset:'#506580',track:['#142139','#60748f','#43536e','#34445f'],special:['#8797b0','#61738f','#475b78'],tileLight:'#b4c3d6',tileMid:'#253451',tileDark:'#15223b',side:'#0c182b',shadow:'#070c16',dot:'#b1bfd4',metal:'#c4a46e',focus:'#f0d093',target:'#e1c28d',badge:'#17233c',badgeInner:'#253451',badgeRim:'#91a5bc',ink:'#0c1628',path:'#d4b780',pathUnder:'#152039',progress:'#dab875',highlight:'#c2d0e0'},
@@ -34,48 +35,88 @@ function mix(a,b,t){
 }
 function star(x,y,r){var a=[];for(var i=0;i<10;i++){var d=-Math.PI/2+i*Math.PI/5,k=i%2?r*.44:r;a.push((x+Math.cos(d)*k).toFixed(1)+','+(y+Math.sin(d)*k).toFixed(1));}return 'M'+a.join('L')+'Z';}
 function face(x,y,ink,cheek){return '<g class="token-face" transform="translate('+x+' '+y+')"><ellipse cx="-6.5" cy="-1.5" rx="2" ry="2.7" fill="'+ink+'"/><ellipse cx="6.5" cy="-1.5" rx="2" ry="2.7" fill="'+ink+'"/><ellipse cx="-11" cy="2.5" rx="3" ry="1.55" fill="'+cheek+'" opacity=".85"/><ellipse cx="11" cy="2.5" rx="3" ry="1.55" fill="'+cheek+'" opacity=".85"/><path d="M-3.5 3.7Q0 7.1 3.5 3.7" fill="none" stroke="'+ink+'" stroke-width="1.65" stroke-linecap="round"/></g>';}
+/* Each seat has a distinct silhouette and identity; the rim still supplies the
+   canonical player colour even when the miniature's natural palette differs. */
+var characterNames={
+ classic:['Ficha blanca','Ficha roja','Ficha azul','Ficha amarilla','Ficha morada','Ficha verde'],
+ marvel:['Caballero Luna','Iron Man','Capitán América','Thor','Ojo de Halcón','Hulk'],
+ cats:['Persa blanco','Atigrado naranja','Azul ruso','Siamés','Gato negro','Calicó'],
+ sylvanian:['Conejito','Zorrito','Husky','Ardilla','Koala','Osito'],
+ festive:['Muñeco de nieve','Papá Noel','Pingüino de invierno','Galleta de jengibre','Cascanueces','Elfo de Navidad']
+};
+function characterName(id,i){return characterNames[tokenId(id)][safeIndex(i)];}
+function sh(d,f,stroke,w){return '<path d="'+d+'" fill="'+f+'" stroke="'+(stroke||'#263044')+'" stroke-width="'+(w||1.7)+'" stroke-linecap="round" stroke-linejoin="round"/>';}
+function cir(x,y,r,f,s,w){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'"'+(s?' stroke="'+s+'" stroke-width="'+(w||1.7)+'"':'')+'/>';}
+function ell(x,y,rx,ry,f,s,w){return '<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="'+f+'"'+(s?' stroke="'+s+'" stroke-width="'+(w||1.7)+'"':'')+'/>';}
+function rect(x,y,w,h,r,f,s,sw){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+f+'"'+(s?' stroke="'+s+'" stroke-width="'+(sw||1.7)+'"':'')+'/>';}
+function eyeSlits(c){return sh('M19 23L28 25 27 28 20 27Z M45 23L36 25 37 28 44 27Z',c,'#273143',.7);}
+function littleBody(suit,gloves,boots,edge){return sh('M23 35L17 43 15 53 22 55 23 48 24 61H31L32 51 35 61H42L41 49 43 55 50 53 47 42 41 35Z',suit,edge)+sh('M15 50L23 51 22 56 15 55Z M42 51L50 50 50 55 43 56Z',gloves,edge)+sh('M23 58H31V63H20Z M35 58H43L46 63H35Z',boots,edge);}
 function hero(color,i){
- var cape=['#a54650','#aa763d','#445aa1','#397963','#925f9c','#4f647d'][i],suit=mix(color,'#1a2840',.24),edge='#243248',skin='#f3cbad',mask=mix(color,'#28364e',.43);
- // Original compact hero, with cape and an abstract comet diamond insignia.
- return '<g class="theme-mascot hero-mascot"><path d="M20 29Q9 34 7 57L21 54 30 60 49 58 56 57Q52 39 43 29Z" fill="'+cape+'" stroke="'+edge+'" stroke-width="2.1" stroke-linejoin="round"/>'+
- '<path d="M25 37L19 47 21 60H29L32 49 35 60H43L45 47 39 37Z" fill="'+suit+'" stroke="'+edge+'" stroke-width="2" stroke-linejoin="round"/>'+
- '<path d="M22 45L14 48 14 54 24 52M42 45L50 48 50 54 40 52" fill="'+color+'" stroke="'+edge+'" stroke-width="2" stroke-linejoin="round"/>'+
- '<path d="M23 59H30L29 63H20Z M35 59H43L44 63H35Z" fill="'+edge+'"/>'+
- '<path d="M23 39L32 36 41 39 39 47 32 50 25 47Z" fill="'+mix(color,'#eed4a1',.45)+'" stroke="'+edge+'" stroke-width="1.5"/>'+
- '<path d="M32 39L35.5 43 32 47 28.5 43Z" fill="'+cape+'" stroke="'+edge+'" stroke-width=".7"/>'+
- '<path d="M16 24Q16 9 32 7Q48 9 48 24V30Q47 39 32 41Q17 39 16 30Z" fill="'+skin+'" stroke="'+edge+'" stroke-width="2"/>'+
- (i%3===0?'<path d="M15 23L18 12 24 5 32 9 40 5 46 12 49 23 42 20 32 23 22 20Z" fill="'+mask+'" stroke="'+edge+'" stroke-width="2" stroke-linejoin="round"/>':i%3===1?'<path d="M15 23V17Q16 5 32 5Q48 5 49 17V23L42 19 32 21 22 19Z" fill="'+mask+'" stroke="'+edge+'" stroke-width="2"/>':'<path d="M16 19Q18 8 32 7Q45 8 48 19L41 17 32 21 22 17Z" fill="'+mask+'" stroke="'+edge+'" stroke-width="2"/>')+
- '<path d="M17 22Q24 18 31 23L32 24 33 23Q40 18 47 22L45 30Q38 33 33 28H31Q26 33 19 30Z" fill="'+mask+'" stroke="'+edge+'" stroke-width="1.7"/>'+
- '<path d="M21 24Q25 22 29 25L27 27H22Z M35 25Q39 22 43 24L42 27H37Z" fill="#f4f6eb"/>'+
- '<path class="token-face" d="M27 34Q32 38 37 34" fill="none" stroke="'+edge+'" stroke-width="1.65" stroke-linecap="round"/>'+
- '<path d="M20 14Q25 9 29 10" stroke="#d5e5ed" stroke-width="2" opacity=".6" stroke-linecap="round" fill="none"/></g>';
+ var edge='#293046',skin='#efc1a0',s='';
+ if(i===0){ // Moon Knight: hood, lunar emblem, silver crescent.
+  s=sh('M20 27Q7 34 8 61L20 58 31 62 45 58 56 61Q55 35 44 27Z','#d4e0e9',edge)+littleBody('#d7e2eb','#f6f7f2','#aabad0',edge)+sh('M24 39Q32 37 40 39L39 49Q32 54 25 49Z','#eef3f6',edge)+sh('M35 40A5 5 0 1 0 35 49A4.3 4.3 0 0 1 35 40Z','#7388a7',edge,.7)+sh('M13 25Q13 7 32 3Q51 7 51 25L45 37 32 42 19 37Z','#f0f3f5',edge)+sh('M19 25Q19 11 32 10Q45 11 45 25L40 34 32 38 24 34Z','#71839c',edge)+sh('M20 23L32 19 44 23 40 34 32 38 24 34Z','#d5dfe6',edge)+eyeSlits('#f3faff');
+ } else if(i===1){ // Iron Man: red suit, gold mask, glowing arc reactor.
+  s=littleBody('#b32437','#d29a43','#b32437',edge)+sh('M22 39L32 36 42 39 40 51 32 54 24 51Z','#c23238',edge)+cir(32,45,5,'#c7f5ff','#e1bf72',1.8)+sh('M16 20L19 10 26 5 38 5 45 10 48 20 47 30 41 40H23L17 30Z','#b82537',edge,2)+sh('M22 11L26 15 38 15 42 11 44 24 40 34 36 38 28 38 24 34 20 24Z','#e7b653',edge,1.3)+eyeSlits('#c4f6ff')+sh('M25 33L29 32 35 32 39 33 37 35H27Z','#885128',edge,.7)+sh('M15 18L13 28 17 31 18 21Z M49 18L51 28 47 31 46 21Z','#9a2030',edge,1.1);
+ } else if(i===2){ // Captain America: blue cowl and star shield.
+  s=littleBody('#3266a0','#b93846','#b93846',edge)+sh('M23 38H41V51H23Z','#3c6baf',edge)+sh(star(32,43,5),'#f4f3e5',edge,.65)+sh('M24 49H40V53H24Z','#e4dfd6',edge,.65)+sh('M18 22Q18 7 32 7Q46 7 46 22V31Q44 40 32 41Q20 40 18 31Z','#3973ad',edge)+sh('M21 27Q24 29 28 27L32 30 36 27Q40 29 43 27L42 34Q38 40 32 40Q26 40 22 34Z',skin,edge,1.1)+sh('M28 17L32 10 36 17M29 15H35','none','#f8f6e5',2)+eyeSlits('#f3f5eb')+sh('M28 34Q32 37 36 34','none',edge,1.5)+cir(47,48,13,'#c73c48',edge,1.7)+cir(47,48,10,'#f1e9d8',edge,.65)+cir(47,48,7,'#355f9c',edge,.65)+sh(star(47,48,5),'#fff4e0',edge,.5);
+ } else if(i===3){ // Thor: yellow hair, winged helmet, cape and hammer.
+  s=sh('M20 30Q8 38 9 61L24 58 40 58 54 61Q56 40 44 30Z','#a73c47',edge)+littleBody('#d0a640','#a7b5ca','#68543b',edge)+sh('M23 36L41 36 43 51H21Z','#3c4554',edge)+cir(27,41,3,'#d7e1e9')+cir(37,41,3,'#d7e1e9')+cir(27,49,2.4,'#d7e1e9')+cir(37,49,2.4,'#d7e1e9')+sh('M15 21Q13 7 32 6Q51 7 49 21L52 41 44 44 39 33 25 33 20 44 12 41Z','#e8bf5e',edge)+ell(32,25,15,17,skin,edge)+sh('M17 19Q20 6 32 7Q44 6 47 19L39 17 32 21 25 17Z','#b3c2d2',edge)+sh('M19 19L10 6 10 17 17 27Z M45 19L54 6 54 17 47 27Z','#dbe7ef',edge,1.2)+face(32,26,edge,'#d6a18b')+sh('M27 33Q32 39 37 33L35 40H29Z','#d2a44e',edge,.8)+rect(49,39,4,20,1,'#8c624b',edge)+rect(40,32,20,12,2,'#b3c3cf',edge)+sh('M10 44L5 49H11L8 57 19 45H13L16 39Z','#ffde65','#b69136',.9);
+ } else if(i===4){ // Hawkeye: purple archer, bow and quiver.
+  s=sh('M41 34L49 10 53 13 47 39Z','#8a633e',edge)+sh('M49 10L47 4 52 6 55 4 55 13Z','#dac18e',edge,1)+littleBody('#5e407e','#ac91d1','#302f48',edge)+sh('M22 38L41 38 35 45 27 50 25 45Z','#b28ad1',edge)+ell(32,24,16,19,skin,edge)+sh('M15 20Q16 3 32 5Q48 4 49 20L40 17 31 20 22 17Z','#8e6544',edge)+sh('M17 22L29 20 32 23 35 20 47 22 44 29 35 30 32 27 29 30 20 29Z','#6e4694',edge)+eyeSlits('#e6def0')+sh('M28 34Q32 37 36 34','none',edge,1.5)+sh('M49 22Q65 40 49 58M49 22L49 58','none','#ca9b61',3)+sh('M49 22V58','none','#e2e3ec',.9)+sh('M39 42H60L56 39M60 42L56 45','none','#c4b8dc',1.8);
+ } else { // Hulk: broad green hands and purple shorts.
+  s=sh('M21 35Q10 35 8 46L7 55Q11 61 19 55L22 48 22 61H31L32 53 35 61H44V47L47 55Q55 61 58 54L56 44Q53 36 43 35Z','#71bc64',edge,2.1)+sh('M22 49Q32 52 43 49L45 61H35L32 56 30 61H20Z','#7952a0',edge)+sh('M12 50L18 51M46 51L53 50','none','#3f854f',1.2)+sh('M14 25Q13 8 32 7Q51 8 50 25L48 35Q42 43 32 43Q22 43 16 35Z','#80c96c',edge,2)+sh('M13 21L15 10 20 5 25 8 30 3 36 7 42 4 49 10 51 21 43 18 38 22 32 18 26 21 20 18Z','#283b36',edge,1.5)+sh('M19 24L28 26M45 24L36 26','none','#38563c',2.2)+cir(25,28,2.2,edge)+cir(39,28,2.2,edge)+sh('M27 35Q32 38 37 35','none',edge,1.8)+sh('M26 43L32 46 38 43','none','#4f9d55',1.6);
+ }
+ return '<g class="theme-mascot hero-mascot token-face token-character character-marvel-'+i+'">'+s.replace(/class="token-face"/g,'class="hero-expression"')+'</g>';
+}
+function animalEars(i,fur,edge){
+ if(i===0)return ell(22,12,7,15,fur,edge)+ell(42,12,7,15,fur,edge)+ell(22,12,3,10,'#e5a5a9')+ell(42,12,3,10,'#e5a5a9');
+ if(i===1||i===2)return sh('M12 24L11 3 29 15M35 15L53 3 52 24',fur,edge,2)+sh('M15 9L19 19 25 16M49 9L45 19 39 16',i===2?'#c6cbd0':'#e4aa93',edge,.7);
+ if(i===3)return ell(18,15,8,11,fur,edge)+ell(46,15,8,11,fur,edge)+ell(18,15,4,6,'#edc3a3')+ell(46,15,4,6,'#edc3a3');
+ if(i===4)return cir(12,21,10,fur,edge)+cir(52,21,10,fur,edge)+cir(12,21,6,'#e0b0b7')+cir(52,21,6,'#e0b0b7');
+ return cir(16,16,8,fur,edge)+cir(48,16,8,fur,edge)+cir(16,16,4,'#d7ad91')+cir(48,16,4,'#d7ad91');
+}
+function woodland(color,i){
+ var fur=['#f1e6d3','#cb8052','#9aa8b2','#c09463','#a5abb4','#a17c5c'][i],muzzle=['#fff2df','#f4e3bf','#f2f2eb','#f2dbb8','#e3e1dd','#e2c8a9'][i],edge='#514a42',cloth=mix(color,'#e3ceac',.18);
+ var tails=['',sh('M43 52Q57 39 61 50Q64 61 43 61Z',fur,edge)+sh('M54 46Q61 45 62 51Q61 57 54 58Z',muzzle,edge,.8),
+ sh('M43 55Q57 43 57 51Q61 63 44 62Z',fur,edge)+sh('M53 48Q59 47 59 54L54 57Z',muzzle,edge,.8),
+ sh('M42 54Q46 35 57 37Q64 38 61 48Q59 61 44 61Z',fur,edge)+sh('M49 49Q54 41 57 42','none','#edc99f',2),'',''][i];
+ var outfit=i%2===0?sh('M22 40L16 58H48L42 40Z',cloth,edge)+sh('M25 40L24 49H40L39 40M24 49L21 57H43L40 49','#f8e9ca',edge,.85):sh('M21 40L17 50 21 60H30L32 52 34 60H43L47 50 43 40Z',cloth,edge)+sh('M25 41L32 46 39 41M27 46V54H37V46','#f7e9ca',edge,.85);
+ var head=ell(32,29,21,18,fur,edge,2),patch=i===1?sh('M13 29Q22 22 32 36Q42 22 51 29Q48 45 32 46Q16 45 13 29Z',muzzle,edge,.65):
+ i===2?sh('M17 20Q24 18 27 26L32 16 37 26Q40 18 47 20L49 35Q45 46 32 46Q19 46 15 35Z',muzzle,edge,.75):ell(32,35,12,9,muzzle);
+ var nose=i===4?ell(32,32,4,6,'#4e4c4a',edge,.8):ell(32,32,2.8,2,'#8c6259',edge,.5);
+ return '<g class="theme-mascot woodland-mascot token-character character-sylvanian-'+i+'">'+tails+ell(32,48,16,15,fur,edge)+ell(22,60,7,3.5,fur,edge)+ell(42,60,7,3.5,fur,edge)+outfit+ell(14,48,4.2,7.5,fur,edge)+ell(50,48,4.2,7.5,fur,edge)+animalEars(i,fur,edge)+head+patch+face(32,29,edge,'#d9a3a1')+nose+cir(29,47,1.1,'#ac8f5e')+cir(35,47,1.1,'#ac8f5e')+'</g>';
+}
+function festive(color,i){
+ var e='#384249',s='';
+ if(i===0){ // Snowman
+  s=ell(32,49,18,15,'#e5eff1',e)+ell(32,26,17,15,'#f4f7f2',e)+rect(22,5,20,15,2,'#52657c',e)+rect(18,16,28,4,2,'#53677b',e)+rect(23,13,18,4,0,'#a54955')+sh('M16 36Q32 40 48 36L46 43 37 42 41 54 34 55 30 43 18 43Z','#b44956',e)+face(32,25,e,'#cf9b9d')+sh('M30 27L40 29 31 31Z','#eb9d51',e,.8)+cir(30,48,2,e)+cir(32,55,2,e)+sh('M15 44L7 34M49 45L57 34','none','#926b46',2.2);
+ } else if(i===1){ // Santa
+  s=ell(32,48,19,15,'#b93342',e)+sh('M16 52H48L46 61H35L32 56 29 61H18Z','#be3844',e)+rect(16,51,32,5,1,'#30343e',e)+rect(28,50,8,7,1,'#dfb65e',e)+ell(32,28,18,19,'#efc1a0',e)+sh('M12 23Q12 10 25 7Q39 0 51 14L47 22Z','#c23a46',e)+cir(50,13,5,'#eee9df',e)+rect(13,18,37,8,4,'#f5f2e7',e)+sh('M14 31Q20 36 23 32Q28 29 32 35Q36 29 41 32Q48 36 50 31Q49 48 32 48Q15 48 14 31Z','#f2efdf',e)+face(32,28,e,'#d98d8d')+ell(32,34,4,3,'#e8af98');
+ } else if(i===2){ // Ice penguin
+  s=ell(32,40,22,23,'#334d6b',e)+ell(32,46,16,17,'#e8eff3',e)+sh('M13 37Q3 45 11 55L18 48M51 37Q61 45 53 55L46 48','#344f70',e)+ell(32,23,19,16,'#3a5575',e)+ell(24,25,9,10,'#e6eef4')+ell(40,25,9,10,'#e6eef4')+cir(25,24,2.2,e)+cir(39,24,2.2,e)+sh('M28 30L36 30 32 34Z','#e8ae54',e,.8)+ell(23,60,8,3.2,'#e8ae54',e)+ell(41,60,8,3.2,'#e8ae54',e)+sh('M15 35Q32 40 49 35L47 43 38 42 43 52 36 54 30 43 17 43Z',color,e)+sh('M17 15Q19 2 32 3Q45 2 47 15Z','#68c5ee',e)+rect(16,12,32,6,3,'#c4e7f2',e)+cir(32,4,4,'#eef5f2',e);
+ } else if(i===3){ // Gingerbread and golden icing.
+  s=sh('M23 36Q12 33 6 40Q4 47 14 48L20 44 20 59Q20 65 29 62L32 54 35 62Q44 65 44 59V44L50 48Q60 47 58 40Q52 33 41 36Z','#c99153',e,2)+cir(32,22,18,'#d7a262',e,2)+face(32,22,e,'#e09288')+sh('M17 14Q23 11 27 13M37 13Q41 11 47 14M10 42L15 45M49 45L54 42M22 58L28 59M36 59L42 58','none','#f3e5ca',2.4)+cir(32,43,3,'#f0d477',e,.7)+cir(32,51,3,'#b65c53',e,.7)+sh('M25 34L32 38 39 34 39 40 32 38 25 40Z','#d76357',e,1);
+ } else if(i===4){ // Nutcracker
+  s=littleBody('#9d70bd','#e7d5bc','#463d56',e)+rect(19,38,26,14,2,'#835baa',e)+sh('M20 40L44 40M20 45L44 45M20 50L44 50','none','#e5c071',1.7)+cir(25,42,1.4,'#f2d189')+cir(39,42,1.4,'#f2d189')+rect(18,17,28,23,6,'#edc3a1',e)+rect(16,5,32,16,2,'#674b88',e)+rect(15,18,34,5,1,'#dfb86e',e)+sh(star(32,12,5),'#edce7f',e,.6)+cir(25,26,2,e)+cir(39,26,2,e)+sh('M22 32Q27 29 32 33Q37 29 42 32L39 36 32 34 25 36Z','#f0e2d0',e)+rect(27,36,10,7,1,'#5e3a35',e,.8)+sh('M29 37V42M32 37V42M35 37V42','none','#eae5da',.8);
+ } else { // Elf
+  s=littleBody('#77a954','#dbbd79','#774b35',e)+sh('M19 38L23 43 28 39 32 44 37 39 41 43 45 38Z','#f2cf65',e)+rect(21,51,22,5,1,'#63503e',e)+rect(29,50,7,7,1,'#e6c46c',e)+sh('M15 23L6 19 8 30 17 33M49 23L58 19 56 30 47 33','#e9ba96',e)+ell(32,26,17,18,'#efc1a0',e)+sh('M14 22Q15 8 27 6Q35 3 48 4L43 14 48 22 32 19Z','#70a656',e)+cir(48,5,4,'#e9c77c',e)+sh('M14 20L21 25 27 20 32 25 38 20 44 25 50 20','none','#d5b95f',3)+face(32,28,e,'#dd9b9b');
+ }
+ return '<g class="theme-mascot festive-mascot token-face token-character character-festive-'+i+'">'+s.replace(/class="token-face"/g,'class="festive-expression"')+'</g>';
 }
 function cats(color,i){
- var fur=['#dfb079','#8e9ba6','#c6a8a1','#efe0c4','#b17b58','#5d6572'][i],patch=['#9e6544','#566474','#9c7164','#c3a36f','#794a38','#c3c8c9'][i],edge='#39404b',muzzle=mix(fur,'#fff1d3',.56);
- return '<g class="theme-mascot cat-mascot"><path d="M44 52Q60 43 54 33Q52 30 49 34" fill="none" stroke="'+edge+'" stroke-width="7" stroke-linecap="round"/><path d="M44 52Q60 43 54 33Q52 30 49 34" fill="none" stroke="'+fur+'" stroke-width="4.5" stroke-linecap="round"/>'+
+ var fur=['#f0e8dd','#e6a45e','#8b9fad','#e9d5b8','#3d4658','#f1e5d6'][i],patch=['#c5c7c5','#a76730','#647b91','#78584c','#788096','#b77b4e'][i],edge='#39404b',muzzle=i===4?'#5e6777':i===3?'#ac8a72':mix(fur,'#fff1d3',.56);
+ return '<g class="theme-mascot cat-mascot token-character character-cats-'+i+'"><path d="M44 52Q60 43 54 33Q52 30 49 34" fill="none" stroke="'+edge+'" stroke-width="7" stroke-linecap="round"/><path d="M44 52Q60 43 54 33Q52 30 49 34" fill="none" stroke="'+fur+'" stroke-width="4.5" stroke-linecap="round"/>'+
  '<ellipse cx="32" cy="48" rx="15.5" ry="15" fill="'+fur+'" stroke="'+edge+'" stroke-width="2"/>'+
  '<ellipse cx="24" cy="60" rx="7" ry="3.5" fill="'+muzzle+'" stroke="'+edge+'" stroke-width="1.4"/><ellipse cx="40" cy="60" rx="7" ry="3.5" fill="'+muzzle+'" stroke="'+edge+'" stroke-width="1.4"/>'+
  '<path d="M19 39Q31 48 45 39L42 47 32 51 22 47Z" fill="'+color+'" stroke="'+edge+'" stroke-width="1.7"/><path d="M32 47L38 57 29 52Z" fill="'+mix(color,'#e8c98c',.18)+'" stroke="'+edge+'" stroke-width="1.2"/>'+
  '<path d="M13 22L10 4Q11 1 14 3L28 14 36 14 50 3Q53 2 54 5L51 23Q55 29 52 37Q47 45 32 45Q17 45 12 37Q9 29 13 22Z" fill="'+fur+'" stroke="'+edge+'" stroke-width="2.1" stroke-linejoin="round"/>'+
  '<path d="M14 10L22 17 16 21Z M50 10L48 21 42 17Z" fill="#e8aaa9"/>'+
- (i%2===0?'<path d="M22 12L27 20 32 14 37 20 42 12" fill="none" stroke="'+patch+'" stroke-width="2.6" stroke-linecap="round"/><path d="M14 27L20 29M14 32L20 33M50 27L44 29M50 32L44 33" stroke="'+patch+'" stroke-width="2.2" stroke-linecap="round"/>':'<path d="M32 14Q44 12 50 22L46 29Q34 27 32 14Z" fill="'+patch+'" opacity=".82"/>')+
- '<ellipse cx="32" cy="34" rx="12" ry="8" fill="'+muzzle+'"/><ellipse cx="24" cy="28" rx="2.5" ry="3.2" fill="'+edge+'"/><ellipse cx="40" cy="28" rx="2.5" ry="3.2" fill="'+edge+'"/><path class="token-face" d="M29 32L35 32 32 35Q29 38 26 36M32 35Q35 38 38 36" fill="#c27c7c" stroke="'+edge+'" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 30L19 32M8 36L19 35M56 30L45 32M56 36L45 35" stroke="'+edge+'" stroke-width="1.35" stroke-linecap="round"/></g>';
-}
-function woodland(color,i){
- var kind=i%3,fur=kind===0?'#e5d4b9':kind===1?'#aa805d':'#c6895b',edge='#554936',muzzle=kind===2?'#f2dbb8':'#f0dfc6',cloth=mix(color,'#dfd0ad',.22);
- var ears=kind===0?'<ellipse cx="22" cy="11" rx="6.3" ry="15" fill="'+fur+'" stroke="'+edge+'" stroke-width="1.9"/><ellipse cx="42" cy="11" rx="6.3" ry="15" fill="'+fur+'" stroke="'+edge+'" stroke-width="1.9"/><ellipse cx="22" cy="11" rx="3.1" ry="10" fill="#e7aeae"/><ellipse cx="42" cy="11" rx="3.1" ry="10" fill="#e7aeae"/>':kind===1?'<circle cx="16" cy="17" r="9" fill="'+fur+'" stroke="'+edge+'" stroke-width="2"/><circle cx="48" cy="17" r="9" fill="'+fur+'" stroke="'+edge+'" stroke-width="2"/><circle cx="16" cy="17" r="5" fill="#d3a68e"/><circle cx="48" cy="17" r="5" fill="#d3a68e"/>':'<path d="M12 23L13 3 29 15M35 15L51 3 52 23" fill="'+fur+'" stroke="'+edge+'" stroke-width="2" stroke-linejoin="round"/><path d="M17 10L20 20 25 17M47 10L44 20 39 17" fill="#e4b2a0"/>';
- var outfit=i<3?'<path d="M21 40L16 57H48L43 40Z" fill="'+cloth+'" stroke="'+edge+'" stroke-width="1.6"/><path d="M25 40L24 49H40L39 40M24 49L21 57H43L40 49" fill="#f4e9ce" stroke="'+edge+'" stroke-width="1.1"/><circle cx="28" cy="45" r="1.4" fill="#a88855"/><circle cx="36" cy="45" r="1.4" fill="#a88855"/>':'<path d="M20 41L18 50 21 60H30L32 52 34 60H43L46 50 44 41Z" fill="'+cloth+'" stroke="'+edge+'" stroke-width="1.6"/><path d="M23 42L27 48 32 45 37 48 41 42M27 48V55H37V48" fill="#f4e9ce" stroke="'+edge+'" stroke-width="1.15"/><circle cx="32" cy="50.5" r="1.2" fill="#a88855"/><circle cx="32" cy="54" r="1.2" fill="#a88855"/>';
- return '<g class="theme-mascot woodland-mascot">'+(kind===2?'<path d="M43 53Q58 44 60 53Q59 62 43 61Z" fill="'+fur+'" stroke="'+edge+'" stroke-width="2"/><path d="M53 49Q60 48 60 53Q58 57 54 58Z" fill="'+muzzle+'"/>':'')+
- '<ellipse cx="32" cy="48" rx="16" ry="15" fill="'+fur+'" stroke="'+edge+'" stroke-width="1.8"/><ellipse cx="21.5" cy="60" rx="7" ry="3.5" fill="'+fur+'" stroke="'+edge+'" stroke-width="1.3"/><ellipse cx="42.5" cy="60" rx="7" ry="3.5" fill="'+fur+'" stroke="'+edge+'" stroke-width="1.3"/>'+
- outfit+'<ellipse cx="13.5" cy="48" rx="4.2" ry="7.5" fill="'+fur+'" stroke="'+edge+'" stroke-width="1.5"/><ellipse cx="50.5" cy="48" rx="4.2" ry="7.5" fill="'+fur+'" stroke="'+edge+'" stroke-width="1.5"/>'+
- ears+'<ellipse cx="32" cy="28.5" rx="21" ry="18.2" fill="'+fur+'" stroke="'+edge+'" stroke-width="2"/>'+
- (kind===2?'<path d="M13 29Q21 24 31 36Q43 24 51 29Q49 45 32 46Q15 45 13 29Z" fill="'+muzzle+'"/>':'<ellipse cx="32" cy="35" rx="12" ry="9" fill="'+muzzle+'"/>')+
- face(32,30,edge,'#d8a39d')+'<ellipse cx="32" cy="31.5" rx="2.5" ry="1.8" fill="#8c5c52"/>'+
- '<path d="M22 30l-2 -1M42 30l2 -1M20 34l-2 -1M44 34l2 -1" fill="none" stroke="#b09076" stroke-width="1" stroke-linecap="round" opacity=".65"/></g>';
+ (i===0?sh('M13 25L8 31 13 35 8 39 15 40 19 45 32 48 45 45 49 40 56 39 51 35 56 31 51 25',fur,edge,1.5):i===1?'<path d="M22 12L27 20 32 14 37 20 42 12" fill="none" stroke="'+patch+'" stroke-width="2.6" stroke-linecap="round"/><path d="M14 27L20 29M14 32L20 33M50 27L44 29M50 32L44 33" stroke="'+patch+'" stroke-width="2.2" stroke-linecap="round"/>':i===2?'':i===3?ell(32,30,16,12,patch):i===4?'':sh('M32 14Q44 12 50 22L46 29Q34 27 32 14Z',patch,edge,.65)+sh('M14 23Q22 19 26 26L21 33 13 31Z','#4c4b50',edge,.65))+
+ '<ellipse cx="32" cy="34" rx="12" ry="8" fill="'+muzzle+'"/><ellipse cx="24" cy="28" rx="2.5" ry="3.2" fill="'+(i===4?'#efc570':i===3?'#66b8e3':edge)+'"/><ellipse cx="40" cy="28" rx="2.5" ry="3.2" fill="'+(i===4?'#efc570':i===3?'#66b8e3':edge)+'"/><path class="token-face" d="M29 32L35 32 32 35Q29 38 26 36M32 35Q35 38 38 36" fill="#c27c7c" stroke="'+edge+'" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 30L19 32M8 36L19 35M56 30L45 32M56 36L45 35" stroke="'+edge+'" stroke-width="1.35" stroke-linecap="round"/></g>';
 }
 function tokenArt(id,color,index){
  id=tokenId(id);color=safeColor(color);index=safeIndex(index);
- return id==='marvel'?hero(color,index):id==='cats'?cats(color,index):id==='sylvanian'?woodland(color,index):'';
+ return id==='marvel'?hero(color,index):id==='cats'?cats(color,index):id==='sylvanian'?woodland(color,index):id==='festive'?festive(color,index):'';
 }
 var categoryColors=['#46bdeb','#ffd05a','#bb9af8','#65db92','#ff81b1','#ff9d67'];
 function slice(cx,cy,rx,ry,i){
@@ -91,7 +132,7 @@ function tokenPreview(id,color,index){
  '<circle cx="48" cy="68" r="5" fill="#f0c980" stroke="#253451" stroke-width="1"/>';
  if(id==='classic')p+=face(48,81,'#17233c','#d88996');
  else p+='<g transform="translate(18 6) scale(.94)">'+tokenArt(id,color,index)+'</g>';
- return '<svg class="theme-preview theme-token-preview" data-theme-preview="'+id+'" viewBox="0 0 96 96" aria-hidden="true" focusable="false">'+p+'</svg>';
+ return '<svg class="theme-preview theme-token-preview" data-theme-preview="'+id+'" data-character="'+characterName(id,index)+'" viewBox="0 0 96 96" aria-hidden="true" focusable="false">'+p+'</svg>';
 }
 function ornament(x,y,a,color){return '<g transform="translate('+x+' '+y+') scale('+a+')"><path d="M0 -14V-7" stroke="#bbbd8a" stroke-width="2"/><circle r="8" fill="'+color+'" stroke="#e3c58b" stroke-width="1.5"/><path d="M-7 0Q0 -4 7 0M-5 5Q0 1 5 5" stroke="#e2c68e" stroke-width="1.4" fill="none"/></g>';}
 function gift(x,y,a,c){return '<g transform="translate('+x+' '+y+') scale('+a+')"><rect x="-16" y="-12" width="32" height="27" rx="2" fill="'+c+'" stroke="#e0bd83" stroke-width="1.5"/><rect x="-18" y="-15" width="36" height="7" rx="2" fill="'+mix(c,'#efd099',.28)+'"/><path d="M-3 -15V15H3V-15M0 -15Q-18 -25 -12 -29Q-5 -32 0 -15Q5 -32 12 -29Q18 -25 0 -15" fill="#d7b66f" stroke="#e6c88b" stroke-width="1"/></g>';}
@@ -151,5 +192,5 @@ function boardPreview(id){
  s+='<ellipse cx="120" cy="70" rx="14" ry="9" fill="'+p.badge+'" stroke="'+p.metal+'" stroke-width="1.6"/>'+categoryColors.map(function(c,i){return '<path d="'+slice(120,70,11,7,i)+'" fill="'+mix(c,p.tileMid,.2)+'" stroke="'+p.badge+'" stroke-width=".65"/>';}).join('')+'<circle cx="120" cy="70" r="2.8" fill="'+p.metal+'"/>';
  return '<svg class="theme-preview theme-board-preview" data-theme-preview="'+id+'" viewBox="0 0 240 144" aria-hidden="true" focusable="false">'+s+'</svg>';
 }
-return {boards:boards,tokens:tokens,boardId:boardId,tokenId:tokenId,board:board,tokenArt:tokenArt,tokenPreview:tokenPreview,boardPreview:boardPreview,decor:decor,inlay:inlay};
+return {boards:boards,tokens:tokens,characterName:characterName,boardId:boardId,tokenId:tokenId,board:board,tokenArt:tokenArt,tokenPreview:tokenPreview,boardPreview:boardPreview,decor:decor,inlay:inlay};
 });

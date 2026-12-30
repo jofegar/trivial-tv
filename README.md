@@ -80,8 +80,18 @@ No hay cuentas, publicidad, analítica, credenciales ni datos personales de los 
 - **Ajustes** en la barra superior: narración, música, efectos, movimiento suave/reducido y pantalla completa. Abrirlo durante una pregunta pausa el tiempo y, si estaba sonando la narración, la detiene; al cerrar se recupera la pregunta sin modificar la respuesta ni el tiempo restante.
 - **Temas**, desde el menú principal y desde Preparación: galería de cinco tableros y cuatro familias de fichas con previsualizaciones. Se escoge un tablero para toda la partida y una ficha para cada jugador; son propuestas de ilustración vectorial original, inspiradas en las estéticas solicitadas, no productos ni recursos oficiales de Marvel, Sylvanian Families o Warhammer.
 - El color del jugador, las categorías y las seis casillas de quesito conservan su significado. El tablero temático y las fichas se incluyen en el guardado de partida: iniciar una nueva usa los ajustes elegidos; reanudar conserva su aspecto anterior. Las partidas y estadísticas de versiones anteriores siguen siendo compatibles. Los seis cuarteles muestran un medallón tridimensional de su categoría con un quesito de alto contraste incluso sin fichas encima, y mantienen el distintivo de destino en una tirada.
-- Pruebas: \`node tests/themes-ui-test.cjs\` (galería, mezcla de fichas, persistencia, pausa, navegación con mando y móvil) y \`node tests/profiles-test.cjs\` / \`node tests/profiles-browser-test.cjs\`.
+- Pruebas: `node tests/themes-ui-test.cjs` (galería, mezcla de fichas, persistencia, pausa, navegación con mando y móvil) y `node tests/profiles-test.cjs` / `node tests/profiles-browser-test.cjs`.
 
 ### Próximas ideas (aún no implementadas)
 - Pruebas de pistas progresivas, secuencias cronológicas e identificación visual, con las alternativas claras y narración natural, evitando exceso de preguntas de fechas.
 - Móvil como mando: sala privada con un código/QR y asignación a jugadores, sin publicar respuestas ni datos personales. GitHub Pages sigue sirviendo el juego estático; la comunicación entre dispositivos requerirá un sistema de emparejamiento y un transporte/servidor adicional que funcione con navegadores de Smart TV, con el mando habitual como alternativa.
+
+
+## 3.7 · Personajes por color
+En el estudio de fichas, cada una de las seis posiciones tiene un personaje distinto, no una copia con otro color. La colección de cada familia se puede ver completa aunque jueguen menos de seis personas:
+- Marvel (dibujos no oficiales): Caballero Luna, Iron Man, Capitán América, Thor, Ojo de Halcón y Hulk.
+- Estética Sylvanian: conejo, zorro, husky, ardilla, koala y oso.
+- Gatos: persa, atigrado, azul ruso, siamés, negro y calicó.
+- Navidad: muñeco de nieve, Papá Noel, pingüino, galleta de jengibre, cascanueces y elfo.
+
+Las bases mantienen los colores de jugador y el pie de quesitos de siempre. Son SVG ligeros dibujados para el juego, no ilustraciones oficiales ni recursos descargados. Se conservan las preferencias y partidas anteriores. Prueba específica: `node tests/characters-test.cjs` verifica los 24 personajes y su presencia real en la galería, fichas, marcadores y partidas reanudadas.

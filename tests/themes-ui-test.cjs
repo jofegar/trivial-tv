@@ -16,7 +16,7 @@ const path=require('node:path');
  assert.equal((await stored()).boardTheme,'warhammer');
  await page.click('#themeTabTokens');
  await page.screenshot({path:'/tmp/trivial36-token-themes.png'});
- assert.equal(await page.locator('.token-theme-cards .theme-card').count(),4);
+ assert.equal(await page.locator('.token-theme-cards .theme-card').count(),5);
  await page.click('[data-theme-id="cats"]');
  await page.click('[data-theme-player="1"]');
  await page.click('[data-theme-id="sylvanian"]');

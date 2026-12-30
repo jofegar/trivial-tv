@@ -101,13 +101,13 @@ assert.equal(capped.records().history.length,100);assert.equal(capped.records().
 // Board theme and six independent token-theme slots survive reloads and older writes.
 const themed=localStore({[PREF]:JSON.stringify({version:1,count:6,names:['Alex','Ana','Clara','Roberto','Luna','Marta'],mode:'classic',seconds:30,solo:'score'})});
 let T=browser(themed);assert.equal(T.loadSettings().boardTheme,'classic');assert.deepEqual(json(T.loadSettings().tokenThemes),Array(6).fill('classic'));
-let ts=T.loadSettings();ts.boardTheme='warhammer';ts.tokenThemes=['marvel','cats','sylvanian','classic','cats','marvel'];T.saveSettings(ts);
-T=browser(themed);assert.equal(T.loadSettings().boardTheme,'warhammer');assert.deepEqual(json(T.loadSettings().tokenThemes),['marvel','cats','sylvanian','classic','cats','marvel']);
+let ts=T.loadSettings();ts.boardTheme='warhammer';ts.tokenThemes=['marvel','cats','sylvanian','classic','festive','marvel'];T.saveSettings(ts);
+T=browser(themed);assert.equal(T.loadSettings().boardTheme,'warhammer');assert.deepEqual(json(T.loadSettings().tokenThemes),['marvel','cats','sylvanian','classic','festive','marvel']);
 T.saveSettings({names:T.loadSettings().names,count:1,mode:'clear',seconds:20,solo:'speed'});
 T=browser(themed);assert.equal(T.loadSettings().count,6);assert.equal(T.loadSettings().boardTheme,'warhammer');
-assert.deepEqual(json(T.loadSettings().tokenThemes),['marvel','cats','sylvanian','classic','cats','marvel']);
+assert.deepEqual(json(T.loadSettings().tokenThemes),['marvel','cats','sylvanian','classic','festive','marvel']);
 ts=T.loadSettings();ts.boardTheme='festive';ts.tokenThemes=['cats'];T.saveSettings(ts);
-assert.deepEqual(json(browser(themed).loadSettings().tokenThemes),['cats','cats','sylvanian','classic','cats','marvel']);
+assert.deepEqual(json(browser(themed).loadSettings().tokenThemes),['cats','cats','sylvanian','classic','festive','marvel']);
 T=browser(themed);ts=T.loadSettings();ts.boardTheme='../../evil';ts.tokenThemes=['bad',null,{},'MARVEL','classic','sylvanian','marvel'];T.saveSettings(ts);
 assert.equal(browser(themed).loadSettings().boardTheme,'classic');assert.deepEqual(json(browser(themed).loadSettings().tokenThemes),['classic','classic','classic','classic','classic','sylvanian']);
 const legacyTheme=localStore({[OLD_STATE]:JSON.stringify({players:[{name:'Clara',theme:'cats'},{name:'Roberto',theme:'marvel'},{name:'Ana',theme:'unknown'}],boardTheme:'sylvanian',mode:'friends',seconds:20,solo:'score'}),[OLD_STATS]:oldStats});

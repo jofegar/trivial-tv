@@ -15,7 +15,7 @@
      MODES=['classic','friends','clear','quick'],
      TIMES=[0,20,30,60],
      BOARD_THEMES=['classic','festive','sylvanian','marvel','warhammer'],
-     TOKEN_THEMES=['classic','marvel','cats','sylvanian'],
+     TOKEN_THEMES=['classic','marvel','cats','sylvanian','festive'],
      memory={}, dirty={}, available=true, idCounter=0;
  function own(o,k){return o!=null&&Object.prototype.hasOwnProperty.call(o,k);}
  function validObj(o){return o&&typeof o==='object'&&!Array.isArray(o);}
