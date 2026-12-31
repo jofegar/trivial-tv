@@ -20,3 +20,7 @@ La narración de las 229 preguntas suplementarias se añadió con `tools/extend_
 ## Ampliación v4.1
 
 Banco de 10.622 preguntas, con 3.000 de ciencia y naturaleza y 2.150 de deportes y ocio. Se han añadido 1.212 preguntas al banco v4.0, conservando todas las anteriores; narración incremental del mismo modelo y orden aleatorio de las alternativas. Índice con 24,598 clips y 267 paquetes. Los 210 paquetes de v4.0 conservan todos sus bytes y referencias.
+
+## Ampliación v4.4
+
+11.117 preguntas narradas, incluidas 495 nuevas de deportes y ocio (2.645 en esa categoría). 26.742 clips en 289 paquetes; los 267 paquetes de v4.3 y sus referencias se mantienen idénticos. Ampliación con el mismo modelo Piper, paquetes nuevos 267–288, sin volver a codificar las grabaciones existentes.

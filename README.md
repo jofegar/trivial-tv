@@ -114,3 +114,6 @@ Se agregan 818 preguntas respecto a la 3.9: 568 de ciencia (255 de ciencia gener
 - [Deportes y ocio, segunda ola](data/SPORTS_WAVE2.md).
 
 El historial sigue contando las preguntas por ID incluso al actualizar el banco. Un ensayo independiente con 18.000 filas de prueba en Chromium (agente de usuario Samsung simulado, CPU ralentizada cuatro veces) midió 8,3 ms p95 al seleccionar y serializar historial en 180 sorteos. No demuestra el rendimiento del televisor físico, pero permite seguir añadiendo contenido sin recortar el banco por principio. La ampliación hacia 3.000 por categoría continúa por tandas verificadas.
+
+## 4.4 · Deportes y ocio más variados
+495 preguntas suplementarias con fuentes por fila. **11.117 preguntas** en total: ciencia/naturaleza **3.000**, deportes/ocio **2.645**; las otras categorías se conservan. Se mantienen el tablero circular de 4.2, las 20 pistas de 4.3, la compatibilidad TV, las cuatro alternativas y todos los ID originales. [Detalle y fuentes](data/SPORTS_WAVE5.md). `node tests/full-category-cycle.cjs` comprueba que no se repita ninguna pregunta en los ciclos completos de ciencia y deportes ni en el salto entre ciclos.
