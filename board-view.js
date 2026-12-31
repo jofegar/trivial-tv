@@ -2,11 +2,14 @@
    Logical paths/adjacency are kept in board.js. No WebGL or external artwork. */
 (function(root,factory){var v=factory(root);if(typeof module==='object'&&module.exports)module.exports=v;else root.TriviaBoardView=v;})(typeof window!=='undefined'?window:globalThis,function(win){
 'use strict';
-var W=1240,H=760,CX=620,CY=375,CLOSE_SCALE=2.5,frame=null,sequence=0;
+var W=1240,H=760,CX=620,CY=375,BOARD_UNIT=6.65,CLOSE_SCALE=2.5,frame=null,sequence=0;
 var Themes=win.TriviaThemes||(typeof module==='object'&&module.exports?require('./themes.js'):null);
 function esc(s){return String(s).replace(/[&<>"']/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m];});}
 function fixed(v){return Math.round(v*10)/10;}
-function project(x,y){return {x:CX+(x-50)*11.65*(.86+.003*y),y:CY+(y-50)*6.85};}
+// Orthographic near-overhead board: identical X/Y units preserve its circular
+// shape. Depth comes from the molded edges, raised squares and shadows, not
+// horizontal distortion or an asymmetric perspective projection.
+function project(x,y){return {x:CX+(x-50)*BOARD_UNIT,y:CY+(y-50)*BOARD_UNIT};}
 function pt(p){return fixed(p.x)+','+fixed(p.y);}
 function mix(a,b,t){return{x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t};}
 function roundPath(points,curve){
@@ -87,16 +90,16 @@ function wedgeEmblem(point,color,p){
  return '<g class="tile-hq-emblem" pointer-events="none" transform="translate('+pt(point)+')"><ellipse cy="2" rx="21.5" ry="16.5" fill="'+p.shadow+'" opacity=".6"/><ellipse rx="21.5" ry="16.5" fill="'+p.badge+'" stroke="'+p.metal+'" stroke-width="2.3"/><ellipse rx="17.8" ry="13" fill="'+p.badgeInner+'" stroke="'+p.badgeRim+'" stroke-width=".8"/><path d="M-14 -7Q0 -17 14 -7L0 12Z" transform="translate(0 2)" fill="'+p.shadow+'" stroke="'+p.shadow+'" stroke-width="2.7" stroke-linejoin="round"/><path d="M-14 -7Q0 -17 14 -7L0 12Z" fill="'+blend(color,'#f4d8a0',.12)+'" stroke="#f4dfaa" stroke-width="1.7" stroke-linejoin="round"/><path d="M-10 -7Q0 -13 10 -7" fill="none" stroke="#fff5d8" opacity=".63" stroke-width="1.2" stroke-linecap="round"/></g>';
 }
 function centerRiser(point,lift){
- var x=point.x,y=point.y,rx=80,ry=50,top=y-lift,bot=y+10;
+ var x=point.x,y=point.y,rx=55,ry=55,top=y-lift,bot=y+10;
  return 'M'+(x-rx)+' '+top+' A'+rx+' '+ry+' 0 0 1 '+(x+rx)+' '+top+' L'+(x+rx)+' '+bot+' A'+rx+' '+ry+' 0 0 1 '+(x-rx)+' '+bot+'Z';
 }
 function centerGraphic(B,cats,targets,p){
  var n=B.nodes[B.center],center=project(n.x,n.y),target=targets.indexOf(B.center),lift=target>=0?16:2,active=target>=0?29:lift;
- var base='<g class="node center'+(target>=0?' target':'')+'" data-node="'+B.center+'" data-lift="'+lift+'" data-base-lift="'+lift+'" data-active-lift="'+active+'"><title>Centro</title><ellipse cx="'+center.x+'" cy="'+(center.y+15)+'" rx="87" ry="49" fill="'+p.shadow+'" opacity=".58"/>'+
+ var base='<g class="node center'+(target>=0?' target':'')+'" data-node="'+B.center+'" data-lift="'+lift+'" data-base-lift="'+lift+'" data-active-lift="'+active+'"><title>Centro</title><ellipse cx="'+center.x+'" cy="'+(center.y+15)+'" rx="60" ry="55" fill="'+p.shadow+'" opacity=".58"/>'+
  '<path class="tile-riser" d="'+centerRiser(center,lift)+'" data-rest-d="'+centerRiser(center,lift)+'" data-focus-d="'+centerRiser(center,active)+'" fill="'+p.base+'" stroke="'+p.baseStroke+'" stroke-width="2.5"/>'+
- '<g class="tile-pillow" transform="translate(0 '+(-lift)+')"><ellipse class="tile-face" cx="'+center.x+'" cy="'+center.y+'" rx="80" ry="50" fill="'+p.track[3]+'" stroke="'+p.ridge+'" stroke-width="3"/><ellipse cx="'+center.x+'" cy="'+center.y+'" rx="68" ry="42" fill="'+p.badge+'" stroke="'+p.badgeRim+'" stroke-width="2"/>'+
- cats.map(function(c,i){return '<path d="'+pieSlice(center.x,center.y,60,37,i)+'" fill="'+blend(c.color,p.tileMid,.23)+'" stroke="'+p.badgeInner+'" stroke-width="2.2"/>';}).join('')+
- '<ellipse cx="'+center.x+'" cy="'+center.y+'" rx="18" ry="14" fill="'+p.badgeInner+'" stroke="'+p.metal+'" stroke-width="1.8"/><path d="'+star(center.x,center.y,10)+'" fill="'+p.metal+'" stroke="'+p.focus+'" stroke-width="1.2"/>';
+ '<g class="tile-pillow" transform="translate(0 '+(-lift)+')"><ellipse class="tile-face" cx="'+center.x+'" cy="'+center.y+'" rx="55" ry="55" fill="'+p.track[3]+'" stroke="'+p.ridge+'" stroke-width="3"/><ellipse cx="'+center.x+'" cy="'+center.y+'" rx="47" ry="47" fill="'+p.badge+'" stroke="'+p.badgeRim+'" stroke-width="2"/>'+
+ cats.map(function(c,i){return '<path d="'+pieSlice(center.x,center.y,41,41,i)+'" fill="'+blend(c.color,p.tileMid,.23)+'" stroke="'+p.badgeInner+'" stroke-width="2.2"/>';}).join('')+
+ '<ellipse cx="'+center.x+'" cy="'+center.y+'" rx="14" ry="14" fill="'+p.badgeInner+'" stroke="'+p.metal+'" stroke-width="1.8"/><path d="'+star(center.x,center.y,10)+'" fill="'+p.metal+'" stroke="'+p.focus+'" stroke-width="1.2"/>';
  if(target>=0)base+=badge(center,target+1,true,p,false);
  return base+'</g></g>';
 }
@@ -124,13 +127,13 @@ function render(B,cats,colors,state,routeText){
  var players=state.mode==='friends'?[{id:'shared',index:state.turn,pos:state.shared,name:state.players[state.turn].name,pieces:state.players[state.turn].pieces,theme:state.players[state.turn].theme}]:state.players.map(function(p,i){return {id:i,index:i,pos:p.pos,name:p.name,pieces:p.pieces,theme:p.theme};});
  players.forEach(function(p){(groups[p.pos]||(groups[p.pos]=[])).push(p);});
  var tokens=players.slice().sort(function(a,b){return Number(a.index===state.turn)-Number(b.index===state.turn);}).map(function(p){var group=groups[p.pos],i=group.indexOf(p),n=B.nodes[p.pos]||B.nodes[B.center],loc=project(n.x,n.y),col=group.length===1?0:(i%3-(Math.min(group.length,3)-1)/2)*21,row=group.length<4?0:(Math.floor(i/3)-.5)*22;loc.x+=col;loc.y+=row;return tokenGraphic(p.id,p.name,p.index,p.pieces,cats,tokenColor(p.index,colors),p.index===state.turn,loc,p.theme,Themes.board(theme));}).join('');
- return '<div class="wheel board-scene theme-board-'+theme+'" data-board-theme="'+theme+'" style="background-color:'+p.floorEdge+'"><div id="board-camera" class="camera-world" data-scale="1.000"><svg class="stage-svg board-art" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" role="img" aria-label="Tablero de seis categorías con 73 casillas y fichas">'+defs(cats,p)+
+ return '<div class="wheel board-scene theme-board-'+theme+'" data-board-theme="'+theme+'" style="background-color:'+p.floorEdge+'"><div id="board-camera" class="camera-world" data-scale="1.000"><svg class="stage-svg board-art" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Tablero de seis categorías con 73 casillas y fichas">'+defs(cats,p)+
  '<rect width="1240" height="760" rx="20" fill="url(#board-floor)"/>'+floor+
  // Layered midnight tabletop: soft black shadow, blue slate side and muted
  // gold metal accent. No filters or animated lighting.
  '<path d="'+ring(49.5)+'" transform="translate(0 26)" fill="'+p.shadow+'" stroke="'+p.shadow+'" stroke-width="18" opacity=".57"/>'+
  '<path d="'+ring(49.5)+'" transform="translate(0 16)" fill="'+p.base+'" stroke="'+p.baseStroke+'" stroke-width="6"/>'+
- '<path d="'+ring(49.1)+'" fill="url(#board-table)" stroke="'+p.rim+'" stroke-width="12"/>'+
+ '<path class="board-playing-face" d="'+ring(49.1)+'" fill="url(#board-table)" stroke="'+p.rim+'" stroke-width="12"/>'+
  '<path d="'+ring(48.10)+'" fill="none" stroke="'+p.rimInner+'" stroke-width="7"/>'+
  '<path d="'+ring(47.0)+'" fill="none" stroke="'+p.accent+'" stroke-width="3.5"/>'+
  '<path d="'+ring(46.1)+'" fill="none" stroke="'+p.ridge+'" stroke-width="1.8"/>'+
@@ -140,7 +143,7 @@ function render(B,cats,colors,state,routeText){
  '<path d="'+edge.join(' ')+'" fill="none" stroke="url(#board-track)" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"/>'+normal+
  '<path id="board-route-preview-under" d="" fill="none" stroke="'+p.pathUnder+'" stroke-width="12" stroke-dasharray="14 12" opacity=".95" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>'+
  '<path id="board-route-preview" d="" fill="none" stroke="'+p.path+'" stroke-width="7" stroke-dasharray="14 12" opacity=".92" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>'+raised+
- '</svg><svg class="stage-svg token-layer" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" aria-hidden="true">'+
+ '</svg><svg class="stage-svg token-layer" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'+
  '<path id="board-route-progress" d="" fill="none" stroke="'+p.progress+'" stroke-width="9" opacity=".95" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/><g id="board-tokens">'+tokens+'</g></svg></div><div class="camera-label" id="cameraLabel" aria-live="polite"></div><button id="zoomBoard" class="secondary studio-zoom" type="button" aria-pressed="false">⌕ Ver ficha de cerca</button></div>';
 }
 function pathD(B,ids){return ids&&ids.length?'M'+ids.map(function(id){var n=B.nodes[id];return n?pt(project(n.x,n.y)):'';}).join('L'):'';}
@@ -166,15 +169,25 @@ function cameraFor(point,scale){
 }
 // Frame the entire upcoming route once. A stationary camera is easier to follow
 // than a 3x camera that pans with every hop, and the TV only composites one zoom.
-function routeCamera(points){
+function routeCamera(points,el){
  var xs=points.map(function(p){return p.x;}),ys=points.map(function(p){return p.y;});
  var x0=Math.min.apply(null,xs),x1=Math.max.apply(null,xs),y0=Math.min.apply(null,ys),y1=Math.max.apply(null,ys);
- var scale=Math.min(CLOSE_SCALE,W/(x1-x0+190),H/(y1-y0+160));
+ var dims=viewportUnits(el),scale=Math.min(CLOSE_SCALE,dims.w/(x1-x0+190),dims.h/(y1-y0+160));
  return cameraFor({x:(x0+x1)/2,y:(y0+y1)/2},Math.max(1,scale));
+}
+function viewportUnits(el){
+ var g=el&&el.querySelector('#board-camera'),svg=g&&g.querySelector('.board-art'),
+  w=g&&g.clientWidth||W,h=g&&g.clientHeight||H,u=Math.min((svg&&svg.clientWidth||w)/W,(svg&&svg.clientHeight||h)/H);
+ return {w:w/u,h:h/u,pixelW:w,pixelH:h,unit:u};
 }
 function applyCamera(el,camera){
  var g=el.querySelector('#board-camera');if(!g)return;
- g.style.transform='translate3d('+(camera.x/W*100).toFixed(3)+'%, '+(camera.y/H*100).toFixed(3)+'%, 0) scale('+camera.scale.toFixed(3)+')';
+ // Both SVG layers use the same uniform meet transform. Account for
+ // unused space around the viewBox when centering a token in the viewport.
+ var dims=viewportUnits(el),w=dims.pixelW,h=dims.pixelH,u=dims.unit,
+  padX=(w-W*u)/2,padY=(h-H*u)/2,
+  tx=camera.x*u+(1-camera.scale)*padX,ty=camera.y*u+(1-camera.scale)*padY;
+ g.style.transform='translate3d('+(tx/w*100).toFixed(3)+'%, '+(ty/h*100).toFixed(3)+'%, 0) scale('+camera.scale.toFixed(3)+')';
  g.dataset.scale=camera.scale.toFixed(3);
 }
 function cameraAtToken(el,B,pos){
@@ -191,7 +204,7 @@ function animate(el,B,path,tokenId,opts,done){
  if(startPos)points[0]={x:+startPos[1],y:+startPos[2]};
  var duration=opts.teleport?620:Math.max(300,(opts.stepMs||330)),lead=380,hold=520,start=null,stepStart=null,landed=0,lastPaint=-Infinity,holdStart=null,progress=el.querySelector('#board-route-progress'),previewEl=el.querySelector('#board-route-preview'),lastCallback=null,slowFrames=0;
  var systemReduced=!!(win.matchMedia&&win.matchMedia('(prefers-reduced-motion: reduce)').matches);
- el._routeCamera=routeCamera(points);el.classList.add('is-moving');if(previewEl)setRoute(el,pathD(B,path));
+ el._routeCamera=routeCamera(points,el);el.classList.add('is-moving');if(previewEl)setRoute(el,pathD(B,path));
  function reduced(){return systemReduced||!!(opts.reduced&&opts.reduced());}
  function report(){if(label)label.textContent=opts.name+(opts.teleport?' · Teletransporte':' · '+landed+' / '+(path.length-1)+' casillas');el.dataset.step=String(landed);}
  function putToken(p){token.setAttribute('transform','translate('+fixed(p.x)+' '+fixed(p.y)+')');}

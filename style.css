@@ -468,3 +468,11 @@ button:focus,input:focus,select:focus{outline-color:#fff8ce;box-shadow:0 0 0 5px
  .question.map-question>.answers .answer{min-height:3.5rem;padding:.4rem .6rem;font-size:1rem;line-height:1.25;gap:.3rem;overflow-wrap:anywhere}
  .regional-map .map-caption{font-size:.68rem}
 }
+
+/* A square mobile crop gives the circular board the whole screen width.
+   Both aligned SVG layers remain uniformly scaled; only decorative sides
+   are cropped, so a phone never squeezes the actual playing surface. */
+@media(max-width:850px){
+ .board-view .board-scene.wheel{aspect-ratio:1/1;height:auto}
+ .camera-world .stage-svg{width:163.157895%;left:-31.5789475%;height:100%}
+}

@@ -168,7 +168,7 @@ function decor(id){
 }
 // Restrained motifs inside the ring remain visible in a close camera view.
 function inlay(id){
- id=boardId(id);var p=board(id),out='',places=[[350,246],[890,246],[350,500],[890,500]];
+ id=boardId(id);var p=board(id),out='',places=[[485,185],[755,185],[485,565],[755,565]];
  if(id==='classic')return '';
  places.forEach(function(a){
   var mark='';
@@ -186,10 +186,10 @@ function inlay(id){
  return '<g class="theme-inlay theme-inlay-'+id+'" pointer-events="none">'+out+'</g>';
 }
 function boardPreview(id){
- id=boardId(id);var p=board(id),cx=120,cy=70,rx=101,ry=51,s='<rect width="240" height="144" rx="12" fill="'+p.floorEdge+'"/><g transform="scale(.19355 .18947)">'+decor(id)+'</g><ellipse cx="120" cy="77" rx="108" ry="55" fill="'+p.shadow+'" opacity=".65"/><ellipse cx="120" cy="74" rx="106" ry="55" fill="'+p.base+'"/><ellipse cx="120" cy="69" rx="106" ry="54" fill="'+p.table[1]+'" stroke="'+p.rim+'" stroke-width="3.6"/><ellipse cx="120" cy="69" rx="102" ry="50" fill="none" stroke="'+p.accent+'" stroke-width="1.15"/>';
+ id=boardId(id);var p=board(id),cx=120,cy=67,rx=53,ry=53,s='<rect width="240" height="144" rx="12" fill="'+p.floorEdge+'"/><g transform="scale(.19355 .18947)">'+decor(id)+'</g><ellipse cx="120" cy="75" rx="60" ry="60" fill="'+p.shadow+'" opacity=".65"/><ellipse cx="120" cy="72" rx="59" ry="59" fill="'+p.base+'"/><ellipse cx="120" cy="67" rx="59" ry="59" fill="'+p.table[1]+'" stroke="'+p.rim+'" stroke-width="3.6"/><ellipse cx="120" cy="67" rx="56" ry="56" fill="none" stroke="'+p.accent+'" stroke-width="1.15"/>';
  for(var j=0;j<6;j++){var a=-Math.PI/2+j*Math.PI/3,x=cx+rx*Math.cos(a),y=cy+ry*Math.sin(a);s+='<path d="M'+cx+' '+cy+'L'+x+' '+y+'" stroke="'+p.track[2]+'" stroke-width="7.5" stroke-linecap="round"/>';for(var k=1;k<5;k++){var r=k/5,xx=cx+(x-cx)*r,yy=cy+(y-cy)*r;s+='<rect x="'+(xx-5)+'" y="'+(yy-3.1)+'" width="10" height="6.2" rx="2" fill="'+mix(categoryColors[(j+k)%6],p.tileMid,.22)+'" stroke="'+p.side+'" stroke-width=".5"/>';}}
- for(var i=0;i<36;i++){var a=-Math.PI/2+i*Math.PI*2/36,x=cx+rx*Math.cos(a),y=cy+ry*Math.sin(a),hq=i%6===0,w=hq?15:11,h=hq?10:7;s+='<rect x="'+(x-w/2)+'" y="'+(y-h/2)+'" width="'+w+'" height="'+h+'" rx="2.4" fill="'+mix(categoryColors[(Math.floor(i/6)+i%6)%6],p.tileMid,.22)+'" stroke="'+(hq?p.metal:p.highlight)+'" stroke-width="'+(hq?1.4:.6)+'"/>';if(hq)s+='<path d="M'+(x-3)+' '+(y-2)+'Q'+x+' '+(y-5)+' '+(x+3)+' '+(y-2)+'L'+x+' '+(y+3)+'Z" fill="'+p.badge+'" stroke="'+p.metal+'" stroke-width=".55"/>';}
- s+='<ellipse cx="120" cy="70" rx="14" ry="9" fill="'+p.badge+'" stroke="'+p.metal+'" stroke-width="1.6"/>'+categoryColors.map(function(c,i){return '<path d="'+slice(120,70,11,7,i)+'" fill="'+mix(c,p.tileMid,.2)+'" stroke="'+p.badge+'" stroke-width=".65"/>';}).join('')+'<circle cx="120" cy="70" r="2.8" fill="'+p.metal+'"/>';
+ for(var i=0;i<42;i++){var a=-Math.PI/2+i*Math.PI*2/42,x=cx+rx*Math.cos(a),y=cy+ry*Math.sin(a),hq=i%7===0,w=hq?9:7,h=hq?9:6;s+='<rect x="'+(x-w/2)+'" y="'+(y-h/2)+'" width="'+w+'" height="'+h+'" rx="2.4" fill="'+mix(categoryColors[(Math.floor(i/7)+i%7)%6],p.tileMid,.22)+'" stroke="'+(hq?p.metal:p.highlight)+'" stroke-width="'+(hq?1.4:.6)+'"/>';if(hq)s+='<path d="M'+(x-2.5)+' '+(y-2)+'Q'+x+' '+(y-5)+' '+(x+3)+' '+(y-2)+'L'+x+' '+(y+3)+'Z" fill="'+p.badge+'" stroke="'+p.metal+'" stroke-width=".55"/>';}
+ s+='<ellipse cx="120" cy="67" rx="12" ry="12" fill="'+p.badge+'" stroke="'+p.metal+'" stroke-width="1.6"/>'+categoryColors.map(function(c,i){return '<path d="'+slice(120,67,9.5,9.5,i)+'" fill="'+mix(c,p.tileMid,.2)+'" stroke="'+p.badge+'" stroke-width=".65"/>';}).join('')+'<circle cx="120" cy="67" r="2.8" fill="'+p.metal+'"/>';
  return '<svg class="theme-preview theme-board-preview" data-theme-preview="'+id+'" viewBox="0 0 240 144" aria-hidden="true" focusable="false">'+s+'</svg>';
 }
 return {boards:boards,tokens:tokens,characterName:characterName,boardId:boardId,tokenId:tokenId,board:board,tokenArt:tokenArt,tokenPreview:tokenPreview,boardPreview:boardPreview,decor:decor,inlay:inlay};
