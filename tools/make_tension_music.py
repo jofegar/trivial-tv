@@ -65,7 +65,7 @@ def render(spec,seed):
  with tempfile.TemporaryDirectory() as d:
   wav=Path(d)/'track.wav'
   with wave.open(str(wav),'wb') as w:w.setnchannels(2);w.setsampwidth(2);w.setframerate(SR);w.writeframes((mix*32767).astype('<i2').tobytes())
-  path=ROOT/(spec['name']+'.mp3');subprocess.run(['ffmpeg','-y','-loglevel','error','-i',str(wav),'-codec:a','libmp3lame','-b:a','96k',str(path)],check=True)
+  path=ROOT/(spec['name']+'.mp3');subprocess.run(['ffmpeg','-y','-loglevel','error','-i',str(wav),'-af','loudnorm=I=-19:TP=-2.5:LRA=8','-ar','44100','-codec:a','libmp3lame','-b:a','96k',str(path)],check=True)
  print(spec['name'],round(n/SR,1),'s')
 if __name__=='__main__':
  for j,s in enumerate(TRACKS):render(s,398101+j*317)

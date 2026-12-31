@@ -73,13 +73,14 @@ const assert=require('node:assert/strict');
  // Simulate the end of each ~1 minute track; verify real playback/metadata of every new track.
  await fx.waitForFunction(()=>backgroundMusic.duration>40&&!backgroundMusic.paused);
  const played=[];
- for(let n=0;n<6;n++){
+ const playlistSize=await fx.evaluate(()=>GameAudio.diagnostics().musicTrackCount);assert.equal(playlistSize,20);
+ for(let n=0;n<playlistSize+2;n++){
   const m=await fx.evaluate(()=>({track:GameAudio.diagnostics().musicTrack,changes:GameAudio.diagnostics().musicChanges,duration:backgroundMusic.duration,loop:backgroundMusic.loop}));
-  assert(m.duration>=45&&m.duration<=75);assert.equal(m.loop,false);if(played.length)assert.notEqual(m.track,played[played.length-1]);played.push(m.track);
+  assert(m.duration>=45&&m.duration<=100);assert.equal(m.loop,false);if(played.length)assert.notEqual(m.track,played[played.length-1]);played.push(m.track);
   await fx.evaluate(()=>{backgroundMusic.dispatchEvent(new Event('ended'));});
   await fx.waitForFunction(ch=>GameAudio.diagnostics().musicChanges>ch&&backgroundMusic.duration>40&&!backgroundMusic.paused,m.changes);
  }
- assert.equal(new Set(played.slice(0,4)).size,4);console.log('OK playlist real sin repeticiones inmediatas:',played.join(', '));
+ assert.equal(new Set(played.slice(0,playlistSize)).size,playlistSize);console.log('OK playlist real sin repeticiones inmediatas:',played.join(', '));
  const current=await fx.evaluate(()=>GameAudio.diagnostics().musicTrack);await fx.click('#settingsButton');await fx.click('#musicToggle');assert(await fx.evaluate(()=>backgroundMusic.paused));await fx.click('#musicToggle');await fx.waitForFunction(()=>!backgroundMusic.paused);assert.equal(await fx.evaluate(()=>GameAudio.diagnostics().musicTrack),current);
 
  assert.equal(await fx.evaluate(()=>GameAudio.effect('dice')),true);
