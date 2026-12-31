@@ -37,7 +37,8 @@ for cat, rows in extra.items():
         assert not year_prompt.search(q["q"]), q
         assert len(q["o"]) == 4 and len({normalize(o) for o in q["o"]}) == 4, q
         assert all(isinstance(o, str) and o.strip() for o in q["o"]), q
-        assert not all(year_list.fullmatch(o.strip()) for o in q["o"]), q
+        # Numeric scores/distances are not dates (e.g. maximum 300 in bowling).
+        assert not (re.search(r"\bcu[aá]ndo\b", q["q"], re.I) and all(year_list.fullmatch(o.strip()) for o in q["o"])), q
         assert isinstance(q["a"], int) and 0 <= q["a"] < 4, q
         assert isinstance(q["topic"], str) and q["topic"], q
         assert isinstance(q["pop"], int) and q["pop"] >= 0, q

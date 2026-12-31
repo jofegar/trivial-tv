@@ -107,3 +107,10 @@ Las bases mantienen los colores de jugador y el pie de quesitos de siempre. Son 
 
 ## 3.9 · Primera tanda deportiva
 194 preguntas nuevas de deportes y ocio, en 29 temas, con referencias a federaciones, ligas y editoriales originales. La categoría suma 1.379 preguntas; se preservan las 8.398 de 3.8. [Detalle de la ampliación](data/SPORTS_QUESTIONS_V39.md). La meta de 3.000 se sigue trabajando por tandas sin rellenar artificialmente el banco. Un ensayo sintético con 18.000 filas (3.000 por categoría) en Node, no en la TV, midió aproximadamente 2,1 ms p95 al seleccionar y serializar el historial; la carga inicial y el rendimiento real del televisor requieren una prueba física.
+
+## 4.0 · Nueva tanda de ciencia y deportes
+Se agregan 818 preguntas respecto a la 3.9: 568 de ciencia (255 de ciencia general, 93 de informática práctica, 220 de naturaleza, ciencia cotidiana y razonamiento) y 250 de deportes/ocio. Total: **9.410 preguntas**, de las cuales **2.309 de ciencia** y **1.629 de deportes**. No se elimina ninguna de las preguntas publicadas previamente. Todas las nuevas filas incluyen cuatro respuestas, solución y enlace a su referencia; se mantienen fuentes y notas por tanda:
+- [Ciencia, primera ola](data/SCIENCE_WAVE1.md), [segunda ola](data/SCIENCE_WAVE2.md) e [informática práctica](data/COMPUTING_WAVE.md).
+- [Deportes y ocio, segunda ola](data/SPORTS_WAVE2.md).
+
+El historial sigue contando las preguntas por ID incluso al actualizar el banco. Un ensayo independiente con 18.000 filas de prueba en Chromium (agente de usuario Samsung simulado, CPU ralentizada cuatro veces) midió 8,3 ms p95 al seleccionar y serializar historial en 180 sorteos. No demuestra el rendimiento del televisor físico, pero permite seguir añadiendo contenido sin recortar el banco por principio. La ampliación hacia 3.000 por categoría continúa por tandas verificadas.
