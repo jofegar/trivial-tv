@@ -8,15 +8,15 @@
 'use strict';
 var KEY='trivial-tv-settings-audio-v1',prefs={music:true,voice:true,effects:true,compatible:null},music=document.getElementById('backgroundMusic'),speech=document.getElementById('narrationAudio');
 var job=null,serial=0,unlocked=false,normalVolume=.155,duckVolume=.038,voiceIndex=null,indexWaiters=null,clipCache={},clipOrder=[],clipBytes=0,packCache={},packOrder=[],packBytes=0,lastText=null,lastQuestion=null,lastKey=null,lastParts=null,lastPlayback=null;
-var BASE='audio/voice/',VERSION='?v=neural1',INDEX_VERSION='?v=neural3',RATE=.84;
+var BASE='audio/voice/',VERSION='?v=neural1',INDEX_VERSION='?v=neural4',RATE=.84;
 var AUTO_TV=/Tizen|SMART[- ]?TV|SamsungTV|HbbTV|Web0S|webOS|NetCast/i.test(navigator.userAgent||''),TV=AUTO_TV,voiceRate=TV?1:RATE,voiceContext=null,networkActive=0,networkPeak=0,lastFormat=null,lastPcm=null,lastPcmKey=null;
 var sounds={},currentEffect=null,effectKind=null,effectCount=0,fxContext=null,fxBuffers={},fxQueue=[],fxLoading=0,fxSource=null,fxGain=null,fxEngine=null,uiSource=null,uiGain=null,uiCount=0,uiPlaying=false;
 var musicTracks=['pistas','cuenta-atras','misterio','en-juego'],musicBag=[],musicTrack=null,musicChanges=0,musicErrors=0;
 if(music){music.loop=false;music.preload='none';try{music.removeAttribute('src');music.load();}catch(e){}}
 var categories=['geo','his','art','sci','ent','dep'];
-['step','dice','correct','incorrect','ui'].concat(categories.map(function(c){return 'wedge-'+c;})).forEach(function(kind){try{var a=typeof Audio==='function'?new Audio():document.createElement('audio');a.preload=TV?'none':'auto';a.src='audio/effects/'+kind+'.mp3?v='+(kind==='dice'?'3':kind==='step'?'2':'1');sounds[kind]=a;}catch(e){}});
 try{var stored=JSON.parse(localStorage.getItem(KEY)||'null');if(stored){prefs.music=stored.music!==false;prefs.voice=stored.voice!==false;prefs.effects=stored.effects!==false;prefs.compatible=typeof stored.compatible==='boolean'?stored.compatible:null;}}catch(e){}
-TV=prefs.compatible===null?AUTO_TV:prefs.compatible;voiceRate=TV?1:RATE;if(TV)Object.keys(sounds).forEach(function(k){sounds[k].preload='none';});
+TV=prefs.compatible===null?AUTO_TV:prefs.compatible;voiceRate=TV?1:RATE;
+['step','dice','correct','incorrect','ui'].concat(categories.map(function(c){return 'wedge-'+c;})).forEach(function(kind){try{var a=typeof Audio==='function'?new Audio():document.createElement('audio');a.preload=TV?'none':'auto';a.src='audio/effects/'+kind+'.mp3?v='+(kind==='dice'?'3':kind==='step'?'2':'1');sounds[kind]=a;}catch(e){}});
 function save(){try{localStorage.setItem(KEY,JSON.stringify(prefs));}catch(e){}}
 function byId(id){return document.getElementById(id);}
 function control(){var m=byId('musicToggle'),v=byId('voiceToggle'),f=byId('effectsToggle'),c=byId('compatibilityToggle');if(m){m.textContent='♪ Música: '+(prefs.music?'sí':'no');m.setAttribute('aria-pressed',String(prefs.music));}if(v){v.textContent='🔊 Voz: '+(prefs.voice?'sí':'no');v.setAttribute('aria-pressed',String(prefs.voice));}if(f){f.textContent='🎮 Efectos: '+(prefs.effects?'sí':'no');f.setAttribute('aria-pressed',String(prefs.effects));}if(c){c.textContent='📺 Compatibilidad: '+(TV?'sí':'no');c.setAttribute('aria-pressed',String(TV));}}
