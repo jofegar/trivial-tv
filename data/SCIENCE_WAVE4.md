@@ -1,0 +1,6 @@
+# Science additions wave 4 — 153 questions, staged only
+Schema {"sci":[...]}; stable IDs extra-sci-v39-. No year prompts. No modifications to the repo.
+Source evidence: 132 questions cited to actual fetched OpenStax glossary entries (biological sciences, human anatomy, chemistry, physics, astronomy), as recorded in source-work/science_terms.json and sci_wave4_glossary.tsv; 21 questions referenced to official NASA mission pages retrieved 200 with substantive main-text evidence in source-work/nasa-missions-wave4.json and source-work/sci_wave4_links.tsv. Spanish phrasings and distractors manually authored. 
+Compared against current base and extra bank, staged waves 1–3, and root's astronomy-wave.json. Removed conceptual duplicates (8 with previous questions, 4 with root astronomy batch incl Kepler, Chandra, Spitzer and Juno). Existing questions untouched. Compiler validates unique normalized prompts/IDs, four unique options, valid URLs, no year prompt and deterministic shuffle.
+Counts: 29 human anatomy, 24 astronomy, 21 space exploration, 17 chemistry, 14 ecology, 12 physics, 9 biology, 8 zoology, 7 genetics/evolution, 7 microbiology, 5 botany.
+SHA256 d598544011498e000925f8f363e41fe9f9f93fc430b878a6b794982b093eb866.

@@ -16,3 +16,7 @@ SHA-256 del archivo del modelo usado: `d2c9224e122321aac3c33343957fff4d0f465226c
 ## Ampliación v3.3
 
 La narración de las 229 preguntas suplementarias se añadió con `tools/extend_voice.py` usando el mismo modelo y parámetros. Los 142 paquetes anteriores conservan sus bytes e identificadores; se añadieron los paquetes 142–150. El índice cubre 8.076 preguntas y 13.401 fragmentos.
+
+## Ampliación v4.1
+
+Banco de 10.622 preguntas, con 3.000 de ciencia y naturaleza y 2.150 de deportes y ocio. Se han añadido 1.212 preguntas al banco v4.0, conservando todas las anteriores; narración incremental del mismo modelo y orden aleatorio de las alternativas. Índice con 24,598 clips y 267 paquetes. Los 210 paquetes de v4.0 conservan todos sus bytes y referencias.

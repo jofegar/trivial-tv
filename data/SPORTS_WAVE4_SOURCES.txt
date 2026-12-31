@@ -1,0 +1,264 @@
+@floorball|https://inside.floorball.sport/our-sport/this-is-floorball/
+¿Qué distingue al guardameta de floorball en cuanto al equipamiento de juego?|Juega sin stick|Tiene una raqueta con red|Usa una pértiga larga|Lleva un bate
+¿Qué finalidad tienen las vallas bajas de las pistas de floorball?|Facilitar que la pelota permanezca en juego|Impedir que el público vea el partido|Elevar la portería|Marcar el lugar de salto obligatorio
+¿Qué tipo de material se usa en la pala de los sticks de floorball?|Plástico|Vidrio|Piedra|Cerámica
+¿Qué debe hacer un jugador de floorball que cumple una sanción temporal?|Permanecer en la zona de penalizaciones hasta que termine|Volver al campo tras cualquier gol propio sin contar tiempo|Cambiar de equipo automáticamente|Terminar el partido como árbitro
+¿Puede un jugador de floorball usar el stick para golpear la pelota por encima de la altura de la rodilla?|No|Sí, si está solo|Sí, salvo en los saques|Sí, con dos manos
+@floorball|https://inside.floorball.sport/rules-of-the-game-2026-edition-whats-new-2/
+¿Por qué el área pequeña del portero de floorball tiene acceso restringido?|Para proteger al guardameta de contactos que no puede evitar fácilmente|Para realizar gradas en su interior|Para colocar las bolas de recambio|Para reservar espacio al entrenador
+@ultimate-playa|https://wfdf.sport/wp-content/uploads/2021/12/WFDF-Rules-of-Beach-Ultimate-2021-2024-FINAL.pdf
+¿Sobre qué superficie se juega la variante Beach Ultimate de disco volador?|Arena|Hielo|Asfalto exclusivamente|Agua profunda
+@ultimate-playa|https://wfdf.sport/wp-content/uploads/2025/06/WFDF_Rules_Beach_Ultimate_2025_2028_APPENDIX.pdf
+¿Qué busca una pausa de espíritu deportivo en el Beach Ultimate de competición?|Que ambos equipos resuelvan problemas relacionados con el juego limpio|Que el equipo en posesión discuta únicamente su estrategia de ataque|Que los jugadores cambien de entrenador|Que se elija una nueva pelota de goma
+@futbol-historia|https://www.fifa.com/en/tournaments/mens/worldcup/articles/argentina-england-1986-diego-maradona
+¿Qué apodo recibió el polémico gol que Diego Maradona marcó ayudándose de su mano?|La mano de Dios|El escorpión|La ruleta|El gol fantasma de Wembley
+¿Qué portero defendía la meta inglesa frente a Maradona en la jugada conocida como la mano de Dios?|Peter Shilton|David Seaman|Gordon Banks|Joe Hart
+@futbol-historia|https://www.fifa.com/en/tournaments/mens/worldcup/articles/johan-cruyff-turn-netherlands-1974
+¿Qué futbolista popularizó el regate consistente en amagar un pase y llevar el balón hacia atrás por dentro de su pierna de apoyo?|Johan Cruyff|Ferenc Puskás|Paolo Maldini|Franz Beckenbauer
+@futbol-historia|https://www.fifa.com/en/articles/100-great-world-cup-moments-maradonas-goal-of-the-century-100
+¿Qué premio distingue al mejor jugador de una fase final de la Copa Mundial de fútbol?|Balón de Oro del Mundial|Bota de Plata|Guante de Oro|Copa del Rey
+@tenis-historia|https://www.atptour.com/en/news/borg
+¿Qué apodo recibió Björn Borg por su serenidad en la pista?|El hombre de hielo|El bombardero|El rey del barro|El mago de la raqueta
+¿Qué especialista en saque y volea protagonizó junto a Björn Borg una famosa final de Wimbledon que necesitó cinco sets?|John McEnroe|Pete Sampras|Andre Agassi|Michael Chang
+@tenis-historia|https://www.atptour.com/en/news/sampras-agassi-legendary-rivalry-
+¿Qué tenista consiguió su decimocuarto Grand Slam venciendo a su gran rival Andre Agassi en la final del Abierto de Estados Unidos?|Pete Sampras|Ivan Lendl|Boris Becker|Stefan Edberg
+@tenis-historia|https://www.atptour.com/en/news/borg-mcenroe-laver-cup-2023-feature
+¿Qué tenista fue durante su carrera el compañero habitual de John McEnroe con el que ganó siete títulos de dobles de final de temporada?|Peter Fleming|Bob Bryan|Mike Bryan|Ken Rosewall
+@baloncesto-historia|https://www.nba.com/news/history-nba-legend-kareem-abdul-jabbar?id=abduljabbar
+¿Qué lanzamiento de baloncesto hizo célebre Kareem Abdul-Jabbar?|El gancho conocido como skyhook|El tiro libre por debajo de las piernas|El triple de espaldas|El mate de espaldas desde medio campo
+@baloncesto-historia|https://www.nba.com/news/history-nba-legend-magic-johnson
+¿En qué franquicia transcurrió toda la carrera como jugador de Magic Johnson en la NBA?|Los Angeles Lakers|Chicago Bulls|Houston Rockets|Philadelphia 76ers
+@tenis-cultura|https://shop.wimbledon.com/wimbledon-whites-editorial
+¿De qué color deben ser predominantemente las prendas de los tenistas que compiten en Wimbledon?|Blanco|Verde|Rojo|Azul marino
+¿Qué postre se asocia tradicionalmente con los espectadores del torneo de Wimbledon?|Fresas con nata|Helado de pistacho|Tarta de manzana|Arroz con leche
+@tenis-historia|https://www.wtatennis.com/news/4487574/legend-bio-steffi-graf
+¿Quién fue la primera tenista en ganar los cuatro grandes torneos individuales y el oro olímpico en el mismo año?|Steffi Graf|Martina Hingis|Serena Williams|Monica Seles
+¿A qué célebre tenista se enfrentó Steffi Graf en su última final de Grand Slam, disputada en Roland Garros?|Martina Hingis|Chris Evert|Justine Henin|Venus Williams
+@tenis-historia|https://www.wtatennis.com/news/3100723/international-womens-day-a-look-back-at-memorable-moments-of-the-wta
+¿Qué dos hermanas disputaron la primera final femenina del US Open televisada en horario de máxima audiencia en Estados Unidos?|Venus y Serena Williams|Arantxa y Marisa Sánchez Vicario|Katerina y Kristyna Pliskova|Manuela y Katerina Maleeva
+@tenis-historia|https://www.wtatennis.com/news/4487572/legend-bio-martina-navratilova
+¿Qué tenista consiguió su último título del Grand Slam en dobles mixtos junto a Bob Bryan poco antes de cumplir cincuenta años?|Martina Navratilova|Chris Evert|Steffi Graf|Monica Seles
+@tenis-historia|https://www.wtatennis.com/news/4487581/legend-bio-chris-evert
+¿Qué gran rival de Martina Navratilova ganó siete títulos individuales en Roland Garros?|Chris Evert|Steffi Graf|Martina Hingis|Virginia Wade
+@futbol-clubes|https://www.fifa.com/en/tournaments/mens/club-world-cup/usa-2025/articles/boca-juniors-club-profile-history-players-qualified
+¿A qué club de fútbol argentino se conoce por sus colores azul y amarillo y su apodo de Xeneizes?|Boca Juniors|River Plate|Independiente|Racing Club
+¿Qué célebre futbolista argentino fue un ídolo de Boca Juniors y vistió la camiseta del FC Barcelona?|Juan Román Riquelme|Javier Zanetti|Ariel Ortega|Gabriel Batistuta
+@futbol-clubes|https://inside.fifa.com/news/boca-juniors-looking-to-shine-at-blue-stars-fifa-youth-cup
+¿Qué nombre popular recibe el estadio Alberto J. Armando?|La Bombonera|El Monumental|El Cilindro|El Nuevo Gasómetro
+@futbol-clubes|https://www.fifa.com/en/tournaments/mens/club-world-cup/usa-2025/articles/river-plate-club-profile-history-players-qualified?searchOverlay=1
+¿Qué histórico rival de Boca Juniors juega sus partidos de local en el estadio Monumental?|River Plate|Newell's Old Boys|Rosario Central|Estudiantes
+@automovilismo-cultura|https://www.indianapolismotorspeedway.com/history/where-tradition-never-stops/milk
+¿Qué bebida se entrega tradicionalmente al ganador de las 500 Millas de Indianápolis?|Leche|Café|Cerveza|Té
+@automovilismo-cultura|https://www.indianapolismotorspeedway.com/history/traditions
+¿Qué parte del circuito besan tradicionalmente los vencedores en Indianápolis?|Los ladrillos de la línea de meta|Una rueda del coche rival|La tribuna principal|La barrera de neumáticos de la primera curva
+@automovilismo-cultura|https://www.indianapolismotorspeedway.com/news-multimedia/news/2022/03/03/castroneves-unveils-borg-warner-trophy-indy500-2022
+¿Qué peculiaridad tiene el trofeo Borg-Warner de las 500 Millas de Indianápolis?|Incorpora retratos en relieve de los ganadores|Está construido con neumáticos viejos|Se entrega una pieza de cristal diferente cada vuelta|No contiene ningún nombre ni imagen
+@formula1-circuitos|https://www.formula1.com/en/latest/article/circuit-guide-everything-you-need-to-know-about-the-circuit-de-spa-francorchamps.pC5N3J3W9LEj8REFvU6FX.pC5N3J3W9LEj8REFvU6FX
+¿En qué circuito de Fórmula 1 se encuentra la famosa subida de Eau Rouge y Raidillon?|Spa-Francorchamps|Monza|Silverstone|Suzuka
+@formula1-circuitos|https://www.formula1.com/en/information/italy-autodromo-nazionale-monza.FiJN1jnQlRLeHqOxIt13m
+¿En qué circuito italiano pueden verse todavía antiguas curvas con grandes peraltes de su trazado histórico?|Monza|Imola|Mugello|Misano
+@formula1-circuitos|https://www.formula1.com/en/latest/article/130r-blanchimont-and-the-wall-of-champions-our-writers-on-the-trickiest.2FDbAXxaAHdkjkTkZQeIby
+¿Qué nombre recibe el muro del circuito de Montreal con el que chocaron varios campeones mundiales de Fórmula 1 durante un mismo Gran Premio?|Muro de los Campeones|Muro de la Fama|Muro del Tiempo|Muro de la Meta
+@automovilismo|https://www.24h-lemans.com/en/news/24-hours-of-le-mans-a-unique-race-with-an-impressive-array-of-entrants-49114
+¿Qué caracteriza a los prototipos que compiten en las 24 Horas de Le Mans?|Son coches concebidos específicamente para competir|Son vehículos utilitarios sin adaptación|Son bicicletas de carreras con motor auxiliar|Solo pueden circular por carreteras abiertas al tráfico
+@ciclismo-cultura|https://www.uci.org/article/the-history-and-the-records-of-road-s-rainbow-jersey/3Qvg8Z7qJQeieqj8EYNoCd
+¿A qué campeón identifica el maillot arcoíris en ciclismo?|Al campeón mundial vigente de su disciplina|Al líder de la montaña del Tour|Al ganador de la última etapa|Al mejor ciclista joven del Giro
+¿En qué orden aparecen desde arriba las franjas del maillot arcoíris de ciclismo?|Azul, rojo, negro, amarillo y verde|Rojo, naranja, amarillo, verde y violeta|Amarillo, rosa, rojo, negro y blanco|Verde, blanco, rojo, azul y rosa
+@ciclismo-cultura|https://www.letour.fr/en/conseils-pratique-du-velo/trouvez-vos-prochains-defis-cyclo-sportifs
+¿Qué clásica ciclista se conoce como el Infierno del Norte, famosa por sus difíciles tramos de adoquines?|París-Roubaix|Milán-San Remo|Giro de Lombardía|Lieja-Bastoña-Lieja
+@ciclismo-cultura|https://www.lavuelta.es/en/news/2026/komoot-becomes-the-official-route-planner-of-la-vuelta-26/51117
+¿Qué puertos y cumbres figuran entre las ascensiones emblemáticas de La Vuelta a España?|Angliru y Lagos de Covadonga|Tourmalet y Alpe d'Huez|Stelvio y Mortirolo|Poggio y Cipressa
+@motogp-historia|https://www.motogp.com/en/news/2022/05/14/le-n46-sera-retire-du-motogp-au-mugello/180511
+¿Qué piloto de motociclismo era conocido como El Doctor y quedó asociado al dorsal cuarenta y seis?|Valentino Rossi|Jorge Lorenzo|Casey Stoner|Dani Pedrosa
+@motogp-historia|https://www.motogp.com/pt/news/2021/03/02/what-s-in-a-number/164788
+¿Qué dorsal eligió Marc Márquez como distintivo de su trayectoria en el mundial de motociclismo?|Noventa y tres|Cuarenta y seis|Veintiséis|Noventa y nueve
+@baloncesto-historia|https://www.nba.com/news/qa-alan-siegel-creator-of-the-nbas-classic-logo?os=win
+¿Qué jugador aparece en la fotografía que inspiró la silueta del famoso logotipo de la NBA según su diseñador?|Jerry West|Michael Jordan|Larry Bird|Wilt Chamberlain
+@baloncesto-historia|https://www.nba.com/news/history-nba-top-moments-1960s
+¿Qué jugador de la NBA anotó cien puntos en un solo partido cuando jugaba con los Philadelphia Warriors?|Wilt Chamberlain|Bill Russell|Kareem Abdul-Jabbar|Magic Johnson
+@baloncesto-historia|https://www.nba.com/news/history-season-review-1961-62
+¿Qué jugador de baloncesto fue el primero en promediar un triple-doble durante una temporada completa de la NBA?|Oscar Robertson|Michael Jordan|Elgin Baylor|Julius Erving
+@futbol-americano-cultura|https://www.nfl.com/news/super-bowl-facts-and-figures-09000d5d8265af7b
+¿Qué recibe el equipo ganador de la Super Bowl de fútbol americano?|El trofeo Vince Lombardi|La Copa Stanley|La Copa Davis|El trofeo Webb Ellis
+@futbol-americano-cultura|https://static.www.nfl.com/image/upload/v1598637095/league/cr2ve7l77wdegx1p7k0p.pdf
+¿Qué peculiaridad distingue al trofeo de la Super Bowl del de la NHL?|Cada equipo campeón conserva un trofeo nuevo fabricado para esa edición|Se devuelve al estadio al día siguiente|Está fabricado en madera de haya|Se reparte entre los espectadores
+@futbol-americano-historia|https://www.nfl.com/news/the-wrap-super-bowl-lv
+¿Con qué franquicia obtuvo Tom Brady su séptima victoria en la Super Bowl?|Tampa Bay Buccaneers|Dallas Cowboys|Kansas City Chiefs|Miami Dolphins
+@beisbol-historia|https://www.mlb.com/news/first-ballot-mlb-hall-of-famers-c300943350
+¿A qué famoso beisbolista se apodó El Bambino y destacó por sus jonrones?|Babe Ruth|Lou Gehrig|Ty Cobb|Joe DiMaggio
+¿Qué deportista rompió la barrera racial del béisbol moderno de Grandes Ligas al incorporarse a la MLB?|Jackie Robinson|Babe Ruth|Hank Aaron|Mickey Mantle
+@rugby-cultura|https://www.world.rugby/news/605998/new-zealand-all-black-liam-messam-haka
+¿Qué equipo de rugby realiza tradicionalmente una haka antes de sus partidos internacionales?|All Blacks|Springboks|Pumas|Wallabies
+¿De qué tradición cultural procede la haka que realizan los All Blacks?|Maorí|Celta|Romana|Inca
+@rugby-cultura|https://www.world.rugby/news/570276/the-calcutta-cup-bledisloe-and-more-rugbys-rivalries-and-the-prizes-at-stake?lang=en
+¿Qué dos selecciones de rugby se disputan la Copa Calcuta?|Inglaterra y Escocia|Irlanda y Gales|Francia e Italia|Argentina y Australia
+¿Qué dos selecciones de rugby compiten por la Copa Bledisloe?|Australia y Nueva Zelanda|Inglaterra y Francia|Sudáfrica y Argentina|Irlanda y Escocia
+@atletismo-historia|https://www.worldathletics.org/en/heritage/news/abebe-bikila-1960-olympic-marathon-victory
+¿Qué corredor ganó una maratón olímpica por las calles de Roma sin llevar zapatillas?|Abebe Bikila|Emil Zátopek|Jesse Owens|Haile Gebrselassie
+@natacion-historia|https://www.worldaquatics.com/about
+¿Qué nadador logró superar las siete medallas de oro de Mark Spitz en unos mismos Juegos Olímpicos?|Michael Phelps|Ian Thorpe|Ryan Lochte|Alexander Popov
+@natacion-historia|https://www.worldaquatics.com/about/Overview%20and%20History
+¿Qué hazaña realizó Gertrude Ederle como pionera de la natación de larga distancia?|Fue la primera mujer en cruzar a nado el canal de la Mancha|Fue la primera mujer en ganar la maratón olímpica|Inventó el estilo mariposa|Ganó la primera competición de saltos sincronizados
+@natacion-historia|https://www.worldaquatics.com/news/4080520/sport-review-swimming-at-the-paris-2024-olympics
+¿Qué nadador consiguió cuatro victorias individuales en la piscina de los Juegos Olímpicos de París de 2024?|Léon Marchand|Caeleb Dressel|Kyle Chalmers|Adam Peaty
+@gimnasia-historia|https://www.olympics.com/ioc/news/differences-between-artistic-gymnastics-apparatus-disciplines
+¿En qué aparato de gimnasia artística se realiza el difícil doble mortal carpado de Yurchenko conocido como Biles II?|Salto de potro|Barra de equilibrio|Anillas|Caballo con arcos
+@gimnasia-historia|https://www.olympics.com/ioc/news/snapped-reflections-and-revelations-on-comaneci-s-perfect-10
+¿Qué nota mostró por limitaciones del marcador electrónico la primera vez que Nadia Comaneci recibió un diez perfecto?|Uno coma cero cero|Nueve coma noventa y nueve|Cero coma diez|Veinte coma cero
+@golf-cultura|https://www.pgatour.com/article/news/style-insider/2024/04/08/green-jacket-75-year-anniversary-origins-history-tradition-jack-nicklaus-tiger-woods-scottie-scheffler
+¿Qué prenda recibe el campeón del Masters de Augusta como parte de la tradición del torneo?|Una chaqueta verde|Una corbata roja|Un sombrero amarillo|Un chaleco morado
+@golf-cultura|https://www.pgatour.com/article/news/latest/2026/04/12/who-awards-the-masters-champion-green-jacket-if-winner-is-defending-champion-back-to-back-augusta-national-rory-mcilroy-tiger-woods
+¿Quién suele colocar la chaqueta verde sobre los hombros de un nuevo campeón del Masters?|El ganador de la edición anterior|El último clasificado del torneo|El aficionado de más edad|El primer ganador del torneo en la historia
+@golf-cultura|https://www.pgatour.com/article/news/betting-dfs/2025/04/09/masters-minutiae-10-facts-you-might-not-know-about-year-first-major-augusta-national-clubhouse-food-jackets-caddie-bibs
+¿Quién elige tradicionalmente el menú de la cena de campeones del Masters del año siguiente?|El campeón vigente|El ganador de la Ryder Cup|El primer jugador en salir|El diseñador del campo original
+¿De qué reciben sus nombres los distintos hoyos del Augusta National?|De plantas con flores presentes en el recinto|De animales de la selva|De planetas del sistema solar|De grandes capitales del mundo
+@golf-cultura|https://www.theopen.com/latest/claret-jug-all-you-need-to-know
+¿Qué importante competición de golf entrega al campeón una réplica de la jarra de clarete?|El Abierto Británico|El Masters de Augusta|El Abierto de Estados Unidos|El Campeonato de la PGA
+@golf-cultura|https://www.rydercup.com/news-media/ryder-cup-faqs-scoring-history-format-and-how-it-works
+¿Qué dos equipos se enfrentan en la Ryder Cup de golf?|Europa y Estados Unidos|Asia y Oceanía|Canadá y México|España y Gran Bretaña
+¿Qué formato caracteriza los enfrentamientos de la Ryder Cup?|Juego por hoyos|Lanzamiento de distancia|Clasificación por golpes acumulados de todos los jugadores|Prueba de velocidad con una sola bola
+@golf-cultura|https://www.rydercup.com/news-media/ryder-cup-2025--a-guide-to-the-biennial-match-play-event-at-bethpage-with-100-days-to-go
+En caso de empate final en la Ryder Cup, ¿qué equipo conserva el trofeo?|El vencedor de la edición anterior|El equipo anfitrión en cualquier caso|El equipo visitante en cualquier caso|El equipo que gana un sorteo
+@golf-historia|https://www.pgatour.com/article/news/latest/2025/08/19/rory-mcilroy-loves-signing-masters-flags-more-than-wearing-green-jacket
+¿Qué golfista completó el Grand Slam de su carrera al vencer a Justin Rose en un desempate del Masters de Augusta?|Rory McIlroy|Tiger Woods|Jon Rahm|Sergio García
+@boxeo-historia|https://boxinghalloffame.com/mike-tyson-opens-new-boxing-hall-of-fame/
+¿Qué dos púgiles protagonizaron un combate célebre conocido como Rumble in the Jungle?|Muhammad Ali y George Foreman|Mike Tyson y Evander Holyfield|Joe Frazier y Sonny Liston|Floyd Mayweather y Manny Pacquiao
+@paralimpicos-historia|https://www.paralympic.org/athletes/beatrice-vio
+¿En qué deporte paralímpico destaca la deportista conocida como Bebe Vio?|Esgrima en silla de ruedas|Tenis en silla de ruedas|Natación adaptada|Boccia
+@paralimpicos-historia|https://www.paralympic.org/feature/no-21-zorn-s-55th-and-final-medal
+¿Qué nadadora logró una impresionante colección de cincuenta y cinco medallas paralímpicas durante su trayectoria?|Trischa Zorn|Teresa Perales|Ellie Simmonds|Natalie du Toit
+@paralimpicos-historia|https://www.paralympic.org/news/wheelchair-tennis-star-vergeer-retires
+¿Qué tenista de silla de ruedas se retiró después de permanecer una década sin perder un partido individual internacional?|Esther Vergeer|Diede de Groot|Marjolein Buis|Yui Kamiji
+@paralimpicos-historia|https://www.paralympic.org/sites/default/files/2025-10/Past%20Winners%20Para%20Sport%20Awards.pdf
+¿En qué deporte paralímpico obtuvo medallas de oro el expiloto de Fórmula 1 Alex Zanardi?|Ciclismo con bicicleta de manos|Remo|Baloncesto en silla de ruedas|Tiro con arco
+@atletismo-historia|https://www.worldathletics.org/en/heritage/history/1940s-to-1970s
+¿Qué corredora protagonizó una fotografía histórica al verse acosada por un organizador que intentaba impedirle continuar la maratón de Boston?|Kathrine Switzer|Joan Benoit|Paula Radcliffe|Grete Waitz
+@atletismo-historia|https://www.worldathletics.org/en/heritage/news/mexico-city-1968-olympic-games-celebrate-50th
+¿En qué prueba de atletismo se hizo célebre Bob Beamon con una marca que superó ampliamente el anterior récord mundial?|Salto de longitud|Salto con pértiga|Lanzamiento de peso|Carrera de maratón
+¿Qué atleta consiguió el primer tiempo oficial inferior a diez segundos en los cien metros con cronometraje electrónico y condiciones legales?|Jim Hines|Carl Lewis|Jesse Owens|Maurice Greene
+@atletismo-historia|https://www.worldathletics.org/en/heritage/news/dick-fosbury-flop?articleSlug=dick-fosbury-flop
+¿Qué innovación del material facilitó el desarrollo de la técnica de salto de altura con caída de espaldas?|Colchonetas de espuma más seguras|Listones metálicos pesados|Vallas de madera|Una pértiga más rígida
+@atletismo-historia|https://www.worldathletics.org/personal-best/culture/athletics-books-library-zatopek-bannister-kef
+¿Qué corredor fue el primero en cubrir oficialmente la milla en menos de cuatro minutos?|Roger Bannister|Sebastian Coe|Hicham El Guerrouj|Steve Cram
+@dardos-historia|https://identity.pdc.tv/archive/pdc-darts-hall-of-fame/2011/phil-taylor
+¿A qué deportista se honra dando su nombre al trofeo del World Matchplay de dardos?|Phil Taylor|Michael van Gerwen|Gary Anderson|Peter Wright
+¿Qué hazaña consiguió por primera vez Phil Taylor en una misma partida de dardos televisada?|Completar dos mangas perfectas de nueve dardos|Acabar una manga con seis dardos|Lanzar cuatro dardos en un turno|Conseguir un doble con la mano contraria
+@dardos-historia|https://www.pdc.tv/archive/nine-dart-club
+¿Qué significa conseguir una manga perfecta de nueve dardos en el formato quinientos uno?|Completar la puntuación inicial con el mínimo posible de lanzamientos|Conseguir nueve puntos exactamente|Encadenar nueve derrotas|Colocar todos los dardos en el centro
+@dardos-historia|https://doc.pdc.tv/news/2026/december/11/further-history-beckons-for-littler/
+¿Qué joven campeón de dardos es conocido por el apodo The Nuke?|Luke Littler|Luke Humphries|Michael Smith|Rob Cross
+@snooker-historia|https://www.wst.tv/snookerforbeginners/whoarethebestplayers/
+¿Qué jugador se hizo célebre por realizar una tacada perfecta de snooker en poco más de cinco minutos?|Ronnie O'Sullivan|John Higgins|Steve Davis|Jimmy White
+@snooker-historia|https://www.wst.tv/147s/thecruciblemaxiums/
+¿Qué jugador fue el primero en completar una tacada de ciento cuarenta y siete puntos en una final del Campeonato Mundial de Snooker?|Mark Selby|Ronnie O'Sullivan|Stephen Hendry|Neil Robertson
+@snooker-historia|https://www.wst.tv/news/2026/march/20/record-breaking-rocket-and-wu-to-meet-in-semis/
+¿Por qué es posible superar la tacada de ciento cuarenta y siete puntos en snooker en determinadas circunstancias?|Una bola libre tras una falta puede permitir puntos adicionales|El árbitro duplica los puntos de la bola negra|Se cuentan las bolas del rival|Se concede un premio fijo de diez puntos extra
+@parkour|https://www.gymnastics.sport/site/pages/disciplines/pk-presentation.php
+¿Qué disciplina deportiva convierte muros, barras y bloques en obstáculos que el atleta supera ágilmente?|Parkour|Petanca|Halterofilia|Doma clásica
+¿Qué distingue a la prueba de velocidad del estilo libre en parkour de competición?|La velocidad cronometra el recorrido y el estilo libre valora técnica y creatividad|La velocidad utiliza bicicletas y el estilo libre patines|La velocidad se practica sobre el agua y el estilo libre bajo el agua|La velocidad solo se disputa por parejas
+¿Cómo se denomina una de las técnicas de parkour que consiste en superar un obstáculo apoyando las manos y pasando las piernas entre ellas?|Salto de gato|Salto de potro ecuestre|Remate picado|Salida de tacos
+@voleibol-historia|https://www.fivb.com/volleyball/the-game/history/
+¿Qué deporte inventó William G. Morgan como alternativa recreativa al baloncesto?|Voleibol|Balonmano|Bádminton|Tenis de mesa
+¿Qué nombre dio originalmente William Morgan al juego que acabaría convirtiéndose en voleibol?|Mintonette|Basketball|Netball|Floorball
+@baloncesto-historia|https://www.olympics.com/ioc/news/massachusetts-the-unlikely-birthplace-of-basketball-and-volleyball
+¿Qué utilizó James Naismith como primeras canastas al crear el baloncesto?|Cestas de melocotones|Cubos de pintura|Sombreros de copa|Redes de pesca suspendidas
+¿Qué nombre recibió el célebre equipo masculino estadounidense de baloncesto que deslumbró en los Juegos Olímpicos de Barcelona?|Dream Team|Harlem Globetrotters|Red Devils|All Blacks
+@baloncesto-historia|https://www.hoophall.com/explore/exhibits/1891
+¿Qué educadora introdujo el baloncesto entre estudiantes de Smith College pocos meses después de que Naismith ideara el juego?|Senda Berenson|Billie Jean King|Wilma Rudolph|Nadia Comaneci
+@rugby-historia|https://www.world.rugby/the-game/beginners-guide/history?lang=en
+Según la tradición, ¿qué gesto de William Webb Ellis inspiró el origen del rugby?|Coger con las manos un balón de fútbol y correr hacia la meta contraria|Lanzar una pelota por encima de una red|Introducir la pelota en una canasta|Golpear una pelota con un palo
+@rugby-cultura|https://passport.world.rugby/laws-of-the-game/playing-charter/
+¿Qué tradición social del rugby consiste en compartir un encuentro amistoso entre los equipos cuando termina el partido?|El tercer tiempo|La muerte súbita|La tanda de penaltis|El salto inicial
+@padel-historia|https://www.padelfip.com/es/historia/
+¿Quién ideó la primera pista de pádel moderna en su casa de Acapulco?|Enrique Corcuera|Jacques Cousteau|Alfonso de Hohenlohe|James Naismith
+¿Qué localidad andaluza desempeñó un papel esencial en la introducción del pádel en España?|Marbella|Jerez de la Frontera|Mojácar|Ronda
+¿Qué innovación llamada Crystal Palace facilitó la expansión del pádel?|Una pista de cristal que podía desmontarse y transportarse|Una pala de tenis con cuerdas de cristal|Una red de altura variable|Un sistema para jugar bajo el agua
+@tenis-mesa-historia|https://www.ittf.com/history/documents/historyoftabletennis/
+¿Qué innovación en su pala ayudó a Hiroji Satoh a ganar un Mundial de tenis de mesa?|Una capa gruesa de esponja|Una superficie totalmente metálica|Un cordaje de tenis|Una doble empuñadura de madera
+@tenis-mesa-historia|https://www.ittf.com/2020/04/10/day-ping-pong-diplomacy-born/
+¿Qué deporte ayudó a abrir un acercamiento diplomático entre Estados Unidos y China antes de la histórica visita de Richard Nixon?|Tenis de mesa|Baloncesto|Béisbol|Rugby
+@tenis-mesa-historia|https://www.ittf.com/2024/02/10/the-swaythling-and-corbillon-cups/
+¿Qué deporte entrega la Copa Swaythling a los campeones mundiales masculinos por equipos?|Tenis de mesa|Bádminton|Squash|Pádel
+@tenis-mesa-historia|https://www.ittf.com/2021/12/16/ping-pong-diplomacy-historical-event-lasting-message/
+¿Qué países asiáticos formaron un equipo femenino unificado que ganó una competición mundial de tenis de mesa?|Corea del Norte y Corea del Sur|Japón y China|India y Pakistán|Tailandia y Vietnam
+@vela-cultura|https://www.americascup.com/the-americas-cup
+¿Qué trofeo de vela es conocido por ser uno de los más antiguos de las competiciones deportivas internacionales?|La Copa América|La Copa Davis|La Copa Libertadores|La Copa del Rey de fútbol
+@vela-cultura|https://ac36.americascup.com/en/defenders-and-challengers
+¿De qué procede el nombre de la Copa América de vela?|Del velero America que ganó la primera regata|Del nombre de la primera capitana|Del nombre de un mar donde se disputa siempre|De una carrera de automóviles
+@vela-cultura|https://emirates-team-new-zealand.americascup.com/en/news/770_FIVE-TEAMS-ENTER-HISTORIC-AMERICA-S-CUP-ALLIANCE-TO-SUPERCHARGE-FUTURE-OF-SPORTS-OLDEST-TROPHY.html
+¿Qué innovación permite que parte del casco de los modernos barcos de la Copa América se eleve por encima de la superficie del agua?|Las hidroalas|Las ruedas de palas|Las anclas flotantes|Los remos dobles
+@vela-cultura|https://www.americascup.com/files/m16090_AC_PressKit-ESPANOL-231125.pdf
+¿Qué privilegio adquiere el ganador de la Copa América de vela respecto a la siguiente edición?|Participar en las decisiones sobre su organización y sede|Comenzarla con tres victorias de ventaja|Elegir a todos los árbitros sin acuerdo alguno|Prohibir que compita el anterior campeón
+@piraguismo-historia|https://www.canoeicf.com/athlete/saul-craviotto
+¿Qué deportista español fue campeón olímpico y abanderado en dos Juegos, especializado en piragüismo de velocidad?|Saúl Craviotto|David Meca|Fernando Alarza|Javier Gómez Noya
+@piraguismo-historia|https://rfep.es/el-presidente-de-la-federacion-espanola-de-piraguismo-esta-seguro-de-que-el-descenso-del-sella-mantendra-los-estandares-de-prestigio-tras-la-cancelacion-de-la-edicion-2020/
+¿Qué prueba deportiva asturiana es conocida popularmente como la Fiesta de las Piraguas?|El Descenso Internacional del Sella|La regata de traineras de La Concha|La Subida al Angliru|La Ruta del Cares
+@piraguismo|https://rfep.es/federacion/especialidades/
+¿En qué consiste un esquimotaje durante una actividad de kayak?|Girar la embarcación sobre su eje y volver a emerger sin abandonarla|Cambiar de embarcación en mitad del recorrido|Saltar del kayak a una boya|Remar usando exclusivamente una pierna
+@motogp-historia|https://www.motogp.com/es/news/2019/09/14/el-primer-titulo-mundial-de-angel-nieto-cumple-medio-siglo/155909
+¿Qué piloto español se refería a sus trece títulos mundiales como doce más uno por superstición?|Ángel Nieto|Álex Crivillé|Jorge Lorenzo|Dani Pedrosa
+@motogp-historia|https://www.motogp.com/es/riders/alex-criville/32534617-d195-4505-ae65-47980a814ee1
+¿Quién fue el primer piloto español en conquistar el título de la máxima categoría del mundial cuando todavía se disputaba con motos de quinientos centímetros cúbicos?|Álex Crivillé|Ángel Nieto|Jorge Martínez Aspar|Sete Gibernau
+@balonmano-cultura|https://www.rfebm.com/genbalonmano-hispanos-1996-1997/
+¿En qué deporte se conoce a las selecciones españolas como Hispanos y Guerreras?|Balonmano|Hockey sobre hielo|Voleibol|Rugby
+@balonmano-historia|https://www.rfebm.com/genbalonmano-hispanos-decada-70s/
+¿Qué posición ocupó en la selección española el histórico jugador de balonmano David Barrufet?|Portero|Extremo derecho|Pivote|Central
+@deporte-espana|https://stacy.olympics.com/beijing-2022/olympic-games/en/results/all-sports/noc-profile-spain.htm
+¿En qué disciplina olímpica de invierno consiguieron medallas los hermanos Francisco y Blanca Fernández Ochoa?|Esquí alpino|Patinaje artístico|Biatlón|Curling
+@triatlon-cultura|https://www.ironman.com/about/history
+¿Qué triatlón de larga distancia surgió en Hawái de la propuesta de unir tres pruebas de resistencia distintas en una sola jornada?|Ironman|Decatlón|Pentatlón moderno|Duatlón
+¿Qué nombre recibió la religiosa Madonna Buder, que llegó a completar un Ironman con más de ochenta años?|La monja de hierro|La mujer de hielo|La dama del agua|La religiosa de la montaña
+@triatlon-cultura|https://www.ironman.com/stories/race-content/ironman-pilgrimage
+¿Qué característica del paisaje de Lanzarote contribuye a la dureza y singularidad de su conocido Ironman?|El terreno volcánico|Las pistas heladas durante todo el año|Los circuitos de paredes de cristal|Los túneles submarinos
+@maraton-cultura|https://www.baa.org/races/boston-marathon/history/
+¿Qué maratón estadounidense se asocia a la cuesta conocida como Heartbreak Hill?|Boston|Chicago|Nueva York|Los Ángeles
+¿Qué acontecimiento deportivo se celebra en Boston tradicionalmente durante el Patriots' Day?|Una maratón|La final de la Stanley Cup|Un Gran Premio de Fórmula 1|Un partido de la Copa Davis
+@maraton-cultura|https://webassets.nyrr.org/nyrrwebsiteassets/TCSNYCM25_Media%20Guide_DIGITAL_M.pdf
+¿En qué conocido parque finaliza la maratón de Nueva York?|Central Park|Hyde Park|Golden Gate Park|Retiro
+¿Qué particularidad tiene el recorrido de la maratón de Nueva York en relación con los distritos de la ciudad?|Pasa por los cinco distritos|Se limita en todo momento a Brooklyn|Solo discurre por el Bronx|Se disputa únicamente en Staten Island
+@maraton-historia|https://www.worldathletics.org/en/competitions/world-athletics-label-road-races/news/sawe-two-hour-assefa-world-record-london-marathon
+¿Qué corredor protagonizó la primera maratón oficial por debajo de las dos horas en Londres en 2026?|Sabastian Sawe|Eliud Kipchoge|Kelvin Kiptum|Kenenisa Bekele
+¿Qué célebre corredor consiguió bajar de las dos horas en un intento especial de exhibición que no era un récord oficial?|Eliud Kipchoge|Haile Gebrselassie|Mo Farah|Abebe Bikila
+@olimpismo-cultura|https://www.olympics.com/ioc/ioc-overview/ioc-history/ancient-olympic-games/rewards
+¿Qué recibía simbólicamente el ganador de una prueba en los Juegos Olímpicos de la Grecia antigua?|Una corona vegetal|Una medalla de bronce|Una chaqueta verde|Una copa de cristal
+@olimpismo-cultura|https://www.olympics.com/ioc/ancient-olympic-games/history
+¿A qué dios honraban las celebraciones deportivas antiguas en Olimpia?|Zeus|Poseidón|Hermes|Dioniso
+@olimpismo-cultura|https://www.olympics.com/ioc/news/paris-2024-olympic-paralympic-medals-reveal-eiffel-tower
+¿Qué elemento emblemático parisino aportó fragmentos de metal a las medallas olímpicas y paralímpicas de París 2024?|La torre Eiffel|El arco del Triunfo|La catedral de Notre Dame|El puente de Alejandro III
+@olimpismo-cultura|https://www.olympics.com/ioc/olympic-brand
+¿Qué tipo de concursos también concedieron durante décadas medallas en los Juegos Olímpicos modernos además de los deportivos?|Concursos artísticos de arquitectura, literatura y otras artes|Concursos de cocina exclusivamente|Concursos de compras internacionales|Concursos de fabricación de automóviles
+@olimpismo-cultura|https://www.olympics.com/ioc/news/olympic-innovations
+¿Cómo se conocen las pequeñas insignias olímpicas que coleccionan e intercambian deportistas y aficionados?|Pins|Pucks|Clubs|Swings
+@olimpismo-cultura|https://stillmed.olympics.com/media/Documents/International-Olympic-Committee/IOC-Marketing-And-Broadcasting/IOC-Marketing-Media-Guide-Paris-2024.pdf
+¿Qué tres motivos se combinaron en el emblema de París 2024?|Medalla de oro, llama olímpica y Marianne|Torre Eiffel, río Sena y un velero|La bandera europea, una paloma y un libro|Un caballo, una bicicleta y una pelota
+@futbol-cultura|https://inside.fifa.com/tournaments/mens/worldcup/1970mexico/news/telstar-story-fifa-world-cup-ball-3073424
+¿Por qué la final de la primera Copa Mundial masculina se jugó con un balón diferente en cada una de sus dos partes?|Cada selección quería jugar con su propio balón|Se rompió el único balón oficial antes de comenzar|El árbitro eligió colores distintos para cada saque|Había que alternar un balón de fútbol y otro de rugby
+¿Qué nombre recibió el mítico balón de diseño que se estrenó en el Mundial de México de 1970?|Telstar|Jabulani|Brazuca|Al Rihla
+@futbol-cultura|https://support.tickets.fifa.com/tournament-organisation/partners/adidas
+¿Qué característica técnica destacó del balón Azteca utilizado en el Mundial masculino de México de 1986?|Era completamente sintético|Estaba hecho de madera|Tenía relleno de agua|No necesitaba aire en su interior
+@futbol-cultura|https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026/articles/ball-balls-history?searchOverlay=1
+¿Qué significa en zulú el nombre Jabulani que recibió el balón del Mundial de Sudáfrica?|Celebrar|Correr|Defender|Saltar
+@futbol-cultura|https://www.uefa.com/uefaeuro/history/news/0258-0e51de1a172f-12472925ce41-1000--the-uefa-euro-2020-trophy/
+¿Qué trofeo reciben los campeones de la Eurocopa masculina de fútbol?|Copa Henri Delaunay|Copa Jules Rimet|Copa Webb Ellis|Trofeo Naismith
+¿Qué capitán español de fútbol fue el primero en levantar el diseño renovado del trofeo de la Eurocopa?|Iker Casillas|Fernando Hierro|Sergio Ramos|Xavi Hernández
+@baloncesto-cultura|https://www.fiba.basketball/en/news/2014-fwcm-event-guide-the-world-cup-in-spain
+¿Qué nombre recibe el trofeo del Mundial masculino de baloncesto en honor al creador del deporte?|Naismith|Lombardi|Delaunay|Rimet
+@badminton-cultura|https://system.bwfbadminton.com/documents/folder_1_81/Statutes/CHAPTER-5---TECHNICAL-REGULATIONS/Section%205.1%20-%20General%20Competitions%20Regulations.pdf
+¿En qué deporte se disputa la Copa Thomas por equipos masculinos y la Copa Uber por equipos femeninos?|Bádminton|Tenis de mesa|Tenis|Squash
+@escalada-historia|https://www.olympics.com/ioc/news/paris-2024-what-is-the-new-sport-climbing-format
+¿Qué deportista español fue el primer campeón olímpico masculino de escalada deportiva?|Alberto Ginés López|Carlos Soria|Alberto Contador|Kilían Jornet
+¿Qué escaladora fue la primera campeona olímpica femenina de escalada deportiva?|Janja Garnbret|Miho Nonaka|Akiyo Noguchi|Brooke Raboutou
+@natacion-artistica-historia|https://www.worldaquatics.com/news/1909366/celebrating-110-years-of-history
+¿En qué deporte acuático destacaron las españolas Gemma Mengual y Ona Carbonell?|Natación artística|Waterpolo|Saltos de trampolín|Natación en aguas abiertas
+@natacion-artistica-historia|https://www.worldaquatics.com/news/1912761/russia-china-and-spain-make-top-3-ahead-of-duet-final
+¿Con qué compañera ganó Gemma Mengual la primera medalla de plata olímpica española en dúo de natación sincronizada?|Andrea Fuentes|Ona Carbonell|Mireia Belmonte|Maider Unda
+@olimpismo-cultura|https://www.olympics.com/ioc/news/the-olympic-podium-is-born
+¿Qué otro evento multideportivo inspiró el podio olímpico de tres alturas?|Los Juegos del Imperio Británico, precursores de los de la Commonwealth|Los Juegos Panamericanos|Los Juegos Mediterráneos|Los Juegos Asiáticos
+@breaking|https://stillmed.olympics.com/media/Document%20Library/Museum/Visit/TOM-Schools/Teaching-Resources/The-Olympic-Games-Paris-2024/The-Olympic-Games-Paris-2024-EN.pdf
+¿De qué cultura urbana procede el breaking convertido en deporte de competición?|Hip hop|Flamenco|Tango|Polca
+¿Quién elige la música sobre la que deben actuar los competidores de breaking en una batalla?|El DJ|El primer bailarín que sale|Cada juez por separado|El entrenador rival
+@breaking|https://cdnb.worlddancesport.org/legacy-results/58802/OG2024_BKG_B99_BKG.pdf
+¿Qué términos se emplean para designar respectivamente a los participantes masculino y femenino de breaking?|B-boy y B-girl|Caddie y driver|Keeper y striker|Skip y sweeper
+¿Qué describe el término downrock en breaking?|Movimientos en el suelo donde manos y pies sirven de apoyo|Un salto desde un trampolín de piscina|Una carrera de obstáculos con bicicleta|Una postura inmóvil de saludo inicial
+@lucha-historia|https://stillmed.olympics.com/media/Documents/International-Olympic-Committee/Annual-report/IOC-Annual-Report-2024.pdf
+¿En qué deporte consiguió Mijaín López ganar cinco títulos olímpicos individuales consecutivos en una misma prueba?|Lucha|Halterofilia|Boxeo|Judo

@@ -1,0 +1,28 @@
+@https://www.gps.gov/sites/default/files/2025-08/Educational_Poster.pdf#page=1
+¿Cómo calcula un receptor GPS su distancia aproximada a cada satélite?|Midiendo cuánto tarda en llegar su señal de radio|Midiendo el tamaño del satélite en una fotografía|Contando los planetas que tiene delante|Preguntando a una brújula
+@https://www.gps.gov/gps-and-telling-time
+¿Qué tipo de reloj permite a los satélites GPS transmitir una hora extremadamente precisa?|Reloj atómico|Reloj de arena|Reloj solar|Reloj de péndulo
+@https://www.gps.gov/gps-accuracy
+¿Por qué un GPS puede indicar una posición menos precisa cerca de edificios muy altos?|Las señales pueden bloquearse o reflejarse|Los edificios cambian la rotación de la Tierra|El mapa se desplaza físicamente|Los satélites dejan de existir en las ciudades
+@https://www.bluetooth.com/learn-about-bluetooth/tech-overview/
+¿Qué tecnología permite conectar habitualmente unos auriculares inalámbricos a un teléfono sin utilizar la red móvil?|Bluetooth|GPS|HDMI|USB por cable
+@https://www.bluetooth.com/bluetooth-le-primer/
+¿Por qué se utiliza Bluetooth Low Energy en pequeños sensores que funcionan con pilas?|Porque permite comunicaciones con poco consumo energético|Porque puede recargar cualquier pila desechable|Porque sustituye a todos los satélites|Porque funciona exclusivamente bajo el agua
+@https://www.usb.org/usb-type-cr-cable-and-connector-specification
+¿Qué ventaja física tiene el conector USB tipo C frente al USB tipo A tradicional?|Se puede insertar en ambas orientaciones|Solo permite conectarlo si lleva una pantalla|No admite ningún cable|Es más ancho que un conector VGA
+@https://www.usb.org/sites/default/files/usb_type-c_language_product_and_packaging_guidelines_20230320.pdf#page=3
+Si dos cables tienen conector USB tipo C, ¿tienen necesariamente la misma velocidad máxima de transferencia?|No, el conector no determina por sí solo sus prestaciones|Sí, siempre tienen exactamente la misma velocidad|Sí, si ambos son blancos|Sí, si ambos miden un metro
+@https://www.usb.org/usb-charger-pd
+¿Para qué sirve principalmente USB Power Delivery?|Suministrar y negociar potencia eléctrica para alimentar o cargar dispositivos|Almacenar las contraseñas del usuario|Convertir imágenes a blanco y negro|Enviar coordenadas GPS
+@https://nfc-forum.org/learn/what-nfc-does/
+¿Qué tecnología se usa habitualmente para acercar el móvil a un terminal y pagar sin contacto?|NFC|HDMI|GPS|Fibra óptica
+@https://nfc-forum.org/learn/nfc-technology/
+¿Qué característica permite a una etiqueta NFC pasiva funcionar aunque no lleve pila?|Recibe energía del dispositivo que se acerca a leerla|Usa energía de las estrellas|Se conecta mediante un cable oculto|Funciona mediante una pequeña turbina
+@https://www.gsma.com/solutions-and-impact/technologies/esim/
+¿Qué ventaja ofrece una eSIM a un móvil compatible?|Permite descargar un perfil de operador sin cambiar una tarjeta física|Aumenta el tamaño de la pantalla|Elimina la necesidad de batería|Convierte el teléfono en un ordenador de sobremesa
+@https://www.qrcode.com/en/about/error_correction.html
+¿Por qué ciertos códigos QR siguen siendo legibles aunque estén algo manchados?|Incluyen información de corrección de errores|Siempre se imprimen con tinta invisible|Todos almacenan exactamente la misma dirección|Usan una señal de radio
+@https://www.qrcode.com/en/about/index.html
+¿Qué diferencia visual básica hay entre un código QR y un código de barras lineal tradicional?|El QR codifica datos en una matriz de dos dimensiones|El QR solo contiene letras impresas|El QR necesita emitir sonido|El QR se imprime siempre en color
+@https://www.qrcode.com/en/codes/model12.html
+¿Qué ayuda a un lector a reconocer un código QR aunque la superficie donde está impreso sea curva?|Sus patrones de alineación|Un emisor de infrarrojos dentro del papel|El olor de la tinta|El tamaño de la batería del móvil
