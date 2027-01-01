@@ -531,3 +531,11 @@ body.map-zoom-open{overflow:hidden}
  .map-zoom-dialog .regional-map svg.map-primary{height:min(70vh,calc(96vw / 1.78))}
  .map-zoom-dialog .section-head button{font-size:.88rem;padding:.45rem .7rem;min-height:2rem}
 }
+
+/* V4.7 soundtrack collections, multi-select by remote. */
+.music-style-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem}
+.music-style-grid button{font-size:.86rem;text-align:left;white-space:normal;min-width:0;padding:.48rem .6rem}
+.music-style-grid button[aria-pressed=true]:before{content:"✓ ";color:#ffe3a2;font-weight:900}
+.music-style-grid #musicAllStyles:before{content:none}
+#musicStyleHint{font-size:.82rem;color:#c5d6e8}
+@media(min-width:1200px){.music-style-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}

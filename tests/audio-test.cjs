@@ -73,7 +73,7 @@ const assert=require('node:assert/strict');
  // Simulate the end of each ~1 minute track; verify real playback/metadata of every new track.
  await fx.waitForFunction(()=>backgroundMusic.duration>40&&!backgroundMusic.paused);
  const played=[];
- const playlistSize=await fx.evaluate(()=>GameAudio.diagnostics().musicTrackCount);assert.equal(playlistSize,20);
+ const playlistSize=await fx.evaluate(()=>GameAudio.diagnostics().musicTrackCount);assert.equal(playlistSize,40);
  for(let n=0;n<playlistSize+2;n++){
   const m=await fx.evaluate(()=>({track:GameAudio.diagnostics().musicTrack,changes:GameAudio.diagnostics().musicChanges,duration:backgroundMusic.duration,loop:backgroundMusic.loop}));
   assert(m.duration>=45&&m.duration<=100);assert.equal(m.loop,false);if(played.length)assert.notEqual(m.track,played[played.length-1]);played.push(m.track);
