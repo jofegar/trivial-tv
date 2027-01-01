@@ -14,8 +14,16 @@ function isDate(q){
 function visual(q,pictures){return !!(q.visual||(pictures&&pictures[q.id]));}
 function kind(q,pictures){return isDate(q)?'date':visual(q,pictures)?'visual':'text';}
 function special(q,category){return category==='sci'?!!SPECIAL_SCI[q.topic]:category==='dep'?!!SPECIAL_DEP[q.topic]:false;}
+var randomWord=typeof Uint32Array==='function'?new Uint32Array(1):null;
+function entropy(){
+ // Independent, strongly randomized draws even across fresh browser profiles.
+ // Old TVs may lack Web Crypto, so retain the native random fallback.
+ try{if(randomWord&&typeof globalThis!=='undefined'&&globalThis.crypto&&globalThis.crypto.getRandomValues){globalThis.crypto.getRandomValues(randomWord);return randomWord[0]/4294967296;}}catch(e){}
+ try{if(randomWord&&typeof window!=='undefined'&&window.crypto&&window.crypto.getRandomValues){window.crypto.getRandomValues(randomWord);return randomWord[0]/4294967296;}}catch(e){}
+ return Math.random();
+}
 function pick(rows,priorUsed,recent,category,pictures,rand){
- rand=rand||Math.random;recent=Array.isArray(recent)?recent:[];var used=(priorUsed||[]).slice(),seen=new Set(used),available=rows.filter(function(q){return !seen.has(q.id);});
+ rand=rand||entropy;recent=Array.isArray(recent)?recent:[];var used=(priorUsed||[]).slice(),seen=new Set(used),available=rows.filter(function(q){return !seen.has(q.id);});
  if(!available.length){
   available=rows.slice();used=[];
   // A fresh cycle must not immediately repeat the last few questions.
@@ -35,18 +43,18 @@ function pick(rows,priorUsed,recent,category,pictures,rand){
  var dateRecent=recent.slice(-3).some(function(r){return r.kind==='date';}),imageRecent=recent.slice(-2).some(function(r){return r.kind==='visual';}),pool;
  if(!nonDates.length)pool=dates;
  else if(dates.length&&!dateRecent&&rand()<.13)pool=dates;
- else if(images.length&&(!plain.length||(!imageRecent&&rand()<.34)))pool=images;
+ else if(images.length&&(!plain.length||(!imageRecent&&rand()<Math.min(.22,images.length/nonDates.length*2))))pool=images;
  else pool=plain.length?plain:nonDates;
+ // The former uniform-topic lottery gave a topic with one question exactly
+ // the same odds as a topic with hundreds. This inflated cross-browser repeats
+ // when everyone started from an empty history. Sample nearly proportional to
+ // bank size, with a SOFT penalty for the last two topics, never force a tiny bucket.
  var recentTopics=recent.filter(function(r){return r.category===category;}).slice(-2).map(function(r){return r.topic;});
- var diverse=pool.filter(function(q){return recentTopics.indexOf(q.topic||'general')<0;});if(diverse.length)pool=diverse;
- // Supplemental content competes fairly with legacy pools; science has its own
- // stronger balance above so old technical topics don't swamp the new mix.
- if(category!=='sci'&&category!=='dep'){
-  var extra=pool.filter(function(q){return /^extra[-_]/.test(q.id);}),old=pool.filter(function(q){return !/^extra[-_]/.test(q.id);});
-  if(extra.length&&old.length)pool=rand()<.5?extra:old;
- }
  var groups=Object.create(null);pool.forEach(function(q){var t=q.topic||'general';(groups[t]||(groups[t]=[])).push(q);});
- var keys=Object.keys(groups),group=groups[keys[Math.min(keys.length-1,Math.floor(rand()*keys.length))]],q=group[Math.min(group.length-1,Math.floor(rand()*group.length))];
+ var weights=pool.map(function(q){var t=q.topic||'general',repeat=recentTopics.indexOf(t)>=0?.45:1,extra=(category!=='sci'&&category!=='dep'&&/^extra[-_]/.test(q.id))?1.15:1;return repeat*extra/Math.pow(groups[t].length,.15);});
+ var total=weights.reduce(function(a,b){return a+b;},0),ticket=rand()*total,k=0;
+ while(k<pool.length-1&&ticket>=weights[k]){ticket-=weights[k];k++;}
+ var q=pool[k];
  used.push(q.id);return {question:q,used:used,recent:recent.concat([{id:q.id,category:category,topic:q.topic||'general',kind:kind(q,pictures),special:special(q,category)}]).slice(-RECENT)};
 }
 function validHistory(raw){return !!(raw&&raw.version===1&&raw.used&&typeof raw.used==='object'&&!Array.isArray(raw.used));}

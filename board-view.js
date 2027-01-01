@@ -2,7 +2,7 @@
    Logical paths/adjacency are kept in board.js. No WebGL or external artwork. */
 (function(root,factory){var v=factory(root);if(typeof module==='object'&&module.exports)module.exports=v;else root.TriviaBoardView=v;})(typeof window!=='undefined'?window:globalThis,function(win){
 'use strict';
-var W=1240,H=760,CX=620,CY=375,BOARD_UNIT=6.65,CLOSE_SCALE=2.5,frame=null,sequence=0;
+var W=1240,H=760,CX=620,CY=375,BOARD_UNIT=6.65,CLOSE_SCALE=2.8,frame=null,sequence=0;
 var Themes=win.TriviaThemes||(typeof module==='object'&&module.exports?require('./themes.js'):null);
 function esc(s){return String(s).replace(/[&<>"']/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m];});}
 function fixed(v){return Math.round(v*10)/10;}
@@ -59,7 +59,7 @@ function tokenGraphic(id,name,index,pieces,cats,color,isActive,point,theme,p){
  theme=Themes.tokenId(theme);var mascot=Themes.tokenArt(theme,color,index);
  var rim=blend(color,'#d7e1ef',.10),body=blend(color,'#28334b',.34),pie=Array.from({length:6},function(_,i){return '<path d="'+pieSlice(0,-10,17,11,i)+'" fill="'+(pieces.indexOf(i)>=0?cats[i].color:'#47556e')+'" stroke="#8391a9" stroke-width=".65"/>';}).join('');
  return '<g class="board-token '+(isActive?'active-token':'')+'" id="board-token-'+id+'" data-token="'+id+'" data-token-theme="'+theme+'" transform="translate('+pt(point)+')" aria-label="'+esc(name)+'"><title>'+esc(name)+'</title>'+
- '<ellipse class="token-lift-shadow" cy="12" rx="29" ry="10" fill="#070c17" opacity=".55"/>'+
+ '<g class="token-body" transform="scale('+(isActive?1.23:1.10)+')"><ellipse class="token-lift-shadow" cy="12" rx="29" ry="10" fill="#070c17" opacity=".55"/>'+
  (isActive?'<ellipse class="token-active-ring" cy="1" rx="33" ry="21" stroke="'+p.metal+'" stroke-width="4" fill="none" opacity="1"/><ellipse cy="1" rx="33" ry="21" stroke="'+p.focus+'" stroke-width="1.7" stroke-dasharray="4.5 4.5" fill="none"/>':'')+
  '<path d="M-26 -9A26 15 0 0 1 26 -9L26 6A26 15 0 0 1 -26 6Z" fill="'+body+'" stroke="#17233c" stroke-width="2"/>'+
  (mascot?'<g class="token-figure" transform="translate(-23 -66) scale(.72)">'+mascot+'</g>':'')+
@@ -68,7 +68,7 @@ function tokenGraphic(id,name,index,pieces,cats,color,isActive,point,theme,p){
  '<circle cy="-10" r="4.2" fill="#28364d" stroke="#a2afbf" stroke-width=".9"/>'+
  // Friendly little face on the curved front of the toy; it never covers a wedge.
  (mascot?'':'<g class="token-face"><ellipse cx="-8" cy="7" rx="2.2" ry="2.8" fill="#17233c"/><ellipse cx="8" cy="7" rx="2.2" ry="2.8" fill="#17233c"/><ellipse cx="-13" cy="10" rx="3.3" ry="1.5" fill="#d88996" opacity=".86"/><ellipse cx="13" cy="10" rx="3.3" ry="1.5" fill="#d88996" opacity=".86"/><path d="M-4.5 10Q0 14 4.5 10" fill="none" stroke="#17233c" stroke-width="1.9" stroke-linecap="round"/></g>')+
- '<g transform="translate(23,'+(mascot?'2':'-22')+')"><circle cy="1.5" r="10.8" fill="#0b1222" opacity=".7"/><circle r="10.8" fill="#19263c" stroke="'+rim+'" stroke-width="2.3"/><text y="4.2" text-anchor="middle" fill="#f3dfb2" font-size="12.5" font-weight="900">'+(index+1)+'</text></g></g>';
+ '<g transform="translate(23,'+(mascot?'2':'-22')+')"><circle cy="1.5" r="10.8" fill="#0b1222" opacity=".7"/><circle r="10.8" fill="#19263c" stroke="'+rim+'" stroke-width="2.3"/><text y="4.2" text-anchor="middle" fill="#f3dfb2" font-size="14" font-weight="900">'+(index+1)+'</text></g></g></g>';
 }
 function defs(cats,p){
  var list=cats.map(function(c,i){return '<linearGradient id="tile-'+i+'" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0" stop-color="'+blend(c.color,p.tileLight,.18)+'"/><stop offset=".50" stop-color="'+blend(c.color,p.tileMid,.23)+'"/><stop offset="1" stop-color="'+blend(c.color,p.tileDark,.37)+'"/></linearGradient>';}).join('');
@@ -81,8 +81,8 @@ function defs(cats,p){
  '</defs>';
 }
 function badge(point,num,hq,p,compact){
- var r=compact?13.8:15.7,inner=compact?11:12.6,base=hq?p.metal:p.badgeRim;
- return '<g class="tile-badge" pointer-events="none" transform="translate('+pt(point)+')" data-rest-stroke="'+base+'" data-focus-stroke="'+p.focus+'"><circle cy="2.5" r="'+r+'" fill="'+p.shadow+'" opacity=".65"/><circle r="'+r+'" fill="'+p.badge+'" stroke="'+base+'" stroke-width="2.3"/><circle r="'+inner+'" fill="'+p.badgeInner+'" stroke="'+p.badgeRim+'" stroke-width="1"/><text class="target-number" y="5.6" text-anchor="middle" fill="#f4e3ba" font-size="18" font-weight="900">'+num+'</text></g>';
+ var r=compact?15:17,inner=compact?12:14,base=hq?p.metal:p.badgeRim;
+ return '<g class="tile-badge" pointer-events="none" transform="translate('+pt(point)+')" data-rest-stroke="'+base+'" data-focus-stroke="'+p.focus+'"><circle cy="2.5" r="'+r+'" fill="'+p.shadow+'" opacity=".65"/><circle r="'+r+'" fill="'+p.badge+'" stroke="'+base+'" stroke-width="2.3"/><circle r="'+inner+'" fill="'+p.badgeInner+'" stroke="'+p.badgeRim+'" stroke-width="1"/><text class="target-number" y="5.6" text-anchor="middle" fill="#f4e3ba" font-size="21" font-weight="900">'+num+'</text></g>';
 }
 // A real prize wedge, with its own raised metallic rim and curved pie-chip
 // silhouette. It remains visible even while the tile is a numbered target.
@@ -126,7 +126,7 @@ function render(B,cats,colors,state,routeText){
  if(targets.indexOf(B.center)>=0)raised+=centerShape;else normal+=centerShape;
  var players=state.mode==='friends'?[{id:'shared',index:state.turn,pos:state.shared,name:state.players[state.turn].name,pieces:state.players[state.turn].pieces,theme:state.players[state.turn].theme}]:state.players.map(function(p,i){return {id:i,index:i,pos:p.pos,name:p.name,pieces:p.pieces,theme:p.theme};});
  players.forEach(function(p){(groups[p.pos]||(groups[p.pos]=[])).push(p);});
- var tokens=players.slice().sort(function(a,b){return Number(a.index===state.turn)-Number(b.index===state.turn);}).map(function(p){var group=groups[p.pos],i=group.indexOf(p),n=B.nodes[p.pos]||B.nodes[B.center],loc=project(n.x,n.y),col=group.length===1?0:(i%3-(Math.min(group.length,3)-1)/2)*21,row=group.length<4?0:(Math.floor(i/3)-.5)*22;loc.x+=col;loc.y+=row;return tokenGraphic(p.id,p.name,p.index,p.pieces,cats,tokenColor(p.index,colors),p.index===state.turn,loc,p.theme,Themes.board(theme));}).join('');
+ var tokens=players.slice().sort(function(a,b){return Number(a.index===state.turn)-Number(b.index===state.turn);}).map(function(p){var group=groups[p.pos],i=group.indexOf(p),n=B.nodes[p.pos]||B.nodes[B.center],loc=project(n.x,n.y),col=group.length===1?0:(i%3-(Math.min(group.length,3)-1)/2)*29,row=group.length<4?0:(Math.floor(i/3)-.5)*30;loc.x+=col;loc.y+=row;return tokenGraphic(p.id,p.name,p.index,p.pieces,cats,tokenColor(p.index,colors),p.index===state.turn,loc,p.theme,Themes.board(theme));}).join('');
  return '<div class="wheel board-scene theme-board-'+theme+'" data-board-theme="'+theme+'" style="background-color:'+p.floorEdge+'"><div id="board-camera" class="camera-world" data-scale="1.000"><svg class="stage-svg board-art" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Tablero de seis categorías con 73 casillas y fichas">'+defs(cats,p)+
  '<rect width="1240" height="760" rx="20" fill="url(#board-floor)"/>'+floor+
  // Layered midnight tabletop: soft black shadow, blue slate side and muted
@@ -144,7 +144,7 @@ function render(B,cats,colors,state,routeText){
  '<path id="board-route-preview-under" d="" fill="none" stroke="'+p.pathUnder+'" stroke-width="12" stroke-dasharray="14 12" opacity=".95" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>'+
  '<path id="board-route-preview" d="" fill="none" stroke="'+p.path+'" stroke-width="7" stroke-dasharray="14 12" opacity=".92" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>'+raised+
  '</svg><svg class="stage-svg token-layer" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'+
- '<path id="board-route-progress" d="" fill="none" stroke="'+p.progress+'" stroke-width="9" opacity=".95" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/><g id="board-tokens">'+tokens+'</g></svg></div><div class="camera-label" id="cameraLabel" aria-live="polite"></div><button id="zoomBoard" class="secondary studio-zoom" type="button" aria-pressed="false">⌕ Ver ficha de cerca</button></div>';
+ '<path id="board-route-progress" d="" fill="none" stroke="'+p.progress+'" stroke-width="9" opacity=".95" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/><g id="board-tokens">'+tokens+'</g></svg></div><div class="camera-label" id="cameraLabel" aria-live="polite"></div><button id="zoomBoard" class="secondary studio-zoom" type="button" aria-pressed="true">⛶ Ver tablero completo</button></div>';
 }
 function pathD(B,ids){return ids&&ids.length?'M'+ids.map(function(id){var n=B.nodes[id];return n?pt(project(n.x,n.y)):'';}).join('L'):'';}
 function setRoute(el,d){if(!el)return;['#board-route-preview-under','#board-route-preview'].forEach(function(id){var p=el.querySelector(id);if(p)p.setAttribute('d',d);});}
@@ -158,10 +158,11 @@ function raiseTarget(n,focus){
  var medallion=n.querySelector('.tile-badge circle:nth-child(2)');
  if(medallion){var badgeGroup=medallion.parentNode;medallion.setAttribute('stroke',badgeGroup.getAttribute(focus?'data-focus-stroke':'data-rest-stroke'));}
 }
-function preview(el,B,path){
+function preview(el,B,path,follow){
  if(!el)return;setRoute(el,pathD(B,path));
  var id=path&&path.length?path[path.length-1]:null,old=el.querySelector('.node.target.selected-target'),next=id==null?null:el.querySelector('.node.target[data-node="'+id+'"]');
  if(old!==next){raiseTarget(old,false);raiseTarget(next,true);}
+ if(follow!==undefined&&path&&path.length){el._previewPoints=path.map(function(id){var n=B.nodes[id];return project(n.x,n.y);});var first=el.querySelector('.active-token'),match=first&&first.getAttribute('transform').match(/translate\(([\d.-]+)[, ]+([\d.-]+)\)/);if(match)el._previewPoints[0]={x:+match[1],y:+match[2]};el._previewCamera=routeCamera(el._previewPoints,el);if(follow)applyCamera(el,el._previewCamera);}
 }
 function cameraFor(point,scale){
  if(scale<=1.001)return {x:0,y:0,scale:1};
@@ -172,7 +173,7 @@ function cameraFor(point,scale){
 function routeCamera(points,el){
  var xs=points.map(function(p){return p.x;}),ys=points.map(function(p){return p.y;});
  var x0=Math.min.apply(null,xs),x1=Math.max.apply(null,xs),y0=Math.min.apply(null,ys),y1=Math.max.apply(null,ys);
- var dims=viewportUnits(el),scale=Math.min(CLOSE_SCALE,dims.w/(x1-x0+190),dims.h/(y1-y0+160));
+ var dims=viewportUnits(el),scale=Math.min(CLOSE_SCALE,dims.w/(x1-x0+190),dims.h/(y1-y0+200));
  return cameraFor({x:(x0+x1)/2,y:(y0+y1)/2},Math.max(1,scale));
 }
 function viewportUnits(el){
@@ -194,7 +195,7 @@ function cameraAtToken(el,B,pos){
  var token=el.querySelector('.active-token'),match=token&&token.getAttribute('transform').match(/translate\(([\d.-]+)[, ]+([\d.-]+)\)/);
  var n=B.nodes[pos]||B.nodes[B.center];return match?{x:+match[1],y:+match[2]}:project(n.x,n.y);
 }
-function zoom(el,B,pos,on){if(!el)return;applyCamera(el,on?(el._routeCamera||cameraFor(cameraAtToken(el,B,pos),CLOSE_SCALE)):cameraFor({},1));el.classList.toggle('zoomed',!!on);}
+function zoom(el,B,pos,on){if(!el)return;applyCamera(el,on?(el._routeCamera||el._previewCamera||cameraFor(cameraAtToken(el,B,pos),CLOSE_SCALE)):cameraFor({},1));el.classList.toggle('zoomed',!!on);}
 var frameTimer=false;
 function cancel(){sequence++;if(frame!=null){if(frameTimer)win.clearTimeout(frame);else win.cancelAnimationFrame(frame);frame=null;frameTimer=false;}}
 function animate(el,B,path,tokenId,opts,done){
@@ -204,7 +205,7 @@ function animate(el,B,path,tokenId,opts,done){
  if(startPos)points[0]={x:+startPos[1],y:+startPos[2]};
  var duration=opts.teleport?620:Math.max(300,(opts.stepMs||330)),lead=380,hold=520,start=null,stepStart=null,landed=0,lastPaint=-Infinity,holdStart=null,progress=el.querySelector('#board-route-progress'),previewEl=el.querySelector('#board-route-preview'),lastCallback=null,slowFrames=0;
  var systemReduced=!!(win.matchMedia&&win.matchMedia('(prefers-reduced-motion: reduce)').matches);
- el._routeCamera=routeCamera(points,el);el.classList.add('is-moving');if(previewEl)setRoute(el,pathD(B,path));
+ el._routePoints=points;el._routeCamera=routeCamera(points,el);el.classList.add('is-moving');if(previewEl)setRoute(el,pathD(B,path));
  function reduced(){return systemReduced||!!(opts.reduced&&opts.reduced());}
  function report(){if(label)label.textContent=opts.name+(opts.teleport?' · Teletransporte':' · '+landed+' / '+(path.length-1)+' casillas');el.dataset.step=String(landed);}
  function putToken(p){token.setAttribute('transform','translate('+fixed(p.x)+' '+fixed(p.y)+')');}
@@ -219,7 +220,7 @@ function animate(el,B,path,tokenId,opts,done){
   if(serial!==sequence)return;if(!el.isConnected&&typeof el.isConnected!=='undefined'){cancel();return;}
   if(start==null){start=now;zoom(el,B,path[0],!opts.follow||opts.follow());}
   if(now-start<lead){nextFrame(lead-(now-start));return;}
-  if(holdStart!==null){if(now-holdStart>=hold){frame=null;el.classList.remove('is-moving');delete el._routeCamera;done();return;}}
+  if(holdStart!==null){if(now-holdStart>=hold){frame=null;el.classList.remove('is-moving');delete el._routeCamera;delete el._routePoints;done();return;}}
   else{
    if(stepStart===null)stepStart=now;
    var t=Math.min(1,(now-stepStart)/duration);
@@ -237,5 +238,6 @@ function animate(el,B,path,tokenId,opts,done){
  }
  nextFrame(0);
 }
-return {render:render,project:project,preview:preview,zoom:zoom,animate:animate,cancel:cancel};
+function resize(el,B,pos,on){if(!el)return;if(el._routePoints)el._routeCamera=routeCamera(el._routePoints,el);if(el._previewPoints)el._previewCamera=routeCamera(el._previewPoints,el);zoom(el,B,pos,on);}
+return {render:render,project:project,preview:preview,zoom:zoom,resize:resize,animate:animate,cancel:cancel};
 });

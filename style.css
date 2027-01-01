@@ -476,3 +476,58 @@ button:focus,input:focus,select:focus{outline-color:#fff8ce;box-shadow:0 0 0 5px
  .board-view .board-scene.wheel{aspect-ratio:1/1;height:auto}
  .camera-world .stage-svg{width:163.157895%;left:-31.5789475%;height:100%}
 }
+
+/* V4.6 Living-room legibility: close camera is automatic, whole board remains circular.
+   Larger badges, token numbers and wide, high-contrast score cards. */
+.stage-svg .target-number{font-size:20px}
+.board-view .studio-score .new-scorelist .wedge{min-height:2.08rem;padding:.13rem .07rem;gap:.07rem}
+.board-view .studio-score .new-scorelist .wedge-code{font-size:.77rem}
+.board-view .studio-score .new-scorelist .wedge-status{font-size:1.28rem}
+.board-view .studio-score .new-scorelist .wedge.missing .wedge-status,.board-view .studio-controls .wedge.missing .wedge-status{color:#d5dfed}
+.board-view .studio-score .new-scorelist[data-players="1"] .wedge,.board-view .studio-score .new-scorelist[data-players="2"] .wedge,.board-view .studio-score .new-scorelist[data-players="3"] .wedge{min-height:2.48rem}
+.board-view .studio-score .new-scorelist[data-players="1"] .wedge-code,.board-view .studio-score .new-scorelist[data-players="2"] .wedge-code,.board-view .studio-score .new-scorelist[data-players="3"] .wedge-code{font-size:.91rem}
+.board-view .studio-score .new-scorelist[data-players="1"] .wedge-status,.board-view .studio-score .new-scorelist[data-players="2"] .wedge-status,.board-view .studio-score .new-scorelist[data-players="3"] .wedge-status{font-size:1.48rem}
+.board-view .studio-score .new-scorelist .player-name{font-size:1.13rem}
+.board-view .studio-score .new-scorelist[data-players="1"] .player-name,.board-view .studio-score .new-scorelist[data-players="2"] .player-name,.board-view .studio-score .new-scorelist[data-players="3"] .player-name{font-size:1.34rem}
+.board-view .studio-score .new-scorelist .score-count{font-size:1.12rem}
+.board-view .studio-score .new-scorelist[data-players="1"] .score-count,.board-view .studio-score .new-scorelist[data-players="2"] .score-count,.board-view .studio-score .new-scorelist[data-players="3"] .score-count{font-size:1.38rem}
+.board-view .studio-score .new-scorelist .player-score{font-size:.9rem}
+.board-view .studio-score .new-scorelist .score-subtitle{font-size:.65rem}
+.board-view .studio-controls .large-wedges .wedge{min-height:2.35rem}
+.board-view .studio-controls .large-wedges .wedge-code{font-size:.76rem}
+.board-view .studio-controls .large-wedges .wedge-status{font-size:1.35rem}
+.board-view .score-avatar.avatar-large{width:3.1rem;height:3.1rem}
+.board-view .board-scene .studio-zoom{font-size:.95rem;min-height:2.5rem}
+@media(min-width:851px){
+ .board-view .studio-score .new-scorelist[data-players="1"] .score-avatar,.board-view .studio-score .new-scorelist[data-players="2"] .score-avatar,.board-view .studio-score .new-scorelist[data-players="3"] .score-avatar{width:2.5rem;height:2.5rem}
+ .board-view .studio-score .new-scorelist[data-players="6"] .score-avatar{width:1.75rem;height:1.75rem}
+ .board-view .studio-score .new-scorelist[data-players="6"] .player-name{font-size:.97rem}
+ .board-view .studio-score .new-scorelist[data-players="6"] .score-count{font-size:1rem}
+}
+@media(max-width:850px){.board-view .board-scene .studio-zoom{font-size:.8rem;min-height:2rem}}
+@media(min-width:851px){
+ .board-view .board-scene.wheel{height:min(61.5vh,calc((100vw - 20vw)*.613))}
+ .board-view footer{padding:.25rem 1.25rem}
+}
+@media(min-width:1500px){.board-view .board-scene.wheel{height:min(61.5vh,calc((100vw - 19vw)*.613))}}
+
+/* Tap the regional map or use OK on the remote. A modal keeps the timer
+   paused and enlarges the exact same label-free geometry without another load. */
+.regional-map button.map-viewport{display:block;border:0;padding:0;min-height:0;background:#13334b;border-radius:.45rem;box-shadow:none}
+.regional-map button.map-viewport:focus{outline:3px solid #fff1be;outline-offset:-3px}
+.regional-map .map-caption-secondary{color:#ffe7a4;font-weight:800}
+body.map-zoom-open{overflow:hidden}
+.map-zoom-overlay{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:1rem;background:#06111df5}
+.map-zoom-dialog{width:min(97vw,92rem);height:96vh;display:flex;flex-direction:column;justify-content:center;gap:.45rem;overflow:hidden;padding:.6rem 1rem}
+.map-zoom-dialog h2{font-size:clamp(1.35rem,2.1vw,2.1rem);margin:.1rem 0;color:#ffe9b2}
+.map-zoom-dialog .section-head{flex:none}
+.map-zoom-dialog .map-zoom-content{display:flex;flex:1;min-height:0;align-items:center;justify-content:center}
+.map-zoom-dialog .regional-map{max-width:none;max-height:100%;margin:0;width:100%;padding:.4rem;border:1.5px solid #708da4}
+.map-zoom-dialog .regional-map svg.map-primary{height:min(75vh,calc(93vw / 1.78));max-height:none;width:100%;min-height:0}
+.map-zoom-dialog .map-zoom-help{font-size:.9rem;color:#d9e8f4;margin:.1rem 0;text-align:center}
+@media(max-width:850px){
+ .map-zoom-overlay{padding:.35rem}
+ .map-zoom-dialog{width:100%;height:auto;max-height:96vh;padding:.35rem}
+ .map-zoom-dialog .regional-map svg.map-primary{height:min(70vh,calc(96vw / 1.78))}
+ .map-zoom-dialog .section-head button{font-size:.88rem;padding:.45rem .7rem;min-height:2rem}
+}

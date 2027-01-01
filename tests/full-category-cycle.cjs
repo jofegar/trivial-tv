@@ -2,7 +2,7 @@ const assert=require('node:assert/strict'),V=require('../variety.js'),{performan
 const base=require('../data/questions.json'),extra=require('../data/extra-questions.json');
 const bank=Object.fromEntries(Object.keys(base).map(c=>[c,base[c].concat(extra[c]||[])]));
 let seed=43;const rng=()=>((seed=Math.imul(seed,1664525)+1013904223|0)>>>0)/4294967296;
-for(const c of ['sci','dep']){
+for(const c of Object.keys(bank)){
  let h=V.initHistory(bank,null,null), seen=new Set(),times=[];
  for(let i=0;i<bank[c].length;i++){
   const start=performance.now();const q=V.draw(h,bank[c],c,{},rng);

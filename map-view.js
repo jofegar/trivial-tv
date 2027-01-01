@@ -114,7 +114,7 @@ function render(code,paths){
  // A neutral locator in the margin preserves world context for isolated
  // islands without shrinking the actual question map or naming the answer.
  var locator=count<2||v.w<50?worldLocator(data,v):'';
- return '<figure class="visual-map regional-map"><div class="map-viewport"><svg class="map-primary" viewBox="'+[v.x,v.y,v.w,v.h].join(' ')+'" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Mapa regional con un país destacado en amarillo" focusable="false"><g class="map-land">'+other+'</g><path class="map-target" d="'+target+'" fill-rule="evenodd"/></svg></div><figcaption class="map-caption"><span><i aria-hidden="true"></i> País destacado</span><span class="map-caption-secondary">Vista regional</span></figcaption>'+locator+'</figure>';
+ return '<figure class="visual-map regional-map"><button type="button" class="map-viewport map-zoom-trigger" aria-label="Ampliar mapa" aria-expanded="false"><svg class="map-primary" viewBox="'+[v.x,v.y,v.w,v.h].join(' ')+'" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Mapa regional con un país destacado en amarillo" focusable="false"><g class="map-land">'+other+'</g><path class="map-target" d="'+target+'" fill-rule="evenodd"/></svg></button><figcaption class="map-caption"><span><i aria-hidden="true"></i> País destacado</span><span class="map-caption-secondary">⌕ OK · Ampliar mapa</span></figcaption>'+locator+'</figure>';
 }
 return {render:render,viewport:viewport,coherentBounds:coherentBounds,parse:parse};
 });

@@ -8,7 +8,7 @@
 'use strict';
 var KEY='trivial-tv-settings-audio-v1',prefs={music:true,voice:true,effects:true,compatible:null},music=document.getElementById('backgroundMusic'),speech=document.getElementById('narrationAudio');
 var job=null,serial=0,unlocked=false,normalVolume=.155,duckVolume=.038,voiceIndex=null,indexWaiters=null,clipCache={},clipOrder=[],clipBytes=0,packCache={},packOrder=[],packBytes=0,lastText=null,lastQuestion=null,lastKey=null,lastParts=null,lastPlayback=null;
-var BASE='audio/voice/',VERSION='?v=neural1',INDEX_VERSION='?v=neural7',RATE=.84;
+var BASE='audio/voice/',VERSION='?v=neural1',INDEX_VERSION='?v=neural8',RATE=.84;
 var AUTO_TV=/Tizen|SMART[- ]?TV|SamsungTV|HbbTV|Web0S|webOS|NetCast/i.test(navigator.userAgent||''),TV=AUTO_TV,voiceRate=TV?1:RATE,voiceContext=null,networkActive=0,networkPeak=0,lastFormat=null,lastPcm=null,lastPcmKey=null;
 var sounds={},currentEffect=null,effectKind=null,effectCount=0,fxContext=null,fxBuffers={},fxQueue=[],fxLoading=0,fxSource=null,fxGain=null,fxEngine=null,uiSource=null,uiGain=null,uiCount=0,uiPlaying=false;
 // One standard MP3 at a time; the shuffled cycle survives reloads/new matches.
